@@ -4,90 +4,115 @@
 <link rel="canonical" href="https://arkanwatareeq.github.io/"><link rel="icon" href="logo.svg">
 <meta property="og:type" content="website"><meta property="og:title" content="نور الإسلام | Light of Islam"><meta property="og:description" content="أساسيات الإسلام وأخلاقه بفيديوهات هادئة ومصادر موثقة"><meta property="og:url" content="https://arkanwatareeq.github.io/"><meta property="og:image" content="https://arkanwatareeq.github.io/logo.svg"><meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"نور الإسلام","alternateName":"Light of Islam","url":"https://arkanwatareeq.github.io/","logo":"https://arkanwatareeq.github.io/logo.svg","sameAs":["https://www.youtube.com/@arkanwatareeq","https://www.youtube.com/@pillarsandpath","https://www.instagram.com/arkanwatareeq/"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#06241b;--card:#0b3d2e;--gold:#d4af37;--tx:#f4ecd8;--bd:#d4af3744;--soft:#0f5a43}
-body.light{--bg:#f7f3e8;--card:#fffdf6;--gold:#8a6d0b;--tx:#1d2b25;--bd:#8a6d0b44;--soft:#efe6c8}
+:root{--bg:#fbf7ee;--bg2:#f3ecdb;--card:#ffffff;--tx:#17251f;--mut:#5b6b63;--gold:#9a7a2c;--gold2:#c8a24a;--em:#0f7a5c;--dk:#072a21;--dk2:#0b3b2e;--bd:#e4d9bf;--soft:#e9f3ee;--sh:0 10px 30px -12px rgba(7,42,33,.25)}
+body.dark{--bg:#06201a;--bg2:#082a22;--card:#0c3328;--tx:#f1ead7;--mut:#a9b9b0;--gold:#d8b45a;--gold2:#d8b45a;--em:#3fc59a;--bd:#1d4d3f;--soft:#0f4636;--sh:0 10px 30px -12px rgba(0,0,0,.6)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:"Noto Naskh Arabic","Noto Sans Arabic",Georgia,serif;background:var(--bg);color:var(--tx);line-height:1.8}
-body.en{font-family:Georgia,"Segoe UI",serif}
-a{color:var(--gold)}
-header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:10px 5%}
-.brand{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:bold;font-size:20px}.brand img{width:38px;height:38px;border-radius:50%}
-nav.m{display:flex;gap:14px;flex-wrap:wrap;font-size:15px}nav.m a{text-decoration:none;color:var(--tx)}nav.m a:hover{color:var(--gold)}
+body{margin:0;font-family:"Cairo","Noto Naskh Arabic",system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.85;font-size:17px;transition:background .3s,color .3s}
+body.en{font-family:"Inter",system-ui,sans-serif;line-height:1.7}
+h1,h2,h3{font-family:"Amiri","Cormorant Garamond",serif;line-height:1.3}body.en h1,body.en h2,body.en h3{font-family:"Cormorant Garamond",Georgia,serif}
+a{color:var(--em)}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd);display:flex;gap:10px;justify-content:space-between;align-items:center;padding:10px 4%}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Amiri",serif;font-weight:700;font-size:24px;color:var(--dk2)}body.dark .brand{color:var(--gold)}.brand img{width:40px;height:40px;border-radius:50%}
 .tools{display:flex;gap:8px;align-items:center}
-button,.btn{background:none;border:1px solid var(--gold);color:var(--gold);padding:5px 14px;border-radius:20px;font:inherit;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block}
-button:hover,.btn:hover{background:var(--gold);color:var(--bg)}
-.hero{text-align:center;padding:60px 6% 40px;background:radial-gradient(circle at 50% 0,var(--soft),var(--bg) 70%)}
-.hero img{width:130px;height:130px;border-radius:50%;border:2px solid var(--gold)}
-h1{color:var(--gold);font-size:42px;margin:14px 0 4px}.hero p{max-width:660px;margin:6px auto;font-size:19px}
-.hijri{opacity:.85;font-size:16px}
-section{padding:34px 5%;max-width:1100px;margin:auto}
-h2{color:var(--gold);border-bottom:1px solid var(--bd);padding-bottom:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
-.card h3{margin:0 0 6px;color:var(--gold);font-size:18px}.card small{opacity:.8;display:block}
-.ayah{font-size:26px;text-align:center;line-height:2.2;direction:rtl;font-family:"Amiri","Noto Naskh Arabic",serif}
+button,.btn{font:inherit;font-size:15px;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:6px 16px;border-radius:999px;text-decoration:none;display:inline-block;transition:.2s}
+button:hover,.btn:hover{border-color:var(--gold2);color:var(--gold);transform:translateY(-1px)}
+.btn.p,button.p{background:linear-gradient(135deg,var(--gold2),#e3c46f);color:#2a2008;border:0;font-weight:700;padding:11px 26px;box-shadow:0 8px 20px -8px rgba(200,162,74,.8)}
+.btn.g{background:transparent;color:#f3ead0;border:1px solid #f3ead077;padding:11px 26px}
+.hero{position:relative;overflow:hidden;text-align:center;padding:84px 6% 90px;color:#f4ecd8;background:radial-gradient(ellipse at 50% -10%,#14634c 0,var(--dk2) 45%,var(--dk) 100%)}
+.hero:before{content:"";position:absolute;inset:0;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d8b45a' stroke-width='1'%3E%3Cpath d='M40 4l36 36-36 36L4 40z'/%3E%3Cpath d='M40 20l20 20-20 20-20-20z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E")}
+.hero>*{position:relative}.hero img{width:112px;height:112px;border-radius:50%;border:2px solid var(--gold2);box-shadow:0 0 0 8px #d8b45a22,0 0 60px #d8b45a55;animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 14px #d8b45a18,0 0 80px #d8b45a77}}
+.bism{font-family:"Amiri",serif;font-size:26px;color:var(--gold2);margin-bottom:6px}
+h1{font-size:clamp(40px,6vw,66px);margin:12px 0 6px;color:#fff}.hero p{max-width:640px;margin:8px auto;font-size:19px;color:#e8dfc6}
+.hijri{opacity:.85;font-size:15px}.cta{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:-34px auto 0;padding:0 5%;position:relative;z-index:2}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px 30px;text-align:center;box-shadow:var(--sh)}.stat b{display:block;font-family:"Amiri",serif;font-size:32px;color:var(--gold)}.stat span{color:var(--mut);font-size:14px}
+section{padding:46px 5%;max-width:1120px;margin:auto}
+h2{font-size:34px;margin:0 0 20px;color:var(--dk2);display:flex;align-items:center;gap:12px}body.dark h2{color:var(--gold)}
+h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold2),transparent)}body:not(.en) h2:after{background:linear-gradient(270deg,var(--gold2),transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:20px;box-shadow:var(--sh);transition:.25s}
+.grid>.card:hover{transform:translateY(-4px);border-color:var(--gold2)}
+.card h3{margin:0 0 6px;color:var(--dk2);font-size:22px}body.dark .card h3{color:var(--gold)}.card h3 a{color:inherit;text-decoration:none}.card h3 a:hover{color:var(--em)}
+.card small{color:var(--mut);display:block}
+.ico{width:46px;height:46px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:10px}
+.ayahbox{background:linear-gradient(160deg,var(--dk2),var(--dk));color:#f4ecd8;border:0;text-align:center;padding:34px 24px}
+.ayah{font-size:clamp(24px,3.4vw,34px);text-align:center;line-height:2.3;direction:rtl;font-family:"Amiri",serif;color:#f6e7b4}.ayahbox p,.ayahbox small{color:#d6cfb8}.ayahbox button{background:transparent;color:#f3ead0;border-color:#f3ead066}
 .center{text-align:center}
-table{width:100%;border-collapse:collapse}td{padding:6px 10px;border-bottom:1px solid var(--bd)}tr.next{background:var(--soft);font-weight:bold}
-input[type=search],select{width:100%;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chips button.on{background:var(--gold);color:var(--bg)}
-.step{display:flex;gap:10px;align-items:center}.step input{width:20px;height:20px;accent-color:var(--gold)}
-.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--gold);width:0}
-.opt{display:block;width:100%;text-align:start;margin:6px 0;border-radius:10px}.opt.ok{background:#1f8f55;color:#fff;border-color:#1f8f55}.opt.no{background:#a33;color:#fff;border-color:#a33}
-details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin:8px 0}summary{cursor:pointer;color:var(--gold);font-weight:bold}
-.tasbih{font-size:64px;color:var(--gold);margin:6px 0}.compass{width:120px;height:120px;border:2px solid var(--gold);border-radius:50%;margin:10px auto;position:relative}.compass i{position:absolute;left:50%;top:6px;width:4px;height:50px;background:var(--gold);transform-origin:50% 54px;margin-left:-2px;border-radius:2px}
-footer{text-align:center;padding:30px;border-top:1px solid var(--bd);font-size:14px;opacity:.85}
+table{width:100%;border-collapse:collapse}td{padding:7px 10px;border-bottom:1px solid var(--bd)}tr.next{background:var(--soft);font-weight:700;color:var(--em)}
+input[type=search]{width:100%;padding:12px 18px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;box-shadow:var(--sh)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chips button.on{background:var(--dk2);color:#fff;border-color:var(--dk2)}
+.step{display:flex;gap:12px;align-items:center}.step input{width:22px;height:22px;accent-color:var(--em)}
+.bar{height:10px;background:var(--bg2);border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--em),var(--gold2));width:0;transition:width .5s}
+.opt{display:block;width:100%;text-align:start;margin:8px 0;border-radius:14px}.opt.ok{background:#1f8f55;color:#fff;border-color:#1f8f55}.opt.no{background:#b23a3a;color:#fff;border-color:#b23a3a}
+details{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 18px;margin:10px 0;box-shadow:var(--sh)}summary{cursor:pointer;color:var(--dk2);font-weight:700}body.dark summary{color:var(--gold)}
+.tasbih{font-family:"Amiri",serif;font-size:72px;color:var(--gold);line-height:1.2;margin:6px 0}
+.compass{width:120px;height:120px;border:2px solid var(--gold2);border-radius:50%;margin:10px auto;position:relative;background:var(--soft)}.compass i{position:absolute;left:50%;top:6px;width:4px;height:50px;background:var(--em);transform-origin:50% 54px;margin-left:-2px;border-radius:2px}
+#wrap{display:flex;align-items:flex-start}
+#side{width:260px;flex:0 0 260px;position:sticky;top:61px;height:calc(100vh - 61px);overflow:auto;background:var(--card);border-inline-end:1px solid var(--bd);padding:16px 12px}
+#side a{display:flex;justify-content:space-between;gap:8px;padding:8px 14px;border-radius:12px;color:var(--tx);text-decoration:none;font-size:16px}
+#side a:hover{background:var(--soft)}#side a.on{background:var(--dk2);color:#fff}#side b{font-size:12px;opacity:.7;font-family:Inter}#side h4{color:var(--gold);margin:16px 14px 4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+#main{flex:1;min-width:0}#menu{display:none}
+footer{background:var(--dk);color:#d9d2bb;text-align:center;padding:36px 5%;margin-top:30px;font-size:15px}footer b{color:var(--gold2)}
 [data-en]{display:none!important}body.en [data-ar]{display:none!important}body.en [data-en]{display:revert!important}
 body.en{direction:ltr}
-@media(max-width:600px){h1{font-size:32px}.ayah{font-size:21px}}
+.rv{opacity:0;transform:translateY(18px);transition:.6s}.rv.in{opacity:1;transform:none}
+@media(max-width:800px){#menu{display:inline-block}#side{position:fixed;top:60px;inset-inline-start:0;z-index:40;transform:translateX(110%);transition:.25s;width:80%;max-width:310px;height:calc(100vh - 60px);box-shadow:var(--sh)}body.en #side{transform:translateX(-110%)}#side.open{transform:none!important}.hero{padding:60px 6% 70px}section{padding:34px 5%}h2{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><div class="brand"><img src="logo.svg" alt=""><span data-ar>نور الإسلام</span><span data-en>Light of Islam</span></div>
-<nav class="m"><a href="#ayah"><span data-ar>آية اليوم</span><span data-en>Daily ayah</span></a><a href="#prayer"><span data-ar>الصلاة</span><span data-en>Prayer times</span></a><a href="#path"><span data-ar>رحلة التعلم</span><span data-en>Learning path</span></a><a href="#articles"><span data-ar>المقالات</span><span data-en>Articles</span></a><a href="#videos"><span data-ar>الفيديوهات</span><span data-en>Videos</span></a><a href="#quiz"><span data-ar>اختبار</span><span data-en>Quiz</span></a><a href="#faq"><span data-ar>أسئلة</span><span data-en>FAQ</span></a></nav>
-<div class="tools"><button id="th" aria-label="theme">☀/☾</button><button id="lg">EN / عربي</button></div></header>
 
-<div class="hero"><img src="logo.svg" alt="">
+<div class="tools"><button id="menu">☰ <span data-ar>الأقسام</span><span data-en>Menu</span></button><button id="th" aria-label="theme">☀/☾</button><button id="lg">EN / عربي</button></div></header>
+
+<div id="wrap"><aside id="side"></aside><div id="main">
+<div class="hv hero" id="top"><div class="bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><img src="logo.svg" alt="">
 <h1 data-ar>نور الإسلام</h1><h1 data-en>Light of Islam</h1>
-<p data-ar>قنوات تعليمية مبسطة لأساسيات الإسلام وأخلاقه، بفيديوهات متحركة هادئة ومصادر موثقة.</p>
-<p data-en>Simple educational channels on the basics of Islam and its ethics, with calm animated videos and cited sources.</p>
+<p data-ar>تعلّم أساسيات الإسلام وأخلاقه بهدوء ووضوح، مع مقالات موثقة وفيديوهات متحركة وأدوات يومية.</p>
+<p data-en>Learn the basics of Islam and its ethics calmly and clearly, with sourced articles, animated videos and daily tools.</p>
 <p class="hijri" id="dates"></p>
-<p><a class="btn" href="#path"><span data-ar>ابدأ رحلة التعلم</span><span data-en>Start learning</span></a> <a class="btn" href="#channels"><span data-ar>القنوات</span><span data-en>Channels</span></a></p></div>
+<div class="cta"><a class="btn p" href="#path"><span data-ar>ابدأ رحلة التعلم</span><span data-en>Start learning</span></a><a class="btn g" href="#/s/all"><span data-ar>تصفح المقالات</span><span data-en>Browse articles</span></a></div></div>
+<div class="hv stats"><div class="stat"><b id="st-a">--</b><span><span data-ar>مقالة</span><span data-en>Articles</span></span></div><div class="stat"><b id="st-s">--</b><span><span data-ar>قسم</span><span data-en>Sections</span></span></div><div class="stat"><b>2</b><span><span data-ar>لغتان</span><span data-en>Languages</span></span></div><div class="stat"><b>5</b><span><span data-ar>صلوات يوميًا</span><span data-en>Daily prayers</span></span></div></div>
 
-<section id="ayah"><h2><span data-ar>آية اليوم</span><span data-en>Ayah of the day</span></h2>
-<div class="card"><div class="ayah" id="ay-ar">...</div><p class="center" id="ay-en"></p><p class="center"><small id="ay-ref"></small></p>
+<section class="hv" id="ayah"><h2><span data-ar>آية اليوم</span><span data-en>Ayah of the day</span></h2>
+<div class="card ayahbox"><div class="ayah" id="ay-ar">...</div><p class="center" id="ay-en"></p><p class="center"><small id="ay-ref"></small></p>
 <p class="center"><button id="ay-new"><span data-ar>آية أخرى</span><span data-en>Another ayah</span></button></p>
 <small class="center"><span data-ar>النص من api.alquran.cloud</span><span data-en>Text from api.alquran.cloud</span></small></div></section>
 
-<section id="prayer"><h2><span data-ar>مواقيت الصلاة والقبلة</span><span data-en>Prayer times and Qibla</span></h2>
+<section class="hv" id="prayer"><h2><span data-ar>مواقيت الصلاة والقبلة</span><span data-en>Prayer times and Qibla</span></h2>
 <div class="grid"><div class="card"><h3 id="pt-city"></h3><p id="pt-next" class="center" style="font-size:20px"></p><table id="pt-table"></table>
 <p><button id="pt-loc"><span data-ar>استخدم موقعي</span><span data-en>Use my location</span></button></p><small>Aladhan API</small></div>
 <div class="card center"><h3><span data-ar>اتجاه القبلة</span><span data-en>Qibla direction</span></h3><div class="compass"><i id="needle"></i></div><p id="qibla">--</p><small><span data-ar>الزاوية من الشمال الحقيقي. اضغط "استخدم موقعي" لحسابها.</span><span data-en>Angle from true north. Press "Use my location" to compute it.</span></small></div>
 <div class="card center"><h3><span data-ar>المسبحة</span><span data-en>Tasbih counter</span></h3><div class="tasbih" id="tc">0</div><button id="tp"><span data-ar>سبّح</span><span data-en>Count</span></button> <button id="tr"><span data-ar>إعادة</span><span data-en>Reset</span></button></div></div></section>
 
-<section id="path"><h2><span data-ar>رحلة التعلم</span><span data-en>Learning path</span></h2>
+<section class="hv" id="path"><h2><span data-ar>رحلة التعلم</span><span data-en>Learning path</span></h2>
 <div class="bar"><i id="pbar"></i></div><p id="pcount"></p><div class="grid" id="steps"></div></section>
 
-<section id="articles"><h2><span data-ar>المقالات</span><span data-en>Articles</span></h2>
-<input type="search" id="q" placeholder="بحث / Search"><div class="chips" id="chips"></div><div class="grid" id="alist"></div></section>
+<section class="hv" id="sections"><h2><span data-ar>الأقسام</span><span data-en>Sections</span></h2><div class="grid" id="seclist"></div></section>
 
-<section id="videos"><h2><span data-ar>الفيديوهات</span><span data-en>Videos</span></h2>
+<section id="articles" style="display:none"><h2 id="sectitle"></h2><p id="secdesc"></p>
+<input type="search" id="q" placeholder="بحث / Search"><div class="chips" id="chips" style="display:none"></div><div class="grid" id="alist"></div></section>
+
+<section class="hv" id="videos"><h2><span data-ar>الفيديوهات</span><span data-en>Videos</span></h2>
 <div class="chips" id="vchips"></div><div class="grid" id="vlist"></div></section>
 
-<section id="quiz"><h2><span data-ar>اختبر معلوماتك</span><span data-en>Test yourself</span></h2><div class="card" id="qbox"></div></section>
+<section class="hv" id="quiz"><h2><span data-ar>اختبر معلوماتك</span><span data-en>Test yourself</span></h2><div class="card" id="qbox"></div></section>
 
-<section id="faq"><h2><span data-ar>أسئلة شائعة</span><span data-en>Common questions</span></h2>
+<section class="hv" id="faq"><h2><span data-ar>أسئلة شائعة</span><span data-en>Common questions</span></h2>
 <details><summary><span data-ar>ما هي أركان الإسلام؟</span><span data-en>What are the pillars of Islam?</span></summary><p data-ar>خمسة: الشهادتان، والصلاة، والزكاة، وصوم رمضان، وحج البيت لمن استطاع.</p><p data-en>Five: the two testimonies, prayer, zakat, fasting in Ramadan, and pilgrimage to the House for those able.</p></details>
 <details><summary><span data-ar>كم عدد الصلوات المفروضة في اليوم؟</span><span data-en>How many prayers are obligatory each day?</span></summary><p data-ar>خمس صلوات: الفجر والظهر والعصر والمغرب والعشاء.</p><p data-en>Five: Fajr, Dhuhr, Asr, Maghrib and Isha.</p></details>
 <details><summary><span data-ar>كيف أدخل في الإسلام؟</span><span data-en>How does someone become Muslim?</span></summary><p data-ar>بالنطق بالشهادتين عن علم وإيمان: أشهد أن لا إله إلا الله وأشهد أن محمدًا رسول الله.</p><p data-en>By saying the two testimonies with knowledge and sincere belief: I bear witness that there is no god but Allah and that Muhammad is the Messenger of Allah.</p></details>
 <details><summary><span data-ar>هل المحتوى مأخوذ من مصادر موثقة؟</span><span data-en>Is the content based on reliable sources?</span></summary><p data-ar>نعم، نراجع الآيات من المصحف والأحاديث من كتب السنة المعتمدة، وننسب كل نص لمصدره.</p><p data-en>Yes. Verses are checked against the Quran and hadith against the recognized collections, and each text names its source.</p></details>
 <details><summary><span data-ar>لماذا لا توجد وجوه أو موسيقى في الفيديوهات؟</span><span data-en>Why no faces or music in the videos?</span></summary><p data-ar>نحرص على أن تكون الفيديوهات هادئة ومحترمة، رسوم متحركة بلا وجوه ولا موسيقى.</p><p data-en>We keep the videos calm and respectful: animation only, with no faces and no music.</p></details></section>
 
-<section id="channels"><h2><span data-ar>القنوات</span><span data-en>Channels</span></h2><div class="grid">
+<section class="hv" id="channels"><h2><span data-ar>القنوات</span><span data-en>Channels</span></h2><div class="grid">
 <div class="card"><h3><a href="https://www.youtube.com/@arkanwatareeq">YouTube</a></h3><small data-ar>القناة العربية @arkanwatareeq</small><small data-en>Arabic channel @arkanwatareeq</small></div>
 <div class="card"><h3><a href="https://www.youtube.com/@pillarsandpath">YouTube</a></h3><small data-ar>القناة الإنجليزية @pillarsandpath</small><small data-en>English channel @pillarsandpath</small></div>
 <div class="card"><h3><a href="https://www.instagram.com/arkanwatareeq/">Instagram</a></h3><small data-ar>الحساب العربي @arkanwatareeq</small><small data-en>Arabic account @arkanwatareeq</small></div>
 <div class="card"><h3><a href="https://www.tiktok.com/@.light.of.islam83">TikTok</a></h3><small data-ar>الحساب الإنجليزي</small><small data-en>English account</small></div></div></section>
 
-<footer><p><span data-ar>© نور الإسلام</span><span data-en>© Light of Islam</span></p><p><span data-ar>عدد الزيارات:</span><span data-en>Visits:</span> <b id="vc">--</b></p></footer>
+<footer><p><b><span data-ar>نور الإسلام</span><span data-en>Light of Islam</span></b></p><p><span data-ar>محتوى تعليمي مع ذكر المصادر. الآيات والأحاديث تُراجع قبل النشر.</span><span data-en>Educational content with sources. Verses and hadith are checked before publishing.</span></p><p><span data-ar>عدد الزيارات:</span><span data-en>Visits:</span> <b id="vc">--</b></p></footer></div></div>
 
 <script>
 var $=function(i){return document.getElementById(i)};
@@ -95,8 +120,8 @@ var AR=true;
 function S(a,e){return '<span data-ar>'+a+'</span><span data-en>'+e+'</span>'}
 function setLang(en){document.body.classList.toggle('en',en);document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';AR=!en;try{localStorage.lang=en?'en':'ar'}catch(e){}}
 $('lg').onclick=function(){setLang(AR)};
-$('th').onclick=function(){var l=document.body.classList.toggle('light');try{localStorage.th=l?'l':'d'}catch(e){}};
-try{if(localStorage.th=='l')document.body.classList.add('light');if(localStorage.lang=='en')setLang(true)}catch(e){}
+$('th').onclick=function(){var l=document.body.classList.toggle('dark');try{localStorage.th=l?'d':'l'}catch(e){}};
+try{if(localStorage.th=='d')document.body.classList.add('dark');if(localStorage.lang=='en')setLang(true)}catch(e){}
 /* dates */
 try{var d=new Date();$('dates').innerHTML=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{dateStyle:'full'}).format(d)+' | '+new Intl.DateTimeFormat('en-GB',{dateStyle:'full'}).format(d)}catch(e){}
 /* ayah of day */
@@ -115,15 +140,25 @@ $('pt-loc').onclick=function(){if(!navigator.geolocation)return;navigator.geoloc
 /* tasbih */
 var c=+(localStorage.tc||0);$('tc').textContent=c;$('tp').onclick=function(){c++;$('tc').textContent=c;try{localStorage.tc=c}catch(e){}};$('tr').onclick=function(){c=0;$('tc').textContent=0;try{localStorage.tc=0}catch(e){}};
 /* learning path */
-var PATH=[['الشهادتان','The two testimonies','articles/shahada-la-ilaha-illa-allah.html'],['الصلاة','Prayer','articles/what-is-salah.html'],['الوضوء','Wudu',''],['الصلاة خطوة بخطوة','Prayer step by step',''],['الزكاة','Zakat',''],['الصيام','Fasting',''],['الحج','Hajj',''],['أركان الإيمان الستة','Six pillars of faith','articles/six-pillars-of-faith.html'],['الأخلاق','Ethics','']],PATH=PATH.filter(function(p){return p[2]}),done={};try{done=JSON.parse(localStorage.done||'{}')}catch(e){}
+var PATH=[['الشهادتان','The two testimonies','articles/shahada-la-ilaha-illa-allah.html'],['الصلاة','Prayer','articles/what-is-salah.html'],['الوضوء','Wudu','articles/wudu-step-by-step.html'],['الصلاة خطوة بخطوة','Prayer step by step',''],['الزكاة','Zakat',''],['الصيام','Fasting',''],['الحج','Hajj',''],['أركان الإيمان الستة','Six pillars of faith','articles/six-pillars-of-faith.html'],['الأخلاق','Ethics','articles/good-character.html']],PATH=PATH.filter(function(p){return p[2]}),done={};try{done=JSON.parse(localStorage.done||'{}')}catch(e){}
 function drawPath(){var h='',n=0;PATH.forEach(function(p,i){if(done[i])n++;h+='<div class="card step"><input type="checkbox" data-i="'+i+'"'+(done[i]?' checked':'')+'><div><h3>'+(i+1)+'. '+S(p[0],p[1])+'</h3>'+(p[2]?'<a href="'+p[2]+'">'+S('اقرأ المقال','Read the article')+'</a>':'<small>'+S('قريبًا','Coming soon')+'</small>')+'</div></div>'});$('steps').innerHTML=h;$('pbar').style.width=(100*n/PATH.length)+'%';$('pcount').innerHTML=n+' / '+PATH.length+' '+S('مكتمل','done');
 document.querySelectorAll('#steps input').forEach(function(x){x.onchange=function(){done[x.dataset.i]=x.checked;try{localStorage.done=JSON.stringify(done)}catch(e){}drawPath()}})}drawPath();
 /* articles */
-var A=[],tp='all',TOP={all:['الكل','All'],basics:['الأساسيات','Basics'],faith:['العقيدة','Faith'],worship:['العبادات','Worship'],ethics:['الأخلاق','Ethics']};
+var A=[],tp='all',TOP={all:['الكل','All'],basics:['أركان الإسلام والأساسيات','Pillars of Islam and basics'],faith:['أركان الإيمان','Pillars of faith'],worship:['الصلاة والوضوء','Prayer and wudu'],stories:['قصص القرآن','Quran stories'],seerah:['السيرة النبوية','Seerah'],ethics:['الأخلاق والآداب','Ethics and manners'],qa:['أسئلة وأجوبة','Q&A'],newmuslim:['دليل المسلم الجديد','New Muslim guide'],duas:['الأدعية والأذكار','Duas and adhkar'],doubts:['إجابات هادئة للشبهات','Calm answers to doubts'],hadith:['الأحاديث','Hadith']};
+var IC={basics:'🕋',faith:'🌙',worship:'🤲',stories:'📖',seerah:'🏔️',ethics:'🌿',qa:'💬',newmuslim:'🌱',duas:'📿',doubts:'🕊️',hadith:'📜'};function drawSec(){var h='';Object.keys(TOP).forEach(function(k){if(k=='all')return;var l=A.filter(function(a){return a.topic==k});if(!l.length)return;h+='<div class="card"><div class="ico">'+(IC[k]||'')+'</div><h3>'+S(TOP[k][0],TOP[k][1])+'</h3><small>'+l.length+' '+S('مقال','article(s)')+'</small><p><a href="articles/'+l[0].slug+'.html">'+S(l[0].ar,l[0].en)+'</a></p><a class="btn" href="#/s/'+k+'">'+S('افتح القسم','Open section')+'</a></div>'});$('seclist').innerHTML=h;$('st-a').textContent=A.length;$('st-s').textContent=document.querySelectorAll('#seclist .card').length;}
 function drawA(){var q=$('q').value.toLowerCase(),h='';A.forEach(function(a){if(tp!='all'&&a.topic!=tp)return;if(q&&(a.ar+' '+a.en).toLowerCase().indexOf(q)<0)return;h+='<div class="card"><h3><a href="articles/'+a.slug+'.html">'+S(a.ar,a.en)+'</a></h3><small>'+S(TOP[a.topic]?TOP[a.topic][0]:'',TOP[a.topic]?TOP[a.topic][1]:'')+'</small></div>'});$('alist').innerHTML=h||'<p>--</p>'}
 function chipsA(){var ch='';Object.keys(TOP).forEach(function(k){if(k!='all'&&!A.some(function(a){return a.topic==k}))return;ch+='<button data-k="'+k+'" class="'+(k==tp?'on':'')+'">'+S(TOP[k][0],TOP[k][1])+'</button>'});$('chips').innerHTML=ch;
 document.querySelectorAll('#chips button').forEach(function(b){b.onclick=function(){tp=b.dataset.k;document.querySelectorAll('#chips button').forEach(function(x){x.classList.toggle('on',x==b)});drawA()}})}$('q').oninput=drawA;
-fetch('articles.json?'+day).then(function(r){return r.json()}).then(function(j){A=j.reverse();chipsA();drawA()});
+fetch('articles.json?'+day).then(function(r){return r.json()}).then(function(j){A=j.reverse();drawSec();drawSide();drawA()});
+
+/* sidebar + routing */
+function route(){var h=location.hash,m=h.match(/^#\/s\/(\w+)/),sec=m?m[1]:null;tp=sec&&sec!='all'?sec:'all';
+document.querySelectorAll('.hv').forEach(function(e){e.style.display=sec?'none':''});$('articles').style.display=sec?'':'none';
+if(sec){$('sectitle').innerHTML=TOP[sec]?S(TOP[sec][0],TOP[sec][1]):'';drawA();window.scrollTo(0,0)}
+document.querySelectorAll('#side a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==(sec?h.split('?')[0]:'#top'))});$('side').classList.remove('open')}
+function drawSide(){var h='<a href="#top">'+S('الرئيسية','Home')+'</a><h4>'+S('الأقسام','Sections')+'</h4>';Object.keys(TOP).forEach(function(k){if(k=='all')return;var n=A.filter(function(a){return a.topic==k}).length;if(!n)return;h+='<a href="#/s/'+k+'"><span>'+S(TOP[k][0],TOP[k][1])+'</span><b>'+n+'</b></a>'});
+h+='<a href="#/s/all"><span>'+S('كل المقالات','All articles')+'</span><b>'+A.length+'</b></a><h4>'+S('أدوات','Tools')+'</h4><a href="#prayer">'+S('مواقيت الصلاة','Prayer times')+'</a><a href="#path">'+S('رحلة التعلم','Learning path')+'</a><a href="#videos">'+S('الفيديوهات','Videos')+'</a><a href="#quiz">'+S('اختبار','Quiz')+'</a><a href="#faq">'+S('أسئلة','FAQ')+'</a><a href="#channels">'+S('القنوات','Channels')+'</a>';$('side').innerHTML=h;route()}
+$('menu').onclick=function(){$('side').classList.toggle('open')};window.addEventListener('hashchange',function(){if(location.hash.indexOf('#/s/')!=0&&$('articles').style.display!='none'){}route()});
 /* videos */
 var V=[],vf='all',VF={all:['الكل','All'],ar:['عربي','Arabic'],en:['إنجليزي','English'],short:['شورتس','Shorts'],long:['طويل','Long']};
 function drawV(){var h='';V.forEach(function(v){if(vf!='all'&&v.lang!=vf&&v.type!=vf)return;h+='<div class="card"><h3><a href="'+v.url+'">'+S(v.ar,v.en)+'</a></h3><small>'+S(v.src_ar,v.src_en)+'</small></div>'});$('vlist').innerHTML=h||'<p>--</p>'}
@@ -137,4 +172,5 @@ var q=Q[qi],h='<h3>'+(qi+1)+'/'+Q.length+' '+S(q[0],q[1])+'</h3>';q[2].forEach(f
 document.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var ok=+b.dataset.i==q[3];if(ok)sc++;b.classList.add(ok?'ok':'no');document.querySelectorAll('.opt').forEach(function(x){x.disabled=true});setTimeout(function(){qi++;drawQ()},900)}})}drawQ();
 /* visitor counter (abacus, free, no signup) */
 var u='https://abacus.jasoncameron.dev/'+(sessionStorage.seen?'get':'hit')+'/arkanwatareeq.github.io/visits';fetch(u).then(function(r){return r.json()}).then(function(j){$('vc').textContent=j.value;try{sessionStorage.seen=1}catch(e){}}).catch(function(){});
+document.querySelectorAll('section.hv').forEach(function(e){e.classList.add('rv')});if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});document.querySelectorAll('.rv').forEach(function(e){io.observe(e)})}else{document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})}
 </script></body></html>
