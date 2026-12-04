@@ -1,19 +1,116 @@
 [
-{"slug": "what-is-islam", "ar": "ما هو الإسلام؟", "en": "What is Islam?", "topic": "basics"},
-{"slug": "tawhid", "ar": "التوحيد، معنى لا إله إلا الله", "en": "Tawhid: the meaning of La ilaha illa Allah", "topic": "faith"},
-{"slug": "six-pillars-of-faith", "ar": "أركان الإيمان الستة", "en": "The six pillars of faith", "topic": "faith"},
-{"slug": "shahada-la-ilaha-illa-allah", "ar": "الشهادة الأولى: لا إله إلا الله", "en": "The first testimony", "topic": "basics"},
-{"slug": "shahada-muhammad-rasul-allah", "ar": "الشهادة الثانية: محمد رسول الله", "en": "The second testimony", "topic": "basics"},
-{"slug": "what-is-salah", "ar": "ما هي الصلاة؟ الركن الثاني من أركان الإسلام", "en": "What is prayer? The second pillar", "topic": "worship"},
-{"slug": "five-daily-prayers", "ar": "الصلوات الخمس وأوقاتها", "en": "The five daily prayers and their times", "topic": "worship"},
-{"slug": "wudu-step-by-step", "ar": "الوضوء خطوة بخطوة", "en": "Wudu step by step", "topic": "worship"},
-{"slug": "people-of-the-cave", "ar": "قصة أصحاب الكهف", "en": "The Story of the People of the Cave", "topic": "stories"},
-{"slug": "seerah-first-revelation", "ar": "السيرة: بداية الوحي", "en": "Seerah: The Beginning of Revelation", "topic": "seerah"},
-{"slug": "good-character", "ar": "حسن الخلق في الإسلام", "en": "Good Character in Islam", "topic": "ethics"},
-{"slug": "selected-hadith-intentions-brotherhood", "ar": "أحاديث مختارة: النية والأخوة والرفق", "en": "Selected Hadith: Intention, Brotherhood and Ease", "topic": "hadith"},
-{"slug": "daily-duas-and-adhkar", "ar": "أذكار وأدعية يومية بسيطة", "en": "Simple Daily Duas and Adhkar", "topic": "duas"},
-{"slug": "calm-answers-hardship-and-doubts", "ar": "إجابات هادئة: لماذا الابتلاء؟ وماذا أفعل عند الشك؟", "en": "Calm Answers: Why Hardship, and What to Do With Doubt", "topic": "doubts"},
-{"slug": "new-muslim-starter-guide", "ar": "دليل المسلم الجديد: أول الخطوات", "en": "New Muslim Starter Guide: First Steps", "topic": "newmuslim"},
-{"slug": "common-questions-answered", "ar": "أسئلة شائعة وإجابات مختصرة", "en": "Common Questions, Short Answers", "topic": "qa"},
-{"slug": "abu-bakr-in-the-cave", "ar": "قصص الصحابة: أبو بكر الصديق في الغار", "en": "Stories of the Companions: Abu Bakr in the Cave", "topic": "companions"}
+ {
+  "slug": "what-is-islam",
+  "ar": "ما هو الإسلام؟",
+  "en": "What is Islam?",
+  "topic": "basics"
+ },
+ {
+  "slug": "tawhid",
+  "ar": "التوحيد، معنى لا إله إلا الله",
+  "en": "Tawhid: the meaning of La ilaha illa Allah",
+  "topic": "faith"
+ },
+ {
+  "slug": "six-pillars-of-faith",
+  "ar": "أركان الإيمان الستة",
+  "en": "The six pillars of faith",
+  "topic": "faith"
+ },
+ {
+  "slug": "shahada-la-ilaha-illa-allah",
+  "ar": "الشهادة الأولى: لا إله إلا الله",
+  "en": "The first testimony",
+  "topic": "basics"
+ },
+ {
+  "slug": "shahada-muhammad-rasul-allah",
+  "ar": "الشهادة الثانية: محمد رسول الله",
+  "en": "The second testimony",
+  "topic": "basics"
+ },
+ {
+  "slug": "what-is-salah",
+  "ar": "ما هي الصلاة؟ الركن الثاني من أركان الإسلام",
+  "en": "What is prayer? The second pillar",
+  "topic": "worship"
+ },
+ {
+  "slug": "five-daily-prayers",
+  "ar": "الصلوات الخمس وأوقاتها",
+  "en": "The five daily prayers and their times",
+  "topic": "worship"
+ },
+ {
+  "slug": "wudu-step-by-step",
+  "ar": "الوضوء خطوة بخطوة",
+  "en": "Wudu step by step",
+  "topic": "worship"
+ },
+ {
+  "slug": "people-of-the-cave",
+  "ar": "قصة أصحاب الكهف",
+  "en": "The Story of the People of the Cave",
+  "topic": "stories"
+ },
+ {
+  "slug": "seerah-first-revelation",
+  "ar": "السيرة: بداية الوحي",
+  "en": "Seerah: The Beginning of Revelation",
+  "topic": "seerah"
+ },
+ {
+  "slug": "good-character",
+  "ar": "حسن الخلق في الإسلام",
+  "en": "Good Character in Islam",
+  "topic": "ethics"
+ },
+ {
+  "slug": "selected-hadith-intentions-brotherhood",
+  "ar": "أحاديث مختارة: النية والأخوة والرفق",
+  "en": "Selected Hadith: Intention, Brotherhood and Ease",
+  "topic": "hadith"
+ },
+ {
+  "slug": "daily-duas-and-adhkar",
+  "ar": "أذكار وأدعية يومية بسيطة",
+  "en": "Simple Daily Duas and Adhkar",
+  "topic": "duas"
+ },
+ {
+  "slug": "calm-answers-hardship-and-doubts",
+  "ar": "إجابات هادئة: لماذا الابتلاء؟ وماذا أفعل عند الشك؟",
+  "en": "Calm Answers: Why Hardship, and What to Do With Doubt",
+  "topic": "doubts"
+ },
+ {
+  "slug": "new-muslim-starter-guide",
+  "ar": "دليل المسلم الجديد: أول الخطوات",
+  "en": "New Muslim Starter Guide: First Steps",
+  "topic": "newmuslim"
+ },
+ {
+  "slug": "common-questions-answered",
+  "ar": "أسئلة شائعة وإجابات مختصرة",
+  "en": "Common Questions, Short Answers",
+  "topic": "qa"
+ },
+ {
+  "slug": "abu-bakr-in-the-cave",
+  "ar": "قصص الصحابة: أبو بكر الصديق في الغار",
+  "en": "Stories of the Companions: Abu Bakr in the Cave",
+  "topic": "companions"
+ },
+ {
+  "slug": "seerah-early-dawah",
+  "ar": "السيرة: بداية الدعوة وصبر المسلمين الأوائل",
+  "en": "Seerah: The Early Call and the Patience of the First Muslims",
+  "topic": "seerah"
+ },
+ {
+  "slug": "khadija-first-believer",
+  "ar": "قصص الصحابة: خديجة أم المؤمنين، أول من آمن",
+  "en": "Stories of the Companions: Khadijah, the First Believer",
+  "topic": "companions"
+ }
 ]
