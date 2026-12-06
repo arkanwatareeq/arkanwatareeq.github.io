@@ -112,5 +112,53 @@
   "ar": "قصص الصحابة: خديجة أم المؤمنين، أول من آمن",
   "en": "Stories of the Companions: Khadijah, the First Believer",
   "topic": "companions"
+ },
+ {
+  "slug": "why-do-we-pray",
+  "topic": "worship",
+  "ar": "لماذا نصلي؟ مكانة الصلاة في حياة المسلم",
+  "en": "Why Do We Pray? The Place of Prayer in a Muslim’s Life"
+ },
+ {
+  "slug": "salah-essentials",
+  "topic": "worship",
+  "ar": "الصلاة: شروطها وأركانها ببساطة",
+  "en": "Prayer: Its Conditions and Pillars, Simply Explained"
+ },
+ {
+  "slug": "seerah-isra-miraj",
+  "topic": "seerah",
+  "ar": "السيرة: الإسراء والمعراج، رحلة النور",
+  "en": "Seerah: Al-Isra and Al-Miraj, the Night Journey"
+ },
+ {
+  "slug": "umar-ibn-al-khattab",
+  "topic": "companions",
+  "ar": "قصص الصحابة: عمر بن الخطاب، من خصم إلى ناصر",
+  "en": "Stories of the Companions: Umar ibn Al-Khattab, from Opponent to Supporter"
+ },
+ {
+  "slug": "what-is-wudu",
+  "topic": "worship",
+  "ar": "ما هو الوضوء ولماذا نتوضأ؟",
+  "en": "What Is Wudu and Why Do Muslims Perform It?"
+ },
+ {
+  "slug": "virtues-of-wudu",
+  "topic": "worship",
+  "ar": "فضل الوضوء: طهارة البدن والقلب",
+  "en": "The Virtue of Wudu: Purity of Body and Heart"
+ },
+ {
+  "slug": "seerah-abyssinia",
+  "topic": "seerah",
+  "ar": "السيرة: الهجرة إلى الحبشة، ملاذ المستضعفين",
+  "en": "Seerah: The Migration to Abyssinia, Refuge of the Oppressed"
+ },
+ {
+  "slug": "bilal-ibn-rabah",
+  "topic": "companions",
+  "ar": "قصص الصحابة: بلال بن رباح، مؤذن الرسول",
+  "en": "Stories of the Companions: Bilal ibn Rabah, the Caller to Prayer"
  }
 ]
