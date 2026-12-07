@@ -160,5 +160,29 @@
   "topic": "companions",
   "ar": "قصص الصحابة: بلال بن رباح، مؤذن الرسول",
   "en": "Stories of the Companions: Bilal ibn Rabah, the Caller to Prayer"
+ },
+ {
+  "slug": "what-is-zakat",
+  "topic": "worship",
+  "ar": "ما هي الزكاة؟ الركن الثالث من أركان الإسلام",
+  "en": "What Is Zakat? The Third Pillar of Islam"
+ },
+ {
+  "slug": "zakat-nisab",
+  "topic": "worship",
+  "ar": "شروط الزكاة والنصاب: ممن تجب وكيف تحسب؟",
+  "en": "The Conditions of Zakat and the Nisab"
+ },
+ {
+  "slug": "seerah-hijrah",
+  "topic": "seerah",
+  "ar": "السيرة: الهجرة إلى المدينة، بداية دولة الإسلام",
+  "en": "Seerah: The Hijrah to Madinah"
+ },
+ {
+  "slug": "uthman-ibn-affan",
+  "topic": "companions",
+  "ar": "قصص الصحابة: عثمان بن عفان، ذو النورين",
+  "en": "Stories of the Companions: Uthman ibn Affan"
  }
 ]
