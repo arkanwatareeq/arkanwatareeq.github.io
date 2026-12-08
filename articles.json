@@ -184,5 +184,29 @@
   "topic": "companions",
   "ar": "قصص الصحابة: عثمان بن عفان، ذو النورين",
   "en": "Stories of the Companions: Uthman ibn Affan"
+ },
+ {
+  "slug": "what-is-fasting",
+  "ar": "ما هو الصيام؟ الركن الرابع من أركان الإسلام",
+  "en": "What Is Fasting? The Fourth Pillar of Islam",
+  "topic": "worship"
+ },
+ {
+  "slug": "fasting-rules",
+  "ar": "أحكام الصيام: من عليه الصيام وما يفسده",
+  "en": "The Rules of Fasting: Who Must Fast and What Breaks the Fast",
+  "topic": "worship"
+ },
+ {
+  "slug": "seerah-badr",
+  "ar": "غزوة بدر الكبرى: النصر الأول في رمضان",
+  "en": "The Battle of Badr: The First Victory in Ramadan",
+  "topic": "seerah"
+ },
+ {
+  "slug": "ali-ibn-abi-talib",
+  "ar": "علي بن أبي طالب رضي الله عنه",
+  "en": "Ali ibn Abi Talib, may God be pleased with him",
+  "topic": "companions"
  }
 ]
