@@ -208,5 +208,29 @@
   "ar": "علي بن أبي طالب رضي الله عنه",
   "en": "Ali ibn Abi Talib, may God be pleased with him",
   "topic": "companions"
+ },
+ {
+  "slug": "what-is-hajj",
+  "ar": "ما هو الحج؟ الركن الخامس من أركان الإسلام",
+  "en": "What Is Hajj? The Fifth Pillar of Islam",
+  "topic": "worship"
+ },
+ {
+  "slug": "hajj-rites",
+  "ar": "مناسك الحج خطوة بخطوة",
+  "en": "The Rites of Hajj Step by Step",
+  "topic": "worship"
+ },
+ {
+  "slug": "seerah-farewell-pilgrimage",
+  "ar": "حجة الوداع: الرحلة الأخيرة",
+  "en": "The Farewell Pilgrimage: The Final Journey",
+  "topic": "seerah"
+ },
+ {
+  "slug": "abdullah-ibn-abbas",
+  "ar": "عبد الله بن عباس: حبر الأمة وترجمان القرآن",
+  "en": "Abdullah ibn Abbas: The Scholar of the Ummah",
+  "topic": "companions"
  }
 ]
