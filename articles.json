@@ -1,236 +1,260 @@
 [
- {
-  "slug": "what-is-islam",
-  "ar": "ما هو الإسلام؟",
-  "en": "What is Islam?",
-  "topic": "basics"
- },
- {
-  "slug": "tawhid",
-  "ar": "التوحيد، معنى لا إله إلا الله",
-  "en": "Tawhid: the meaning of La ilaha illa Allah",
-  "topic": "faith"
- },
- {
-  "slug": "six-pillars-of-faith",
-  "ar": "أركان الإيمان الستة",
-  "en": "The six pillars of faith",
-  "topic": "faith"
- },
- {
-  "slug": "shahada-la-ilaha-illa-allah",
-  "ar": "الشهادة الأولى: لا إله إلا الله",
-  "en": "The first testimony",
-  "topic": "basics"
- },
- {
-  "slug": "shahada-muhammad-rasul-allah",
-  "ar": "الشهادة الثانية: محمد رسول الله",
-  "en": "The second testimony",
-  "topic": "basics"
- },
- {
-  "slug": "what-is-salah",
-  "ar": "ما هي الصلاة؟ الركن الثاني من أركان الإسلام",
-  "en": "What is prayer? The second pillar",
-  "topic": "worship"
- },
- {
-  "slug": "five-daily-prayers",
-  "ar": "الصلوات الخمس وأوقاتها",
-  "en": "The five daily prayers and their times",
-  "topic": "worship"
- },
- {
-  "slug": "wudu-step-by-step",
-  "ar": "الوضوء خطوة بخطوة",
-  "en": "Wudu step by step",
-  "topic": "worship"
- },
- {
-  "slug": "people-of-the-cave",
-  "ar": "قصة أصحاب الكهف",
-  "en": "The Story of the People of the Cave",
-  "topic": "stories"
- },
- {
-  "slug": "seerah-first-revelation",
-  "ar": "السيرة: بداية الوحي",
-  "en": "Seerah: The Beginning of Revelation",
-  "topic": "seerah"
- },
- {
-  "slug": "good-character",
-  "ar": "حسن الخلق في الإسلام",
-  "en": "Good Character in Islam",
-  "topic": "ethics"
- },
- {
-  "slug": "selected-hadith-intentions-brotherhood",
-  "ar": "أحاديث مختارة: النية والأخوة والرفق",
-  "en": "Selected Hadith: Intention, Brotherhood and Ease",
-  "topic": "hadith"
- },
- {
-  "slug": "daily-duas-and-adhkar",
-  "ar": "أذكار وأدعية يومية بسيطة",
-  "en": "Simple Daily Duas and Adhkar",
-  "topic": "duas"
- },
- {
-  "slug": "calm-answers-hardship-and-doubts",
-  "ar": "إجابات هادئة: لماذا الابتلاء؟ وماذا أفعل عند الشك؟",
-  "en": "Calm Answers: Why Hardship, and What to Do With Doubt",
-  "topic": "doubts"
- },
- {
-  "slug": "new-muslim-starter-guide",
-  "ar": "دليل المسلم الجديد: أول الخطوات",
-  "en": "New Muslim Starter Guide: First Steps",
-  "topic": "newmuslim"
- },
- {
-  "slug": "common-questions-answered",
-  "ar": "أسئلة شائعة وإجابات مختصرة",
-  "en": "Common Questions, Short Answers",
-  "topic": "qa"
- },
- {
-  "slug": "abu-bakr-in-the-cave",
-  "ar": "قصص الصحابة: أبو بكر الصديق في الغار",
-  "en": "Stories of the Companions: Abu Bakr in the Cave",
-  "topic": "companions"
- },
- {
-  "slug": "seerah-early-dawah",
-  "ar": "السيرة: بداية الدعوة وصبر المسلمين الأوائل",
-  "en": "Seerah: The Early Call and the Patience of the First Muslims",
-  "topic": "seerah"
- },
- {
-  "slug": "khadija-first-believer",
-  "ar": "قصص الصحابة: خديجة أم المؤمنين، أول من آمن",
-  "en": "Stories of the Companions: Khadijah, the First Believer",
-  "topic": "companions"
- },
- {
-  "slug": "why-do-we-pray",
-  "topic": "worship",
-  "ar": "لماذا نصلي؟ مكانة الصلاة في حياة المسلم",
-  "en": "Why Do We Pray? The Place of Prayer in a Muslim’s Life"
- },
- {
-  "slug": "salah-essentials",
-  "topic": "worship",
-  "ar": "الصلاة: شروطها وأركانها ببساطة",
-  "en": "Prayer: Its Conditions and Pillars, Simply Explained"
- },
- {
-  "slug": "seerah-isra-miraj",
-  "topic": "seerah",
-  "ar": "السيرة: الإسراء والمعراج، رحلة النور",
-  "en": "Seerah: Al-Isra and Al-Miraj, the Night Journey"
- },
- {
-  "slug": "umar-ibn-al-khattab",
-  "topic": "companions",
-  "ar": "قصص الصحابة: عمر بن الخطاب، من خصم إلى ناصر",
-  "en": "Stories of the Companions: Umar ibn Al-Khattab, from Opponent to Supporter"
- },
- {
-  "slug": "what-is-wudu",
-  "topic": "worship",
-  "ar": "ما هو الوضوء ولماذا نتوضأ؟",
-  "en": "What Is Wudu and Why Do Muslims Perform It?"
- },
- {
-  "slug": "virtues-of-wudu",
-  "topic": "worship",
-  "ar": "فضل الوضوء: طهارة البدن والقلب",
-  "en": "The Virtue of Wudu: Purity of Body and Heart"
- },
- {
-  "slug": "seerah-abyssinia",
-  "topic": "seerah",
-  "ar": "السيرة: الهجرة إلى الحبشة، ملاذ المستضعفين",
-  "en": "Seerah: The Migration to Abyssinia, Refuge of the Oppressed"
- },
- {
-  "slug": "bilal-ibn-rabah",
-  "topic": "companions",
-  "ar": "قصص الصحابة: بلال بن رباح، مؤذن الرسول",
-  "en": "Stories of the Companions: Bilal ibn Rabah, the Caller to Prayer"
- },
- {
-  "slug": "what-is-zakat",
-  "topic": "worship",
-  "ar": "ما هي الزكاة؟ الركن الثالث من أركان الإسلام",
-  "en": "What Is Zakat? The Third Pillar of Islam"
- },
- {
-  "slug": "zakat-nisab",
-  "topic": "worship",
-  "ar": "شروط الزكاة والنصاب: ممن تجب وكيف تحسب؟",
-  "en": "The Conditions of Zakat and the Nisab"
- },
- {
-  "slug": "seerah-hijrah",
-  "topic": "seerah",
-  "ar": "السيرة: الهجرة إلى المدينة، بداية دولة الإسلام",
-  "en": "Seerah: The Hijrah to Madinah"
- },
- {
-  "slug": "uthman-ibn-affan",
-  "topic": "companions",
-  "ar": "قصص الصحابة: عثمان بن عفان، ذو النورين",
-  "en": "Stories of the Companions: Uthman ibn Affan"
- },
- {
-  "slug": "what-is-fasting",
-  "ar": "ما هو الصيام؟ الركن الرابع من أركان الإسلام",
-  "en": "What Is Fasting? The Fourth Pillar of Islam",
-  "topic": "worship"
- },
- {
-  "slug": "fasting-rules",
-  "ar": "أحكام الصيام: من عليه الصيام وما يفسده",
-  "en": "The Rules of Fasting: Who Must Fast and What Breaks the Fast",
-  "topic": "worship"
- },
- {
-  "slug": "seerah-badr",
-  "ar": "غزوة بدر الكبرى: النصر الأول في رمضان",
-  "en": "The Battle of Badr: The First Victory in Ramadan",
-  "topic": "seerah"
- },
- {
-  "slug": "ali-ibn-abi-talib",
-  "ar": "علي بن أبي طالب رضي الله عنه",
-  "en": "Ali ibn Abi Talib, may God be pleased with him",
-  "topic": "companions"
- },
- {
-  "slug": "what-is-hajj",
-  "ar": "ما هو الحج؟ الركن الخامس من أركان الإسلام",
-  "en": "What Is Hajj? The Fifth Pillar of Islam",
-  "topic": "worship"
- },
- {
-  "slug": "hajj-rites",
-  "ar": "مناسك الحج خطوة بخطوة",
-  "en": "The Rites of Hajj Step by Step",
-  "topic": "worship"
- },
- {
-  "slug": "seerah-farewell-pilgrimage",
-  "ar": "حجة الوداع: الرحلة الأخيرة",
-  "en": "The Farewell Pilgrimage: The Final Journey",
-  "topic": "seerah"
- },
- {
-  "slug": "abdullah-ibn-abbas",
-  "ar": "عبد الله بن عباس: حبر الأمة وترجمان القرآن",
-  "en": "Abdullah ibn Abbas: The Scholar of the Ummah",
-  "topic": "companions"
- }
+  {
+    "slug": "what-is-islam",
+    "ar": "ما هو الإسلام؟",
+    "en": "What is Islam?",
+    "topic": "basics"
+  },
+  {
+    "slug": "tawhid",
+    "ar": "التوحيد، معنى لا إله إلا الله",
+    "en": "Tawhid: the meaning of La ilaha illa Allah",
+    "topic": "faith"
+  },
+  {
+    "slug": "six-pillars-of-faith",
+    "ar": "أركان الإيمان الستة",
+    "en": "The six pillars of faith",
+    "topic": "faith"
+  },
+  {
+    "slug": "shahada-la-ilaha-illa-allah",
+    "ar": "الشهادة الأولى: لا إله إلا الله",
+    "en": "The first testimony",
+    "topic": "basics"
+  },
+  {
+    "slug": "shahada-muhammad-rasul-allah",
+    "ar": "الشهادة الثانية: محمد رسول الله",
+    "en": "The second testimony",
+    "topic": "basics"
+  },
+  {
+    "slug": "what-is-salah",
+    "ar": "ما هي الصلاة؟ الركن الثاني من أركان الإسلام",
+    "en": "What is prayer? The second pillar",
+    "topic": "worship"
+  },
+  {
+    "slug": "five-daily-prayers",
+    "ar": "الصلوات الخمس وأوقاتها",
+    "en": "The five daily prayers and their times",
+    "topic": "worship"
+  },
+  {
+    "slug": "wudu-step-by-step",
+    "ar": "الوضوء خطوة بخطوة",
+    "en": "Wudu step by step",
+    "topic": "worship"
+  },
+  {
+    "slug": "people-of-the-cave",
+    "ar": "قصة أصحاب الكهف",
+    "en": "The Story of the People of the Cave",
+    "topic": "stories"
+  },
+  {
+    "slug": "seerah-first-revelation",
+    "ar": "السيرة: بداية الوحي",
+    "en": "Seerah: The Beginning of Revelation",
+    "topic": "seerah"
+  },
+  {
+    "slug": "good-character",
+    "ar": "حسن الخلق في الإسلام",
+    "en": "Good Character in Islam",
+    "topic": "ethics"
+  },
+  {
+    "slug": "selected-hadith-intentions-brotherhood",
+    "ar": "أحاديث مختارة: النية والأخوة والرفق",
+    "en": "Selected Hadith: Intention, Brotherhood and Ease",
+    "topic": "hadith"
+  },
+  {
+    "slug": "daily-duas-and-adhkar",
+    "ar": "أذكار وأدعية يومية بسيطة",
+    "en": "Simple Daily Duas and Adhkar",
+    "topic": "duas"
+  },
+  {
+    "slug": "calm-answers-hardship-and-doubts",
+    "ar": "إجابات هادئة: لماذا الابتلاء؟ وماذا أفعل عند الشك؟",
+    "en": "Calm Answers: Why Hardship, and What to Do With Doubt",
+    "topic": "doubts"
+  },
+  {
+    "slug": "new-muslim-starter-guide",
+    "ar": "دليل المسلم الجديد: أول الخطوات",
+    "en": "New Muslim Starter Guide: First Steps",
+    "topic": "newmuslim"
+  },
+  {
+    "slug": "common-questions-answered",
+    "ar": "أسئلة شائعة وإجابات مختصرة",
+    "en": "Common Questions, Short Answers",
+    "topic": "qa"
+  },
+  {
+    "slug": "abu-bakr-in-the-cave",
+    "ar": "قصص الصحابة: أبو بكر الصديق في الغار",
+    "en": "Stories of the Companions: Abu Bakr in the Cave",
+    "topic": "companions"
+  },
+  {
+    "slug": "seerah-early-dawah",
+    "ar": "السيرة: بداية الدعوة وصبر المسلمين الأوائل",
+    "en": "Seerah: The Early Call and the Patience of the First Muslims",
+    "topic": "seerah"
+  },
+  {
+    "slug": "khadija-first-believer",
+    "ar": "قصص الصحابة: خديجة أم المؤمنين، أول من آمن",
+    "en": "Stories of the Companions: Khadijah, the First Believer",
+    "topic": "companions"
+  },
+  {
+    "slug": "why-do-we-pray",
+    "topic": "worship",
+    "ar": "لماذا نصلي؟ مكانة الصلاة في حياة المسلم",
+    "en": "Why Do We Pray? The Place of Prayer in a Muslim’s Life"
+  },
+  {
+    "slug": "salah-essentials",
+    "topic": "worship",
+    "ar": "الصلاة: شروطها وأركانها ببساطة",
+    "en": "Prayer: Its Conditions and Pillars, Simply Explained"
+  },
+  {
+    "slug": "seerah-isra-miraj",
+    "topic": "seerah",
+    "ar": "السيرة: الإسراء والمعراج، رحلة النور",
+    "en": "Seerah: Al-Isra and Al-Miraj, the Night Journey"
+  },
+  {
+    "slug": "umar-ibn-al-khattab",
+    "topic": "companions",
+    "ar": "قصص الصحابة: عمر بن الخطاب، من خصم إلى ناصر",
+    "en": "Stories of the Companions: Umar ibn Al-Khattab, from Opponent to Supporter"
+  },
+  {
+    "slug": "what-is-wudu",
+    "topic": "worship",
+    "ar": "ما هو الوضوء ولماذا نتوضأ؟",
+    "en": "What Is Wudu and Why Do Muslims Perform It?"
+  },
+  {
+    "slug": "virtues-of-wudu",
+    "topic": "worship",
+    "ar": "فضل الوضوء: طهارة البدن والقلب",
+    "en": "The Virtue of Wudu: Purity of Body and Heart"
+  },
+  {
+    "slug": "seerah-abyssinia",
+    "topic": "seerah",
+    "ar": "السيرة: الهجرة إلى الحبشة، ملاذ المستضعفين",
+    "en": "Seerah: The Migration to Abyssinia, Refuge of the Oppressed"
+  },
+  {
+    "slug": "bilal-ibn-rabah",
+    "topic": "companions",
+    "ar": "قصص الصحابة: بلال بن رباح، مؤذن الرسول",
+    "en": "Stories of the Companions: Bilal ibn Rabah, the Caller to Prayer"
+  },
+  {
+    "slug": "what-is-zakat",
+    "topic": "worship",
+    "ar": "ما هي الزكاة؟ الركن الثالث من أركان الإسلام",
+    "en": "What Is Zakat? The Third Pillar of Islam"
+  },
+  {
+    "slug": "zakat-nisab",
+    "topic": "worship",
+    "ar": "شروط الزكاة والنصاب: ممن تجب وكيف تحسب؟",
+    "en": "The Conditions of Zakat and the Nisab"
+  },
+  {
+    "slug": "seerah-hijrah",
+    "topic": "seerah",
+    "ar": "السيرة: الهجرة إلى المدينة، بداية دولة الإسلام",
+    "en": "Seerah: The Hijrah to Madinah"
+  },
+  {
+    "slug": "uthman-ibn-affan",
+    "topic": "companions",
+    "ar": "قصص الصحابة: عثمان بن عفان، ذو النورين",
+    "en": "Stories of the Companions: Uthman ibn Affan"
+  },
+  {
+    "slug": "what-is-fasting",
+    "ar": "ما هو الصيام؟ الركن الرابع من أركان الإسلام",
+    "en": "What Is Fasting? The Fourth Pillar of Islam",
+    "topic": "worship"
+  },
+  {
+    "slug": "fasting-rules",
+    "ar": "أحكام الصيام: من عليه الصيام وما يفسده",
+    "en": "The Rules of Fasting: Who Must Fast and What Breaks the Fast",
+    "topic": "worship"
+  },
+  {
+    "slug": "seerah-badr",
+    "ar": "غزوة بدر الكبرى: النصر الأول في رمضان",
+    "en": "The Battle of Badr: The First Victory in Ramadan",
+    "topic": "seerah"
+  },
+  {
+    "slug": "ali-ibn-abi-talib",
+    "ar": "علي بن أبي طالب رضي الله عنه",
+    "en": "Ali ibn Abi Talib, may God be pleased with him",
+    "topic": "companions"
+  },
+  {
+    "slug": "what-is-hajj",
+    "ar": "ما هو الحج؟ الركن الخامس من أركان الإسلام",
+    "en": "What Is Hajj? The Fifth Pillar of Islam",
+    "topic": "worship"
+  },
+  {
+    "slug": "hajj-rites",
+    "ar": "مناسك الحج خطوة بخطوة",
+    "en": "The Rites of Hajj Step by Step",
+    "topic": "worship"
+  },
+  {
+    "slug": "seerah-farewell-pilgrimage",
+    "ar": "حجة الوداع: الرحلة الأخيرة",
+    "en": "The Farewell Pilgrimage: The Final Journey",
+    "topic": "seerah"
+  },
+  {
+    "slug": "abdullah-ibn-abbas",
+    "ar": "عبد الله بن عباس: حبر الأمة وترجمان القرآن",
+    "en": "Abdullah ibn Abbas: The Scholar of the Ummah",
+    "topic": "companions"
+  },
+  {
+    "slug": "belief-in-allah",
+    "ar": "الإيمان بالله: معناه وأثره في القلب",
+    "en": "Belief in God: What It Means",
+    "topic": "faith"
+  },
+  {
+    "slug": "belief-in-angels",
+    "ar": "الإيمان بالملائكة: من هم وما دورهم؟",
+    "en": "Belief in the Angels: Who They Are",
+    "topic": "faith"
+  },
+  {
+    "slug": "seerah-uhud",
+    "ar": "غزوة أحد: درس الطاعة والثبات",
+    "en": "The Battle of Uhud: A Lesson in Obedience",
+    "topic": "seerah"
+  },
+  {
+    "slug": "hamza-ibn-abd-al-muttalib",
+    "ar": "حمزة بن عبد المطلب: أسد الله",
+    "en": "Hamza ibn Abd al-Muttalib: The Lion of God",
+    "topic": "companions"
+  }
 ]
