@@ -280,5 +280,29 @@
   "ar": "خالد بن الوليد: سيف الله المسلول",
   "en": "Khalid ibn al-Walid: The Sword of God",
   "topic": "companions"
+ },
+ {
+  "slug": "belief-in-the-messengers",
+  "ar": "الإيمان بالرسل: لماذا أرسل الله الأنبياء؟",
+  "en": "Belief in the Messengers: Why Did God Send Prophets?",
+  "topic": "pillars"
+ },
+ {
+  "slug": "belief-in-the-divine-decree",
+  "ar": "الإيمان بالقدر: معناه وأثره في حياتك",
+  "en": "Belief in Divine Decree: What It Means for Your Life",
+  "topic": "pillars"
+ },
+ {
+  "slug": "seerah-hudaybiyyah",
+  "ar": "صلح الحديبية: كيف كان الفتح في ما نظنّه خسارة؟",
+  "en": "The Treaty of Hudaybiyyah: A Victory in What Looked Like a Loss",
+  "topic": "seerah"
+ },
+ {
+  "slug": "saad-ibn-abi-waqqas",
+  "ar": "سعد بن أبي وقاص: أول من رمى بسهم في سبيل الله",
+  "en": "Sa'd ibn Abi Waqqas: The First to Shoot an Arrow for God",
+  "topic": "companions"
  }
 ]
