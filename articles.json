@@ -328,5 +328,29 @@
   "ar": "مصعب بن عمير: أول سفير في الإسلام",
   "en": "Musab ibn Umayr: The First Ambassador of Islam",
   "topic": "companions"
+ },
+ {
+  "slug": "justice",
+  "ar": "العدل: مش بس بين الناس، بين أولادك كمان",
+  "en": "Justice: Not Only Between Strangers, but Between Your Children",
+  "topic": "ethics"
+ },
+ {
+  "slug": "patience",
+  "ar": "الصبر: مش انتظار، ده شغل",
+  "en": "Patience: Not Waiting, but Work",
+  "topic": "ethics"
+ },
+ {
+  "slug": "seerah-conquest-of-mecca",
+  "ar": "فتح مكة: يوم دخل النبي المدينة عفوًا",
+  "en": "The Conquest of Mecca: The Day He Entered in Pardon",
+  "topic": "seerah"
+ },
+ {
+  "slug": "abu-ubaydah-ibn-al-jarrah",
+  "ar": "أبو عبيدة بن الجراح: أمين هذه الأمة",
+  "en": "Abu Ubaydah ibn al-Jarrah: The Trustee of This Nation",
+  "topic": "companions"
  }
 ]
