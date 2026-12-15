@@ -352,5 +352,9 @@
   "ar": "أبو عبيدة بن الجراح: أمين هذه الأمة",
   "en": "Abu Ubaydah ibn al-Jarrah: The Trustee of This Nation",
   "topic": "companions"
- }
+ },
+ {"slug":"haya","ar":"الحياء: الخلق الذي يمنعك من القبيح","en":"Haya: The Quality That Keeps You From What Is Ugly","topic":"ethics"},
+ {"slug":"mercy","ar":"الرحمة: مش ضعف، دي قوة بتتحكم في نفسها","en":"Mercy Is Not Weakness: It Is Strength That Controls Itself","topic":"ethics"},
+ {"slug":"seerah-khaybar","ar":"غزوة خيبر: الفتح اللي جاء بعد الصلح","en":"The Expedition of Khaybar: The Opening That Came After the Treaty","topic":"seerah"},
+ {"slug":"zayd-ibn-haritha","ar":"زيد بن حارثة: الصحابي الذي ذُكر اسمه في القرآن","en":"Zayd ibn Harithah: The Companion Named in the Quran","topic":"companions"}
 ]
