@@ -353,8 +353,52 @@
   "en": "Abu Ubaydah ibn al-Jarrah: The Trustee of This Nation",
   "topic": "companions"
  },
- {"slug":"haya","ar":"الحياء: الخلق الذي يمنعك من القبيح","en":"Haya: The Quality That Keeps You From What Is Ugly","topic":"ethics"},
- {"slug":"mercy","ar":"الرحمة: مش ضعف، دي قوة بتتحكم في نفسها","en":"Mercy Is Not Weakness: It Is Strength That Controls Itself","topic":"ethics"},
- {"slug":"seerah-khaybar","ar":"غزوة خيبر: الفتح اللي جاء بعد الصلح","en":"The Expedition of Khaybar: The Opening That Came After the Treaty","topic":"seerah"},
- {"slug":"zayd-ibn-haritha","ar":"زيد بن حارثة: الصحابي الذي ذُكر اسمه في القرآن","en":"Zayd ibn Harithah: The Companion Named in the Quran","topic":"companions"}
+ {
+  "slug": "haya",
+  "ar": "الحياء: الخلق الذي يمنعك من القبيح",
+  "en": "Haya: The Quality That Keeps You From What Is Ugly",
+  "topic": "ethics"
+ },
+ {
+  "slug": "mercy",
+  "ar": "الرحمة: مش ضعف، دي قوة بتتحكم في نفسها",
+  "en": "Mercy Is Not Weakness: It Is Strength That Controls Itself",
+  "topic": "ethics"
+ },
+ {
+  "slug": "seerah-khaybar",
+  "ar": "غزوة خيبر: الفتح اللي جاء بعد الصلح",
+  "en": "The Expedition of Khaybar: The Opening That Came After the Treaty",
+  "topic": "seerah"
+ },
+ {
+  "slug": "zayd-ibn-haritha",
+  "ar": "زيد بن حارثة: الصحابي الذي ذُكر اسمه في القرآن",
+  "en": "Zayd ibn Harithah: The Companion Named in the Quran",
+  "topic": "companions"
+ },
+ {
+  "slug": "birr-al-walidayn",
+  "ar": "بر الوالدين: الباب الوسط للجنة",
+  "en": "Honouring Your Parents: The Middle Gate of Paradise",
+  "topic": "ethics"
+ },
+ {
+  "slug": "silat-al-rahim",
+  "ar": "صلة الرحم: مش مجاملة، دي عبادة",
+  "en": "Keeping Ties of Kinship: Worship, Not Etiquette",
+  "topic": "ethics"
+ },
+ {
+  "slug": "seerah-hunayn",
+  "ar": "غزوة حنين: يوم كادت الكثرة تغرّ",
+  "en": "The Battle of Hunayn: When Numbers Nearly Deceived",
+  "topic": "seerah"
+ },
+ {
+  "slug": "shukr",
+  "ar": "الشكر: مش كلمة، ده طريقة تعامل",
+  "en": "Gratitude: Not a Word, a Way of Dealing",
+  "topic": "ethics"
+ }
 ]
