@@ -1,33 +1,33 @@
 {
- "captured_at": "2026-12-17T05:30:00+04:00",
- "note": "Rewritten 2026-12-17 05:30 Dubai; the file is wiped by the nightly box rebuild, so this is rebuilt each morning from the live pages.",
+ "captured_at": "2026-12-17T17:20:00+04:00",
+ "note": "Evening point 17/12 17:20 Dubai. Long-video sums are from the 05:30 read (videos tab did not render rows at 17:20); both tracked longs unchanged.",
  "youtube_ar": {
   "channel_id": "UCNd_f_7iGH4AXnVayp_4eXA",
-  "subs": 70,
-  "total_views": 18616,
-  "video_count": 50,
-  "shorts_visible": 37,
-  "shorts_views_sum_display": 15290,
-  "shorts_median": 305,
+  "subs": 72,
+  "total_views": 20355,
+  "video_count": 51,
+  "shorts_visible": 30,
+  "shorts_views_sum_display": 12978,
+  "shorts_median": 349,
   "long_visible": 13,
   "long_views_sum_display": 46,
-  "long_per_1000_shorts_views": 3.0,
-  "source": "channel about/videos/shorts pages",
-  "captured_at": "2026-12-17T05:30:00+04:00"
+  "long_per_1000_shorts_views": 3.5,
+  "source": "channel about/shorts pages (public counter lags intraday)",
+  "captured_at": "2026-12-17T17:20:00+04:00"
  },
  "youtube_en": {
   "channel_id": "UCbzhb5IUQsqLYOaIiyNVkYQ",
-  "subs": 58,
-  "total_views": 6357,
-  "video_count": 53,
-  "shorts_visible": 40,
-  "shorts_views_sum_display": 6470,
-  "shorts_median": 130,
+  "subs": 59,
+  "total_views": 6498,
+  "video_count": 55,
+  "shorts_visible": 37,
+  "shorts_views_sum_display": 6090,
+  "shorts_median": 131,
   "long_visible": 13,
   "long_views_sum_display": 33,
-  "long_per_1000_shorts_views": 5.1,
+  "long_per_1000_shorts_views": 5.4,
   "source": "same",
-  "captured_at": "2026-12-17T05:30:00+04:00"
+  "captured_at": "2026-12-17T17:20:00+04:00"
  },
  "tiktok": {
   "handle": "@.light.of.islam83",
@@ -36,18 +36,59 @@
   "videos": 31,
   "lifetime_views": "unavailable",
   "source": "public profile HTML",
-  "captured_at": "2026-12-17T05:30:00+04:00"
+  "captured_at": "2026-12-17T17:20:00+04:00"
  },
  "site": {
   "visits_total": 44,
   "source": "abacus.jasoncameron.dev/get/arkanwatareeq.github.io/visits",
-  "captured_at": "2026-12-17T05:30:00+04:00"
+  "captured_at": "2026-12-17T17:20:00+04:00"
  },
  "instagram": {
   "status": "suspended",
-  "captured_at": "2026-12-17T05:30:00+04:00"
+  "captured_at": "2026-12-17T17:20:00+04:00"
  },
+ "tracked_longs": {
+  "ys_HyNoBKzQ_ar": 2,
+  "oFXM1K8Kadc_en": 4,
+  "captured_at": "2026-12-17T17:20:00+04:00"
+ },
+ "standouts": [
+  {
+   "channel": "ar",
+   "title": "مين عليه الصيام؟",
+   "views": 998,
+   "median": 349,
+   "ratio": 2.9
+  },
+  {
+   "channel": "en",
+   "title": "Why Do Muslims Pray? The Purpose of Salah (Salah Part 3)",
+   "views": 548,
+   "median": 131,
+   "ratio": 4.2
+  }
+ ],
+ "comparable_views_total": 26853,
  "earlier_points": [
+  {
+   "at": "2026-12-17T05:30:00+04:00",
+   "source": "morning report",
+   "youtube_ar": {
+    "subs": 70,
+    "total_views": 18616
+   },
+   "youtube_en": {
+    "subs": 58,
+    "total_views": 6357
+   },
+   "site": {
+    "visits_total": 44
+   },
+   "tiktok": {
+    "followers": 0,
+    "videos": 31
+   }
+  },
   {
    "at": "2026-12-16T17:20:00+04:00",
    "source": "evening report",
@@ -79,25 +120,5 @@
     "total_views": 6320
    }
   }
- ],
- "published_24h": {
-  "ar": [
-   "الأمانة long 11:30",
-   "الحياء short 12:00",
-   "الوفاء بالعهد 12:30",
-   "خيبر 13:00",
-   "أسئلة عن الحياء والعهد 13:30",
-   "سيف الله 20:00",
-   "الحياء long 21:00",
-   "مؤتة 22:30"
-  ],
-  "en": [
-   "A Promise Is a Debt 15:00",
-   "Haya Is Not Shyness 16:00",
-   "Khaybar 17:00",
-   "Questions on Haya and Promises 19:00",
-   "Haya Before God long 20:00"
-  ],
-  "verdict": "all on time, verified from channel feeds (UTC+4)"
- }
+ ]
 }
