@@ -400,5 +400,29 @@
   "ar": "الشكر: مش كلمة، ده طريقة تعامل",
   "en": "Gratitude: Not a Word, a Way of Dealing",
   "topic": "ethics"
+ },
+ {
+  "slug": "kalima-tayyiba",
+  "ar": "الكلمة الطيبة: شجرة مش جملة",
+  "en": "The Good Word: A Tree, Not a Sentence",
+  "topic": "ethics"
+ },
+ {
+  "slug": "al-jar-wal-dayf",
+  "ar": "الجار والضيف: حق مش مجاملة",
+  "en": "The Neighbour and the Guest: A Right, Not a Courtesy",
+  "topic": "ethics"
+ },
+ {
+  "slug": "seerah-fath-makkah",
+  "ar": "فتح مكة: يوم العفو",
+  "en": "The Conquest of Mecca: The Day of Pardon",
+  "topic": "seerah"
+ },
+ {
+  "slug": "abu-bakr-fi-al-ghar",
+  "ar": "أبو بكر في الغار: ثاني اثنين",
+  "en": "Abu Bakr in the Cave: The Second of Two",
+  "topic": "companions"
  }
 ]
