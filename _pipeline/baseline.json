@@ -1,0 +1,103 @@
+{
+ "captured_at": "2026-12-17T05:30:00+04:00",
+ "note": "Rewritten 2026-12-17 05:30 Dubai; the file is wiped by the nightly box rebuild, so this is rebuilt each morning from the live pages.",
+ "youtube_ar": {
+  "channel_id": "UCNd_f_7iGH4AXnVayp_4eXA",
+  "subs": 70,
+  "total_views": 18616,
+  "video_count": 50,
+  "shorts_visible": 37,
+  "shorts_views_sum_display": 15290,
+  "shorts_median": 305,
+  "long_visible": 13,
+  "long_views_sum_display": 46,
+  "long_per_1000_shorts_views": 3.0,
+  "source": "channel about/videos/shorts pages",
+  "captured_at": "2026-12-17T05:30:00+04:00"
+ },
+ "youtube_en": {
+  "channel_id": "UCbzhb5IUQsqLYOaIiyNVkYQ",
+  "subs": 58,
+  "total_views": 6357,
+  "video_count": 53,
+  "shorts_visible": 40,
+  "shorts_views_sum_display": 6470,
+  "shorts_median": 130,
+  "long_visible": 13,
+  "long_views_sum_display": 33,
+  "long_per_1000_shorts_views": 5.1,
+  "source": "same",
+  "captured_at": "2026-12-17T05:30:00+04:00"
+ },
+ "tiktok": {
+  "handle": "@.light.of.islam83",
+  "followers": 0,
+  "likes": 1,
+  "videos": 31,
+  "lifetime_views": "unavailable",
+  "source": "public profile HTML",
+  "captured_at": "2026-12-17T05:30:00+04:00"
+ },
+ "site": {
+  "visits_total": 44,
+  "source": "abacus.jasoncameron.dev/get/arkanwatareeq.github.io/visits",
+  "captured_at": "2026-12-17T05:30:00+04:00"
+ },
+ "instagram": {
+  "status": "suspended",
+  "captured_at": "2026-12-17T05:30:00+04:00"
+ },
+ "earlier_points": [
+  {
+   "at": "2026-12-16T17:20:00+04:00",
+   "source": "evening report",
+   "youtube_ar": {
+    "subs": 67,
+    "total_views": 18609
+   },
+   "youtube_en": {
+    "subs": 57,
+    "total_views": 6320
+   },
+   "site": {
+    "visits_total": 44
+   },
+   "tiktok": {
+    "followers": 0,
+    "videos": 30
+   }
+  },
+  {
+   "at": "2026-12-16T12:16:00+04:00",
+   "source": "noon report",
+   "youtube_ar": {
+    "subs": 63,
+    "total_views": 18609
+   },
+   "youtube_en": {
+    "subs": 57,
+    "total_views": 6320
+   }
+  }
+ ],
+ "published_24h": {
+  "ar": [
+   "الأمانة long 11:30",
+   "الحياء short 12:00",
+   "الوفاء بالعهد 12:30",
+   "خيبر 13:00",
+   "أسئلة عن الحياء والعهد 13:30",
+   "سيف الله 20:00",
+   "الحياء long 21:00",
+   "مؤتة 22:30"
+  ],
+  "en": [
+   "A Promise Is a Debt 15:00",
+   "Haya Is Not Shyness 16:00",
+   "Khaybar 17:00",
+   "Questions on Haya and Promises 19:00",
+   "Haya Before God long 20:00"
+  ],
+  "verdict": "all on time, verified from channel feeds (UTC+4)"
+ }
+}
