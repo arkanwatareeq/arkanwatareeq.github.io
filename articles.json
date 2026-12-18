@@ -424,5 +424,41 @@
   "ar": "أبو بكر في الغار: ثاني اثنين",
   "en": "Abu Bakr in the Cave: The Second of Two",
   "topic": "companions"
+ },
+ {
+  "slug": "al-wafa-bil-ahd",
+  "ar": "الوفاء بالعهد: وعدك مش كلام",
+  "en": "Keeping the Covenant: Your Word Is Not Small Talk",
+  "topic": "akhlaq"
+ },
+ {
+  "slug": "seerah-sulh-al-hudaybiyyah",
+  "ar": "صلح الحديبية: اتفاق شكله خسارة",
+  "en": "The Treaty of Hudaybiyyah: A Deal That Looked Like a Loss",
+  "topic": "seerah"
+ },
+ {
+  "slug": "salat-khushu",
+  "ar": "الخشوع في الصلاة: لما تقف بين إيدين ربك",
+  "en": "Khushu in Prayer: Standing Before Your Lord",
+  "topic": "curriculum"
+ },
+ {
+  "slug": "dhikr",
+  "ar": "الذكر: طمأنينة في وسط الزحمة",
+  "en": "Remembrance of God: Calm in the Middle of the Noise",
+  "topic": "curriculum"
+ },
+ {
+  "slug": "seerah-hijra-habasha",
+  "ar": "الهجرة إلى الحبشة: أول هروب في سبيل الدين",
+  "en": "The Migration to Abyssinia: The First Journey for the Faith",
+  "topic": "seerah"
+ },
+ {
+  "slug": "talha-ibn-ubaydillah",
+  "ar": "طلحة بن عبيد الله: اللي وقى بجسمه",
+  "en": "Talha ibn Ubaydillah: The Shield at Uhud",
+  "topic": "companions"
  }
 ]
