@@ -47,3 +47,24 @@ For every upload, in this order:
 - Arabic shorts: 13:00, 15:00, 17:00, 18:00 (Q&A last)
 - English shorts: 14:00, 16:00, 18:00, 19:00 (Q&A last)
 - TikTok English shorts: 21:00, 22:00, 23:00
+
+## Addendum 18 Dec, after fixing the EN batch
+
+Checking all ten of the 19/12 uploads showed five of them on `12:00 ص` while the picker
+looked right when typed. Two separate traps:
+
+1. In the **upload dialog**, typing into the time input sometimes leaves the component's
+   model at `12:00 ص` even though the field displays the typed time. The commit then
+   schedules midnight.
+2. In the **visibility dialog on an existing video**, typing never updates the model at
+   all (value mode and keystrokes mode both fail). What works is clicking the time field
+   and then clicking the wanted option in the dropdown list (`tp-yt-paper-item`, e.g.
+   `2:00 م`), then `تمّ`, then the page-level `حفظ`.
+
+So the reliable way to set a time anywhere in Studio is to pick it from the dropdown
+list, not to type it. And after every save, reopen the visibility dialog and read the
+field: it must show the intended time.
+
+Incident record: WH8f7eAbgNE (Mercy, EN) published at 00:00 on 18/12 instead of 20:00 —
+same midnight value. Five 19/12 EN uploads were found on `12:00 ص` and corrected on
+18/12 before they fired.
