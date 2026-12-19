@@ -199,8 +199,8 @@
  },
  {
   "slug": "seerah-badr",
-  "ar": "غزوة بدر الكبرى: النصر الأول في رمضان",
-  "en": "The Battle of Badr: The First Victory in Ramadan",
+  "ar": "غزوة بدر الكبرى: يوم الفرقان",
+  "en": "The Battle of Badr: The Day of Distinction",
   "topic": "seerah"
  },
  {
@@ -460,5 +460,17 @@
   "ar": "طلحة بن عبيد الله: اللي وقى بجسمه",
   "en": "Talha ibn Ubaydillah: The Shield at Uhud",
   "topic": "companions"
+ },
+ {
+  "slug": "hifz-al-lisan",
+  "ar": "حفظ اللسان: الكلمة اللي بتتوزن",
+  "en": "Guarding the Tongue: The Word That Is Weighed",
+  "topic": "akhlaq"
+ },
+ {
+  "slug": "al-niyya",
+  "ar": "النية: ليه بتعمل اللي بتعمله؟",
+  "en": "Intention: Why You Do What You Do",
+  "topic": "akhlaq"
  }
 ]
