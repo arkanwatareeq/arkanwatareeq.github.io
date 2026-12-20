@@ -472,5 +472,29 @@
   "ar": "النية: ليه بتعمل اللي بتعمله؟",
   "en": "Intention: Why You Do What You Do",
   "topic": "akhlaq"
+ },
+ {
+  "slug": "al-amanah-fi-al-amal",
+  "ar": "الأمانة في العمل: الشغل اللي مش بيتشيّك",
+  "en": "Trust at Work: The Job Nobody Is Watching",
+  "topic": "akhlaq"
+ },
+ {
+  "slug": "al-adl-bayna-al-awlad",
+  "ar": "العدل بين الأولاد: قبل ما تحس إنك عدلت",
+  "en": "Justice Between Your Children, Before You Feel Fair",
+  "topic": "akhlaq"
+ },
+ {
+  "slug": "seerah-tabuk",
+  "ar": "غزوة تبوك: الجيش اللي خرج في العُسرة",
+  "en": "Tabuk: The Army That Marched in Hardship",
+  "topic": "seerah"
+ },
+ {
+  "slug": "nusaybah-bint-kaab",
+  "ar": "نسيبة بنت كعب أم عمارة: الست اللي وقفت يوم أُحد",
+  "en": "Nusaybah bint Kab: The Woman Who Stood at Uhud",
+  "topic": "companions"
  }
 ]
