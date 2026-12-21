@@ -496,5 +496,29 @@
   "ar": "نسيبة بنت كعب أم عمارة: الست اللي وقفت يوم أُحد",
   "en": "Nusaybah bint Kab: The Woman Who Stood at Uhud",
   "topic": "companions"
+ },
+ {
+  "slug": "al-tawadu",
+  "ar": "التواضع: كيف يعرف الإنسان حجمه",
+  "en": "Humility: Knowing Your Real Size",
+  "topic": "ethics"
+ },
+ {
+  "slug": "al-kibr",
+  "ar": "الكبر: أول ذنب في التاريخ",
+  "en": "Pride: The First Sin",
+  "topic": "ethics"
+ },
+ {
+  "slug": "seerah-humility",
+  "ar": "النبي ﷺ في بيته: التواضع اللي محدش شافه",
+  "en": "The Prophet at Home: The Humility Nobody Saw",
+  "topic": "seerah"
+ },
+ {
+  "slug": "umar-tawadu",
+  "ar": "عمر بن الخطاب: الخليفة اللي كان بيحاسب نفسه",
+  "en": "Umar ibn al-Khattab: The Caliph Who Audited Himself",
+  "topic": "companions"
  }
 ]
