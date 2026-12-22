@@ -520,5 +520,29 @@
   "ar": "عمر بن الخطاب: الخليفة اللي كان بيحاسب نفسه",
   "en": "Umar ibn al-Khattab: The Caliph Who Audited Himself",
   "topic": "companions"
+ },
+ {
+  "slug": "salah-takbir",
+  "ar": "التكبير: أول كلمة بتدخل بيها على ربك",
+  "en": "The Opening Takbir: Your First Word to God",
+  "topic": "prayer"
+ },
+ {
+  "slug": "salah-sujud",
+  "ar": "السجود: أقرب مكان بينك وبين ربنا",
+  "en": "Sujud: The Closest You Get to God",
+  "topic": "prayer"
+ },
+ {
+  "slug": "salah-arkan",
+  "ar": "الأركان والواجبات والسنن: الفرق اللي بيريّحك",
+  "en": "Pillars, Duties and Sunnahs: Why the Difference Matters",
+  "topic": "prayer"
+ },
+ {
+  "slug": "salah-khushu",
+  "ar": "الخشوع: إزاي تصلي وانت حاضر",
+  "en": "Khushu: How to Pray and Actually Be There",
+  "topic": "prayer"
  }
 ]
