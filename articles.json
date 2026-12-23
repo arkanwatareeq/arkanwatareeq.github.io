@@ -544,5 +544,29 @@
   "ar": "الخشوع: إزاي تصلي وانت حاضر",
   "en": "Khushu: How to Pray and Actually Be There",
   "topic": "prayer"
+ },
+ {
+  "slug": "salah-qiyam",
+  "ar": "القيام والقراءة: أول وقفة بعد التكبير",
+  "en": "Standing and reciting: the first thing after the takbir",
+  "topic": "prayer"
+ },
+ {
+  "slug": "salah-ruku",
+  "ar": "الركوع: أول انحناء في الصلاة",
+  "en": "Bowing: the first bending in prayer",
+  "topic": "prayer"
+ },
+ {
+  "slug": "salah-tashahhud",
+  "ar": "التشهد والتسليم: آخر كلامك في الصلاة",
+  "en": "The tashahhud and the closing salaam",
+  "topic": "prayer"
+ },
+ {
+  "slug": "salah-jamaa",
+  "ar": "صلاة الجماعة: ليه بـ٢٧ درجة",
+  "en": "Praying in congregation: why twenty-seven degrees",
+  "topic": "prayer"
  }
 ]
