@@ -568,5 +568,29 @@
   "ar": "صلاة الجماعة: ليه بـ٢٧ درجة",
   "en": "Praying in congregation: why twenty-seven degrees",
   "topic": "prayer"
+ },
+ {
+  "slug": "salah-tasbih",
+  "ar": "تسبيح الركوع والسجود: الكلام اللي جوه الصلاة",
+  "en": "The tasbih of bowing and prostration: the words inside the prayer",
+  "topic": "prayer"
+ },
+ {
+  "slug": "salah-sunan",
+  "ar": "السنن الرواتب: الصلوات اللي بتتبني حوالين الفرض",
+  "en": "The regular sunnah prayers: what gets built around the obligatory prayer",
+  "topic": "prayer"
+ },
+ {
+  "slug": "salah-witr",
+  "ar": "الوتر: آخر صلاة الليل",
+  "en": "Witr: the last prayer of the night",
+  "topic": "prayer"
+ },
+ {
+  "slug": "salah-sahw",
+  "ar": "سجود السهو: لو غلطت في الصلاة",
+  "en": "The prostration of forgetfulness: when you make a mistake in prayer",
+  "topic": "prayer"
  }
 ]
