@@ -592,5 +592,29 @@
   "ar": "سجود السهو: لو غلطت في الصلاة",
   "en": "The prostration of forgetfulness: when you make a mistake in prayer",
   "topic": "prayer"
+ },
+ {
+  "slug": "wudu-steps",
+  "ar": "الوضوء خطوة بخطوة بالترتيب الصح",
+  "en": "Wudu step by step, in the right order",
+  "topic": "prayer"
+ },
+ {
+  "slug": "wudu-fard-sunnah",
+  "ar": "فرائض الوضوء وسننه: إيه اللي لو نسيته يبطل وضوءك",
+  "en": "The obligations and sunnahs of wudu: what invalidates it if missed",
+  "topic": "prayer"
+ },
+ {
+  "slug": "wudu-nawaqid",
+  "ar": "نواقض الوضوء: إيه اللي بيلغي وضوءك وإيه اللي مش بيلغيه",
+  "en": "What breaks wudu and what does not",
+  "topic": "prayer"
+ },
+ {
+  "slug": "wudu-mistakes",
+  "ar": "أشهر غلطتين في الوضوء: الراس مسح والوش غسل",
+  "en": "The two most common wudu mistakes: wiping the head, washing the face",
+  "topic": "prayer"
  }
 ]
