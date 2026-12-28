@@ -123,6 +123,10 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.5}
 .seg.sizes button{min-height:66px;font-size:21px;font-weight:800}
 .seg.nums{grid-template-columns:repeat(5,1fr);gap:8px}
 .seg.nums button{min-height:56px;font-size:18px;font-weight:800;border-radius:12px}
+.seg.pours{grid-template-columns:repeat(3,1fr);gap:8px}
+.seg.pours button{min-height:64px;font-size:17px;font-weight:800;border-radius:12px;flex-direction:column;gap:1px;line-height:1.2;padding:6px 2px}
+.seg.pours .en{font-size:11.5px;font-weight:600;color:var(--ink2)}
+.seg.pours button[aria-pressed="true"] .en{color:#8a3208}
 .quick{display:flex;gap:8px;margin-top:8px}
 .quick button{
   flex:1;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:15.5px;color:var(--ink2)
@@ -341,9 +345,21 @@ body.no-tabs .calcbar{display:none}
           </div>
         </div>
         <div class="field" style="margin-bottom:0">
-          <label class="lbl" for="f-pour">نوع الصب</label>
-          <input class="inp" id="f-pour" list="dl-pour" placeholder="مثال: مضخة">
-          <datalist id="dl-pour"></datalist>
+          <span class="lbl">نوع الصب</span>
+          <div class="seg pours" id="seg-pour">
+            <button type="button" data-v="نظافة"><span class="ar">نظافة</span><span class="en">Blinding</span></button>
+            <button type="button" data-v="أرضية"><span class="ar">أرضية</span><span class="en">Slab on grade</span></button>
+            <button type="button" data-v="قواعد"><span class="ar">قواعد</span><span class="en">Footings</span></button>
+            <button type="button" data-v="بيمات"><span class="ar">بيمات</span><span class="en">Beams</span></button>
+            <button type="button" data-v="سقف"><span class="ar">سقف</span><span class="en">Roof slab</span></button>
+            <button type="button" data-v="أعمدة"><span class="ar">أعمدة</span><span class="en">Columns</span></button>
+            <button type="button" data-v="برابيت"><span class="ar">برابيت</span><span class="en">Parapet</span></button>
+            <button type="button" data-v="جدار"><span class="ar">جدار</span><span class="en">Wall</span></button>
+            <button type="button" data-v="__other">تاني</button>
+          </div>
+          <div id="pourOtherWrap" hidden style="margin-top:10px">
+            <input class="inp" id="f-pour-other" placeholder="اكتب نوع الصب">
+          </div>
         </div>
       </div>
 
@@ -640,12 +656,20 @@ $('#listBody').addEventListener('click',function(e){
 });
 
 /* ---------- form ---------- */
-var editId=null, roadVal='open', statusVal='booked', sizeVals=[], slumpVal='', kindVal='', pumpVals=[];
+var editId=null, roadVal='open', statusVal='booked', sizeVals=[], slumpVal='', kindVal='', pumpVals=[], pourVal='', pourOther=false;
 function setOne(sel,val){
   $$(sel+' button').forEach(function(b){b.setAttribute('aria-pressed', b.getAttribute('data-v')===val?'true':'false')});
 }
 function toggleOne(sel,val,cur){
   var now=(cur===val)?'':val; setOne(sel,now); return now;
+}
+function syncPours(){
+  $$('#seg-pour button').forEach(function(b){
+    var v=b.getAttribute('data-v');
+    var on = (v==='__other') ? pourOther : (!pourOther && pourVal===v);
+    b.setAttribute('aria-pressed', on?'true':'false');
+  });
+  $('#pourOtherWrap').hidden=!pourOther;
 }
 function syncMixExtra(){
   var on=!!($('#f-mix').value||'').trim();
@@ -684,7 +708,8 @@ function fillPumps(current){
 }
 function fillDatalists(){
   function fill(id,arr){
-    $(id).innerHTML=arr.map(function(v){return '<option value="'+esc(v)+'"></option>'}).join('');
+    var el=$(id); if(!el)return;
+    el.innerHTML=arr.map(function(v){return '<option value="'+esc(v)+'"></option>'}).join('');
   }
   var customers={};
   store.all().forEach(function(b){ if(b.customer)customers[b.customer]=1 });
@@ -695,7 +720,8 @@ function fillDatalists(){
 }
 function resetForm(){
   editId=null; roadVal='open'; statusVal='booked'; sizeVals=[];
-  slumpVal=''; kindVal='';
+  slumpVal=''; kindVal=''; pourVal=''; pourOther=false;
+  $('#f-pour-other').value=''; syncPours();
   setSizes([]); setOne('#seg-slump',''); setOne('#seg-kind','');
   $('#form').reset();
   $('#f-date').value=todayISO();
@@ -725,7 +751,9 @@ function openForm(id,presetDate){
     setOne('#seg-slump',slumpVal); setOne('#seg-kind',kindVal);
     syncMixExtra();
     $('#f-mix').value=b.mix||'';
-    $('#f-pour').value=b.pour||'';
+    pourVal=b.pour||''; pourOther=(pourVal&&['نظافة','أرضية','قواعد','بيمات','سقف','أعمدة','برابيت','جدار'].indexOf(pourVal)<0);
+    $('#f-pour-other').value=pourOther?pourVal:'';
+    syncPours();
     $('#f-order').value=b.order||'';
     $('#f-truck').value=b.truck||'';
     $('#f-notes').value=b.notes||'';
@@ -737,6 +765,14 @@ function openForm(id,presetDate){
     updateDateHint();
   }
 }
+$('#seg-pour').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-v]'); if(!b)return;
+  var v=b.getAttribute('data-v');
+  if(v==='__other'){ pourOther=!pourOther; if(pourOther)pourVal=''; }
+  else { pourOther=false; pourVal=(pourVal===v)?'':v; }
+  syncPours();
+  if(pourOther)setTimeout(function(){var i=$('#f-pour-other'); if(i)i.focus()},60);
+});
 $('#seg-pump').addEventListener('click',function(e){
   var b=e.target.closest('button[data-v]'); if(!b)return;
   var v=b.getAttribute('data-v'), i=pumpVals.indexOf(v);
@@ -798,7 +834,7 @@ $('#form').addEventListener('submit',function(e){
     date:date, customer:customer, qty:qty,
     place:$('#f-place').value.trim(), time:$('#f-time').value,
     road:roadVal, pumps:pumpVals.slice(), pump:pumpVals.join(' + '), sizes:sizeVals.slice(),
-    mix:$('#f-mix').value.trim(), slump:slumpVal, kind:kindVal, pour:$('#f-pour').value.trim(),
+    mix:$('#f-mix').value.trim(), slump:slumpVal, kind:kindVal, pour:(pourOther?$('#f-pour-other').value.trim():pourVal),
     order:$('#f-order').value.trim(), truck:$('#f-truck').value.trim(),
     notes:$('#f-notes').value.trim(), status:statusVal,
     createdAt: editId ? ((store.get(editId)||{}).createdAt||new Date().toISOString()) : new Date().toISOString(),
