@@ -119,6 +119,8 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.5}
 .seg button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);color:#8a3208}
 .seg.three{grid-template-columns:1fr 1fr 1fr}
 .seg.three button{font-size:16.5px;min-height:56px}
+.seg.sizes{grid-template-columns:repeat(3,1fr);gap:12px}
+.seg.sizes button{min-height:66px;font-size:21px;font-weight:800}
 .quick{display:flex;gap:8px;margin-top:8px}
 .quick button{
   flex:1;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:15.5px;color:var(--ink2)
@@ -303,6 +305,15 @@ body.no-tabs .calcbar{display:none}
         <div class="field">
           <label class="lbl" for="f-pump">رقم المضخة</label>
           <select class="inp" id="f-pump"></select>
+        </div>
+        <div class="field">
+          <span class="lbl">مقاس المضخة</span>
+          <div class="seg sizes" id="seg-size">
+            <button type="button" data-v="36" aria-pressed="false">36</button>
+            <button type="button" data-v="42" aria-pressed="false">42</button>
+            <button type="button" data-v="56" aria-pressed="false">56</button>
+          </div>
+          <div class="small muted" style="margin-top:6px">تقدر تختار أكتر من مقاس</div>
         </div>
         <div class="field">
           <label class="lbl" for="f-mix">نوع الخلطة</label>
@@ -531,6 +542,7 @@ function cardHTML(b){
   var chips='';
   if(b.time)chips+='<span class="chip">🕒 '+esc(fmtTime(b.time))+'</span>';
   if(b.pump)chips+='<span class="chip">مضخة '+esc(b.pump)+'</span>';
+  if(b.sizes&&b.sizes.length)chips+='<span class="chip">مقاس '+esc(b.sizes.join(' + '))+'</span>';
   if(b.order)chips+='<span class="chip">أوردر '+esc(b.order)+'</span>';
   if(b.truck)chips+='<span class="chip">عربية '+esc(b.truck)+'</span>';
   if(b.road==='blocked')chips+='<span class="chip warn">الطريق ممنوع</span>';
@@ -606,7 +618,13 @@ $('#listBody').addEventListener('click',function(e){
 });
 
 /* ---------- form ---------- */
-var editId=null, roadVal='open', statusVal='booked';
+var editId=null, roadVal='open', statusVal='booked', sizeVals=[];
+function setSizes(arr){
+  sizeVals=(arr||[]).map(String);
+  $$('#seg-size button').forEach(function(btn){
+    btn.setAttribute('aria-pressed', sizeVals.indexOf(btn.getAttribute('data-v'))>-1?'true':'false');
+  });
+}
 function setSeg(sel,val){
   $$(sel+' button').forEach(function(btn){
     btn.setAttribute('aria-pressed', btn.getAttribute('data-v')===val ? 'true':'false');
@@ -633,7 +651,8 @@ function fillDatalists(){
   fill('#dl-pour',listGet(KPOUR,POUR_DEFAULT));
 }
 function resetForm(){
-  editId=null; roadVal='open'; statusVal='booked';
+  editId=null; roadVal='open'; statusVal='booked'; sizeVals=[];
+  setSizes([]);
   $('#form').reset();
   $('#f-date').value=todayISO();
   setSeg('#seg-road','open'); setSeg('#seg-status','booked');
@@ -656,6 +675,7 @@ function openForm(id,presetDate){
     $('#f-place').value=b.place||'';
     $('#f-time').value=b.time||'';
     fillPumps(b.pump||'');
+    setSizes(b.sizes||[]);
     $('#f-mix').value=b.mix||'';
     $('#f-pour').value=b.pour||'';
     $('#f-order').value=b.order||'';
@@ -668,6 +688,13 @@ function openForm(id,presetDate){
     updateDateHint();
   }
 }
+$('#seg-size').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-v]'); if(!b)return;
+  var v=b.getAttribute('data-v'), i=sizeVals.indexOf(v);
+  if(i>-1)sizeVals.splice(i,1); else sizeVals.push(v);
+  sizeVals.sort(function(a,c){return +a-+c});
+  setSizes(sizeVals);
+});
 $('#seg-road').addEventListener('click',function(e){
   var b=e.target.closest('button[data-v]'); if(!b)return;
   roadVal=b.getAttribute('data-v'); setSeg('#seg-road',roadVal);
@@ -704,7 +731,7 @@ $('#form').addEventListener('submit',function(e){
     id: editId || ('b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),
     date:date, customer:customer, qty:qty,
     place:$('#f-place').value.trim(), time:$('#f-time').value,
-    road:roadVal, pump:$('#f-pump').value.trim(),
+    road:roadVal, pump:$('#f-pump').value.trim(), sizes:sizeVals.slice(),
     mix:$('#f-mix').value.trim(), pour:$('#f-pour').value.trim(),
     order:$('#f-order').value.trim(), truck:$('#f-truck').value.trim(),
     notes:$('#f-notes').value.trim(), status:statusVal,
@@ -733,6 +760,7 @@ function bookingText(b){
   t+=line('وقت التحميل',b.time?fmtTime(b.time):'');
   t+=line('الطريق',b.road==='blocked'?'ممنوع':'مفتوح');
   t+=line('رقم المضخة',b.pump);
+  t+=line('مقاس المضخة',(b.sizes||[]).join('، '));
   t+=line('نوع الخلطة',b.mix);
   t+=line('نوع الصب',b.pour);
   t+=line('رقم الأوردر',b.order);
@@ -757,6 +785,7 @@ function dayText(iso){
     if(b.mix)parts.push(b.mix);
     if(b.pour)parts.push(b.pour);
     if(b.pump)parts.push('مضخة '+b.pump);
+    if(b.sizes&&b.sizes.length)parts.push('مقاس '+b.sizes.join('+'));
     if(b.truck)parts.push('عربية '+b.truck);
     if(b.order)parts.push('أوردر '+b.order);
     if(b.road==='blocked')parts.push('الطريق ممنوع');
@@ -797,11 +826,11 @@ function csvCell(v){
 function downloadCSV(){
   var all=store.all().sort(function(x,y){ if(x.date!==y.date)return x.date<y.date?1:-1; return (x.time||'')<(y.time||'')?-1:1 });
   if(!all.length){toast('مفيش حجوزات تنزّلها');return}
-  var head=['التاريخ','الوقت','العميل','الكمية (م3)','المكان','الطريق','رقم المضخة','نوع الخلطة','نوع الصب','رقم الأوردر','رقم العربية','الحالة','ملاحظات'];
+  var head=['التاريخ','الوقت','العميل','الكمية (م3)','المكان','الطريق','رقم المضخة','مقاس المضخة','نوع الخلطة','نوع الصب','رقم الأوردر','رقم العربية','الحالة','ملاحظات'];
   var lines=[head.map(csvCell).join(',')];
   all.forEach(function(b){
     lines.push([b.date,b.time,b.customer,fmtQty(b.qty),b.place,(b.road==='blocked'?'ممنوع':'مفتوح'),
-      b.pump,b.mix,b.pour,b.order,b.truck,STATUS[b.status]||STATUS.booked,b.notes].map(csvCell).join(','));
+      b.pump,(b.sizes||[]).join('، '),b.mix,b.pour,b.order,b.truck,STATUS[b.status]||STATUS.booked,b.notes].map(csvCell).join(','));
   });
   var blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
   var url=URL.createObjectURL(blob);
