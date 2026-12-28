@@ -1066,7 +1066,10 @@ function fixPad(){
   var h=0;
   if(t&&getComputedStyle(t).display!=='none')h+=t.offsetHeight;
   if(c&&getComputedStyle(c).display!=='none')h+=c.offsetHeight;
-  document.body.style.paddingBottom=(h+16)+'px';
+  var b=document.querySelector('#netlify-badge,[data-netlify-badge],.netlify-badge'), extra=0;
+  if(b&&b.getBoundingClientRect().height>0)extra=b.getBoundingClientRect().height+10;
+  if(!extra&&/\.netlify\.app$/.test(location.hostname))extra=64;
+  document.body.style.paddingBottom=(h+extra+16)+'px';
 }
 window.addEventListener('resize',function(){fixPad()});
 function isoOf(y,m,d){return y+'-'+pad2(m)+'-'+pad2(d)}
