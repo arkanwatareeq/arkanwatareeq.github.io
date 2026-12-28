@@ -302,7 +302,7 @@ body.no-tabs .calcbar{display:none}
         </div>
         <div class="field">
           <label class="lbl" for="f-pump">رقم المضخة</label>
-          <input class="inp" id="f-pump" placeholder="مثال: 12" enterkeyhint="next">
+          <select class="inp" id="f-pump"></select>
         </div>
         <div class="field">
           <label class="lbl" for="f-mix">نوع الخلطة</label>
@@ -415,6 +415,7 @@ body.no-tabs .calcbar{display:none}
 var KEY='cinax_bookings_v1', KMIX='cinax_mix_v1', KPOUR='cinax_pour_v1', KCUST='cinax_customers_v1';
 var MIX_DEFAULT=['C15','C20','C25','C30','C35','C40','C45','C50','C60'];
 var POUR_DEFAULT=['عادي','مضخة','سيلو','تحت الماء'];
+var PUMPS=['2','6','10','11','13','15','16','17','18','19'];
 var WEEK=['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
 var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 var STATUS={booked:'محجوز',delivered:'اتسلّم',cancelled:'ملغي'};
@@ -611,6 +612,15 @@ function setSeg(sel,val){
     btn.setAttribute('aria-pressed', btn.getAttribute('data-v')===val ? 'true':'false');
   });
 }
+function fillPumps(current){
+  var sel=$('#f-pump'), opts=['<option value="">بدون مضخة</option>'];
+  PUMPS.forEach(function(p){opts.push('<option value="'+p+'">مضخة '+p+'</option>')});
+  if(current && PUMPS.indexOf(String(current))<0){
+    opts.splice(1,0,'<option value="'+esc(current)+'">مضخة '+esc(current)+' (رقم قديم)</option>');
+  }
+  sel.innerHTML=opts.join('');
+  sel.value = current?String(current):'';
+}
 function fillDatalists(){
   function fill(id,arr){
     $(id).innerHTML=arr.map(function(v){return '<option value="'+esc(v)+'"></option>'}).join('');
@@ -629,6 +639,7 @@ function resetForm(){
   setSeg('#seg-road','open'); setSeg('#seg-status','booked');
   ['#err-date','#err-customer','#err-qty'].forEach(function(s){$(s).hidden=true});
   ['#f-date','#f-customer','#f-qty'].forEach(function(s){$(s).classList.remove('bad')});
+  fillPumps('');
   $('#extras').open=false;
   $('#btnSave').textContent='احفظ الحجز';
   updateDateHint();
@@ -644,7 +655,7 @@ function openForm(id,presetDate){
     $('#f-qty').value=b.qty==null?'':b.qty;
     $('#f-place').value=b.place||'';
     $('#f-time').value=b.time||'';
-    $('#f-pump').value=b.pump||'';
+    fillPumps(b.pump||'');
     $('#f-mix').value=b.mix||'';
     $('#f-pour').value=b.pour||'';
     $('#f-order').value=b.order||'';
