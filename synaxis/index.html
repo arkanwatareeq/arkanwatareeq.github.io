@@ -1306,6 +1306,18 @@ function route(){
       return;
     }
   }
+  var imc=(location.hash||'').match(/^#i=([A-Za-z0-9_-]+)$/);
+  if(imc){
+    var code=imc[1];
+    fetch('imports/'+code+'.json').then(function(r){return r.ok?r.json():null}).then(function(rows){
+      if(rows&&rows.length){
+        var day0=(rows[0]&&rows[0].date)?rows[0].date:todayISO();
+        history.replaceState(null,'','#/day/'+day0);
+        show('day'); $('#topSub').textContent='Day Summary'; renderDay(); renderImport(rows,day0);
+      }else{ toast('الكود مش موجود') }
+    }).catch(function(){ toast('الكود مش موجود') });
+    return;
+  }
   var addm=(location.hash||'').match(/^#add=(.+)$/);
   if(addm){
     if(applyPayload(decodeAdd(addm[1])))return;
