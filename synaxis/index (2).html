@@ -1,0 +1,1351 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b4430b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SYNAXIS Readymix">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SYNAXIS Readymix">
+<meta property="og:title" content="SYNAXIS Readymix — حجوزات الخرسانة">
+<meta property="og:description" content="تسجيل حجوزات الخرسانة الجاهزة: اليوم والتقويم ونتيجة السنة.">
+<meta property="og:url" content="https://synaxis-readymix.netlify.app/">
+<meta property="og:image" content="https://synaxis-readymix.netlify.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%2264%22%20height%3D%2264%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%3Cpolygon%20points%3D%2220%2C6%2030%2C16%2020%2C26%2010%2C16%22%20fill%3D%22%23E0912F%22%2F%3E%0A%20%20%3Cpolygon%20points%3D%2226%2C22%2044%2C40%2026%2C58%208%2C40%22%20fill%3D%22%232E4C9B%22%2F%3E%0A%3C%2Fsvg%3E"><rect width="64" height="64" rx="14" fill="%23b4430b"/><text x="32" y="46" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="700" fill="%23ffffff" text-anchor="middle">C</text></svg>'>
+<link rel="manifest" href="manifest.json">
+<title>SYNAXIS Readymix — حجوزات الخرسانة</title>
+<style>
+:root{
+  --bg:#ecebe6; --card:#ffffff; --ink:#141414; --ink2:#4b4a46; --line:#c7c3b9;
+  --brand:#b4430b; --brand-soft:#fbe9df;
+  --booked:#1d4ed8; --booked-soft:#e6ecfd;
+  --done:#15703a; --done-soft:#e2f2e7;
+  --cancel:#8b1f1f; --cancel-soft:#f6e3e3;
+  --radius:16px; --tap:56px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;max-width:100%}
+body{
+  background:var(--bg); color:var(--ink); font-size:17px; line-height:1.5;
+  font-family:"Noto Sans Arabic","Noto Kufi Arabic","Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+  -webkit-text-size-adjust:100%;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+  min-height:100vh;
+}
+h1,h2,h3{margin:0;font-weight:800}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit;font-size:18px;color:var(--ink)}
+[hidden]{display:none !important}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:30; background:var(--brand); color:#fff;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 12px;
+  box-shadow:0 2px 10px rgba(0,0,0,.18);
+}
+.topbar .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.topbar h1{font-size:20px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .sub{font-size:15px;opacity:.95;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .sub:empty{display:none}
+.brandwrap{display:flex;align-items:center;gap:9px;min-width:0}
+.logo-chip{background:#fff;border-radius:9px;padding:4px 8px;flex:0 0 auto;display:flex;align-items:center;gap:6px}
+.brandmark{height:24px;width:24px;display:block;flex:0 0 auto}
+.brandword{display:block;line-height:1}
+.brandword .bw1{display:block;font-family:Georgia,'Times New Roman',serif;font-size:15px;font-weight:700;letter-spacing:.9px;color:#1b1b1b}
+.brandword .bw2{display:block;font-family:Georgia,'Times New Roman',serif;font-size:9px;letter-spacing:1.1px;color:#2E4C9B;margin-top:2px}
+.iconbtn{
+  background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35); color:#fff;
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+}
+.iconbtn:active{background:rgba(255,255,255,.3)}
+
+/* ---------- generic ---------- */
+.wrap{padding:14px 14px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:var(--tap); width:100%; border-radius:14px; border:1px solid var(--line);
+  background:#fff; color:var(--ink); font-weight:700; font-size:18px; padding:0 16px;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn-ghost{background:transparent}
+.btn-danger{background:#fff;border-color:#d8b4b4;color:var(--cancel)}
+.btn-sm{min-height:46px;font-size:16px;width:auto;padding:0 14px;border-radius:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+
+/* ---------- search ---------- */
+.searchwrap{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 12px;margin-bottom:12px}
+.searchwrap input{border:0;outline:0;background:transparent;min-height:56px;flex:1 1 0;width:100%;min-width:0;font-size:17px}
+.searchwrap .mag{font-size:18px;color:var(--ink2)}
+
+/* ---------- booking card ---------- */
+.bcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:10px;overflow:hidden}
+.bcard .top{display:flex;align-items:flex-start;gap:10px;padding:13px 14px 8px}
+.bcard .who{flex:1;min-width:0}
+.bcard .name{font-weight:800;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.bcard .meta{font-size:14.5px;color:var(--ink2);margin-top:3px;overflow-wrap:anywhere}
+.bcard .qty{font-weight:800;font-size:20px;white-space:nowrap;background:var(--brand-soft);color:#8a3208;border-radius:12px;padding:4px 10px}
+.bcard .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.chip{font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--ink2);background:#faf9f6}
+.chip.warn{border-color:#e0a9a9;background:var(--cancel-soft);color:var(--cancel);font-weight:700}
+.chip.st-booked{background:var(--booked-soft);border-color:#b9c8f5;color:var(--booked);font-weight:700}
+.chip.st-delivered{background:var(--done-soft);border-color:#a9d3b8;color:var(--done);font-weight:700}
+.chip.st-cancelled{background:#eee;border-color:#c9c9c9;color:#666;font-weight:700}
+.bcard.cancelled .name{text-decoration:line-through;color:#6b6b6b}
+.bcard .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.bcard .acts button{
+  min-height:52px;border:0;background:#fff;font-weight:700;font-size:15.5px;color:var(--ink);
+  border-inline-end:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  padding:0 2px;white-space:nowrap;
+}
+.bcard .acts button:last-child{border-inline-end:0}
+.bcard .acts button:active{background:#f2f0ea}
+.bcard .acts .del{color:var(--cancel)}
+.bcard .acts .ok{color:var(--done)}
+
+/* ---------- day group header in list ---------- */
+.dayhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 2px 8px}
+.dayhead .d{font-weight:800;font-size:17px}
+.dayhead .t{font-size:14.5px;color:var(--ink2)}
+
+/* ---------- form ---------- */
+.field{margin-bottom:14px}
+.lbl{display:block;font-weight:700;font-size:15.5px;margin-bottom:6px}
+.lbl .req{color:var(--brand);font-weight:800}
+.inp{
+  width:100%;min-height:var(--tap);border:1.5px solid var(--line);border-radius:13px;
+  padding:12px 14px;background:#fff;outline:0;font-size:18px;
+}
+.inp:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(180,67,11,.15)}
+textarea.inp{min-height:96px;resize:vertical;line-height:1.5}
+.inp.bad{border-color:var(--cancel);background:#fff8f8}
+.err{color:var(--cancel);font-size:14.5px;font-weight:700;margin-top:5px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg button{
+  min-height:60px;border:2px solid var(--line);background:#fff;border-radius:13px;
+  font-weight:800;font-size:18px;color:var(--ink2)
+}
+.seg button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);color:#8a3208}
+.seg.three{grid-template-columns:1fr 1fr 1fr}
+.seg.three button{font-size:16.5px;min-height:56px}
+.seg.sizes{grid-template-columns:repeat(3,1fr);gap:12px}
+.seg.sizes button{min-height:66px;font-size:21px;font-weight:800}
+.seg.nums{grid-template-columns:repeat(5,1fr);gap:8px}
+.seg.nums button{min-height:56px;font-size:18px;font-weight:800;border-radius:12px}
+.seg.pours{grid-template-columns:repeat(3,1fr);gap:8px}
+.seg.pours button{min-height:66px;font-size:17px;font-weight:800;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;padding:6px 2px}
+.seg.pours .en{display:block;font-size:11.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.seg.pours button[aria-pressed="true"] .en{color:#8a3208}
+.quick{display:flex;gap:8px;margin-top:8px}
+.quick button{
+  flex:1;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:15.5px;color:var(--ink2)
+}
+.quick button:active{background:var(--brand-soft)}
+details.extras{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:0 14px;margin-bottom:12px}
+details.extras>summary{padding:16px 0;font-weight:800;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.extras>summary::-webkit-details-marker{display:none}
+details.extras>summary::after{content:"＋";font-size:20px;color:var(--brand)}
+details.extras[open]>summary::after{content:"−"}
+details.extras .body{padding-bottom:6px}
+.formfoot{
+  position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));
+  background:var(--bg);box-shadow:0 -10px 18px -10px rgba(0,0,0,.22);
+}
+body.no-tabs{padding-bottom:0}
+body.no-tabs .tabbar{display:none}
+
+/* ---------- day view ---------- */
+.datebar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.datebar .inp{flex:1;text-align:center}
+.datebar .nav{width:52px;min-height:var(--tap);border-radius:13px;border:1.5px solid var(--line);background:#fff;font-size:20px;display:grid;place-items:center}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stat .k{font-size:14.5px;color:var(--ink2);font-weight:700}
+.stat .v{font-size:32px;font-weight:800;line-height:1.15;margin-top:2px}
+.stat .u{font-size:15px;font-weight:700;color:var(--ink2)}
+.stat.big{grid-column:1 / -1;background:var(--brand);border-color:var(--brand);color:#fff}
+.stat.big .k{color:#ffe6d8}
+.stat.big .u{color:#ffd9c6}
+.bd{display:flex;justify-content:space-between;font-size:16px;padding:11px 0;border-bottom:1px solid #ece9e2}
+.bd:last-child{border-bottom:0}
+.bd b{font-weight:800}
+
+/* ---------- tab bar ---------- */
+.tabbar{
+  position:fixed;bottom:0;inset-inline:0;z-index:40;display:grid;grid-template-columns:1fr 1fr 1fr;
+  background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+  box-shadow:0 -2px 12px rgba(0,0,0,.07);
+}
+.tabbar a{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-height:60px;text-decoration:none;color:#6a6862;font-size:13.5px;font-weight:700;border-radius:12px;
+}
+.tabbar a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a.on{color:var(--brand);background:var(--brand-soft)}
+.tabbar a.mid{color:#fff}
+.tabbar a.mid .bubble{background:var(--brand);width:52px;height:40px;border-radius:14px;display:grid;place-items:center;color:#fff}
+
+
+/* ---------- calendar ---------- */
+.calhead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.calhead .m{flex:1;text-align:center;font-weight:800;font-size:19px}
+.calhead .nav{width:52px;min-height:var(--tap);border-radius:13px;border:1.5px solid var(--line);background:#fff;font-size:20px;display:grid;place-items:center}
+.calmonth{text-align:center;font-size:14.5px;color:var(--ink2);font-weight:700;margin-bottom:12px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .wd{text-align:center;font-size:12px;font-weight:800;color:var(--ink2);padding:2px 0 4px;border-radius:8px}
+.cal .wd.off{background:#fbe3d4;color:#8f3308;border:1.5px solid #e8b898}
+.cal button.d.sun:not(.out){background:#fdf1e7;border-color:#e8c3a9}
+.cal button.d.sun:not(.out) span:first-child{color:#8f3308}
+.cal button.d{
+  position:relative;background:#fff;border:1.5px solid var(--line);border-radius:11px;min-height:54px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 0;
+  font-weight:700;font-size:15.5px;color:var(--ink);
+}
+.cal button.d.out{background:transparent;border-color:transparent;color:#b5b1a7}
+.cal button.d.today{border-color:var(--brand);background:var(--brand-soft)}
+.cal .cnt{font-size:11px;font-weight:800;background:var(--brand);color:#fff;border-radius:999px;padding:0 5px;line-height:15px;min-width:15px;text-align:center}
+.cal .dot{width:6px;height:6px;border-radius:50%;background:#a8a49a}
+/* ---------- year ---------- */
+.yr{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.yr .r{display:flex;align-items:center;gap:8px;padding:6px 14px;border-bottom:1px solid #ece9e2}
+.yr .r:last-child{border-bottom:0}
+.yr .r.zero .nm{color:#8d8a82;font-weight:600}
+.yr .nm{flex:1;font-weight:800;font-size:16px}
+.yr .c{font-size:14px;color:var(--ink2);min-width:62px;text-align:end}
+.yr .q{font-weight:800;min-width:78px;text-align:end}
+.yr .tot{background:#141414;color:#fff}
+.yr .tot .c{color:#d8d6d0}
+/* ---------- calc bar ---------- */
+.calcbar{
+  position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));inset-inline:0;z-index:35;
+  background:#141414;color:#fff;display:grid;grid-template-columns:1fr 1fr;
+}
+.calcbar .c{padding:7px 14px 8px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.calcbar .c+.c{border-inline-start:1px solid rgba(255,255,255,.16)}
+.calcbar .k{font-size:11.5px;font-weight:700;color:#bdbab3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calcbar .v{font-size:16.5px;font-weight:800;white-space:nowrap}
+body.calc-on{padding-bottom:calc(152px + env(safe-area-inset-bottom))}
+body.no-tabs .calcbar{display:none}
+
+/* ---------- empty / modal / toast ---------- */
+.empty{text-align:center;padding:40px 20px;color:var(--ink2)}
+.empty .e1{font-size:20px;font-weight:800;color:var(--ink);margin-bottom:6px}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.sheet h2{font-size:20px;margin-bottom:8px}
+.sheet p{margin:0 0 18px;color:var(--ink2);font-size:16px}
+.sheet .btns{display:grid;gap:10px}
+.improw{padding:9px 0;border-bottom:1px solid var(--line)}
+.improw b{font-size:16px}
+.improw .muted{font-size:14px;margin-top:2px}
+.toast{
+  position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));inset-inline:16px;z-index:70;
+  background:#141414;color:#fff;border-radius:14px;padding:14px 16px;font-weight:700;text-align:center;
+  box-shadow:0 6px 24px rgba(0,0,0,.3);font-size:16px;
+}
+@media (max-width:360px){
+  body{font-size:16px}
+  .bcard .acts button{font-size:15px}
+  .stat .v{font-size:28px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="row">
+    <div class="brandwrap">
+      <span class="logo-chip"><svg class="brandmark" viewBox="0 0 64 64" aria-hidden="true"><polygon points="20,4 31,15 20,26 9,15" fill="#E0912F"/><polygon points="27,20 45,38 27,56 9,38" fill="#2E4C9B"/></svg><span class="brandword"><b class="bw1">SYNAXIS</b><span class="bw2">Readymix</span></span></span>
+      <div style="min-width:0">
+        <h1 id="topTitle">الحجوزات</h1>
+        <div class="sub" id="topSub">—</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="iconbtn" id="btnSearch" type="button" aria-label="كل الحجوزات">🔍</button>
+      <button class="iconbtn" id="btnTop" type="button" aria-label="أوردر جديد">＋</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ LIST ============ -->
+  <section id="view-list" class="wrap">
+    <div class="searchwrap">
+      <span class="mag" aria-hidden="true">🔍</span>
+      <input id="q" type="search" placeholder="دوّر باسم العميل أو المكان" autocomplete="off">
+      <button class="btn-sm btn-ghost" id="qClear" type="button" hidden style="border:0">مسح</button>
+    </div>
+    <div id="listBody"></div>
+    <div id="listEmpty" class="empty" hidden>
+      <div class="e1">مفيش حجوزات لسه</div>
+      <div>اضغط ＋ وحط أول حجز.</div>
+      <button class="btn btn-primary" id="emptyAdd" type="button" style="margin-top:18px;max-width:260px;margin-inline:auto">ضيف أول حجز</button>
+    </div>
+  </section>
+
+  <!-- ============ FORM ============ -->
+  <section id="view-form" class="wrap" hidden>
+    <form id="form" autocomplete="off" novalidate>
+      <button class="btn btn-ghost" type="button" id="btnPaste" style="min-height:50px;font-size:16.5px;margin-bottom:12px">الصق من رابط</button>
+      <div class="card">
+        <div class="field">
+          <label class="lbl" for="f-date">التاريخ <span class="req">*</span></label>
+          <input class="inp" type="date" id="f-date" required>
+          <div class="quick">
+            <button type="button" data-quick="today">النهاردة</button>
+            <button type="button" data-quick="tomorrow">بكرة</button>
+          </div>
+          <div class="small muted" id="dateHint" style="margin-top:8px"></div>
+          <div class="err" id="err-date" hidden>اكتب التاريخ</div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="f-customer">اسم العميل <span class="req">*</span></label>
+          <input class="inp" id="f-customer" list="dl-customers" placeholder="مثال: شركة الفتح" enterkeyhint="next">
+          <datalist id="dl-customers"></datalist>
+          <div class="err" id="err-customer" hidden>اكتب اسم العميل</div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="f-qty">الكمية (متر مكعب) <span class="req">*</span></label>
+          <input class="inp" id="f-qty" type="number" inputmode="decimal" min="0" step="0.5" placeholder="مثال: 12">
+          <div class="err" id="err-qty" hidden>اكتب كمية أكبر من صفر</div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="f-place">المكان</label>
+          <input class="inp" id="f-place" placeholder="الموقع الجغرافي">
+        </div>
+        <div class="field">
+          <label class="lbl" for="f-project">المشروع / Project</label>
+          <input class="inp" id="f-project" list="dl-projects" placeholder="مثال: al ryad">
+          <datalist id="dl-projects"></datalist>
+        </div>
+        <div class="row2">
+          <div class="field" style="margin-bottom:0">
+            <label class="lbl" for="f-time">وقت التحميل</label>
+            <input class="inp" id="f-time" type="time">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label class="lbl" for="f-end">وقت النهاية</label>
+            <input class="inp" id="f-end" type="time">
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label class="lbl" for="f-notes">ملاحظات / Remark</label>
+          <input class="inp" id="f-notes" placeholder="أي حاجة لازم تفتكرها">
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <span class="lbl">الطريق</span>
+          <div class="seg" id="seg-road">
+            <button type="button" data-v="open" aria-pressed="true">مفتوح</button>
+            <button type="button" data-v="blocked" aria-pressed="false">ممنوع</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl">رقم المضخة</span>
+          <div class="seg nums" id="seg-pump"></div>
+          <div class="small muted" style="margin-top:6px">مفيش اختيار = بدون مضخة · تقدر تختار أكتر من مضخة</div>
+        </div>
+        <div class="field">
+          <span class="lbl">مقاس المضخة</span>
+          <div class="seg sizes" id="seg-size">
+            <button type="button" data-v="36" aria-pressed="false">36</button>
+            <button type="button" data-v="42" aria-pressed="false">42</button>
+            <button type="button" data-v="56" aria-pressed="false">56</button>
+          </div>
+          <div class="small muted" style="margin-top:6px">تقدر تختار أكتر من مقاس</div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="f-mix">نوع الخلطة</label>
+          <input class="inp" id="f-mix" list="dl-mix" placeholder="مثال: C35">
+          <datalist id="dl-mix"></datalist>
+        </div>
+        <div id="mixExtra" hidden>
+          <div class="field">
+            <span class="lbl">الهبوط</span>
+            <div class="seg" id="seg-slump">
+              <button type="button" data-v="10" aria-pressed="false">10</button>
+              <button type="button" data-v="20" aria-pressed="false">20</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl">النوع</span>
+            <div class="seg" id="seg-kind">
+              <button type="button" data-v="dry mix" aria-pressed="false">dry mix</button>
+              <button type="button" data-v="concrete" aria-pressed="false">concrete</button>
+            </div>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <span class="lbl">نوع الصب</span>
+          <div class="seg pours" id="seg-pour">
+            <button type="button" data-v="نظافة"><span class="ar">نظافة</span><span class="en">Blinding</span></button>
+            <button type="button" data-v="أرضية"><span class="ar">أرضية</span><span class="en">Slab on grade</span></button>
+            <button type="button" data-v="قواعد"><span class="ar">قواعد</span><span class="en">Footings</span></button>
+            <button type="button" data-v="بيمات"><span class="ar">بيمات</span><span class="en">Beams</span></button>
+            <button type="button" data-v="سقف"><span class="ar">سقف</span><span class="en">Roof slab</span></button>
+            <button type="button" data-v="أعمدة"><span class="ar">أعمدة</span><span class="en">Columns</span></button>
+            <button type="button" data-v="برابيت"><span class="ar">برابيت</span><span class="en">Parapet</span></button>
+            <button type="button" data-v="جدار"><span class="ar">جدار</span><span class="en">Wall</span></button>
+            <button type="button" data-v="__other">تاني</button>
+          </div>
+          <div id="pourOtherWrap" hidden style="margin-top:10px">
+            <input class="inp" id="f-pour-other" placeholder="اكتب نوع الصب">
+          </div>
+        </div>
+      </div>
+
+      <details class="extras" id="extras">
+        <summary>حاجات زيادة (اختياري)</summary>
+        <div class="body">
+          <div class="field">
+            <label class="lbl" for="f-order">رقم الأوردر</label>
+            <input class="inp" id="f-order" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label class="lbl" for="f-truck">رقم العربية</label>
+            <input class="inp" id="f-truck">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <span class="lbl">حالة الحجز</span>
+            <div class="seg three" id="seg-status">
+              <button type="button" data-v="booked" aria-pressed="true">محجوز</button>
+              <button type="button" data-v="delivered" aria-pressed="false">اتسلّم</button>
+              <button type="button" data-v="cancelled" aria-pressed="false">ملغي</button>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="formfoot">
+        <button class="btn btn-primary" type="submit" id="btnSave">احفظ الحجز</button>
+        <button class="btn btn-ghost" type="button" id="btnCancel" style="margin-top:10px">رجوع</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ CALENDAR ============ -->
+  <section id="view-cal" class="wrap" hidden>
+    <div class="calhead">
+      <button class="nav" id="calPrev" type="button" aria-label="الشهر اللي فات">‹</button>
+      <div class="m" id="calTitle">—</div>
+      <button class="nav" id="calNext" type="button" aria-label="الشهر اللي جاي">›</button>
+    </div>
+    <div class="calmonth" id="calMonth">—</div>
+    <div class="cal" id="calGrid"></div>
+    <button class="btn" id="calToday" type="button" style="margin-top:14px">روح للنهاردة</button>
+  </section>
+
+  <!-- ============ YEAR ============ -->
+  <section id="view-year" class="wrap" hidden>
+    <div class="calhead">
+      <button class="nav" id="yrPrev" type="button" aria-label="السنة اللي فاتت">‹</button>
+      <div class="m" id="yrTitle">—</div>
+      <button class="nav" id="yrNext" type="button" aria-label="السنة اللي جاية">›</button>
+    </div>
+    <div id="yearBody"></div>
+  </section>
+
+  <!-- ============ DAY ============ -->
+  <section id="view-day" class="wrap" hidden>
+    <div class="datebar">
+      <button class="nav" id="dayPrev" type="button" aria-label="اليوم اللي فات">‹</button>
+      <input class="inp" type="date" id="dayDate">
+      <button class="nav" id="dayNext" type="button" aria-label="اليوم اللي بعده">›</button>
+    </div>
+    <div id="dayBody"></div>
+  </section>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <a href="#/cal" data-tab="cal">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
+    <span>التقويم</span>
+  </a>
+  <a href="#/new" data-tab="new" class="mid">
+    <span class="bubble"><svg viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M12 5v14M5 12h14"/></svg></span>
+  </a>
+  <a href="#/year" data-tab="year">
+    <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    <span>السنة</span>
+  </a>
+</nav>
+
+<div class="calcbar" id="calcbar" hidden>
+  <div class="c"><span class="k" id="calcDayK">النهاردة</span><span class="v" id="calcDayV">—</span></div>
+  <div class="c"><span class="k" id="calcYearK">السنة</span><span class="v" id="calcYearV">—</span></div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet">
+    <h2 id="modalTitle">متأكد؟</h2>
+    <p id="modalText"></p>
+    <div class="btns" id="modalBtns"></div>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script>
+(function(){
+'use strict';
+var KEY='cinax_bookings_v1', KMIX='cinax_mix_v1', KPOUR='cinax_pour_v1', KCUST='cinax_customers_v1', KPROJ='cinax_projects_v1';
+var PROJ_DEFAULT=['m b z','neman','al ryad','tayd city','RAHEA','KHALIFA'];
+var MIX_DEFAULT=['C15','C20','C25','C30','C35','C40','C45','C50','C60'];
+var POUR_DEFAULT=['عادي','مضخة','سيلو','تحت الماء'];
+var PUMPS=['2','6','10','11','13','15','16','17','18','19'];
+var WEEK=['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var STATUS={booked:'محجوز',delivered:'اتسلّم',cancelled:'ملغي'};
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function pad2(n){return (n<10?'0':'')+n}
+
+/* ---------- storage ---------- */
+var store={
+  all:function(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}},
+  write:function(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){toast('الجهاز مش قادر يحفظ');return false}},
+  get:function(id){var a=store.all();for(var i=0;i<a.length;i++){if(a[i].id===id)return a[i]}return null},
+  put:function(b){
+    var a=store.all(),i,found=false;
+    for(i=0;i<a.length;i++){if(a[i].id===b.id){a[i]=b;found=true;break}}
+    if(!found)a.push(b);
+    return store.write(a);
+  },
+  del:function(id){
+    var a=store.all().filter(function(x){return x.id!==id});
+    return store.write(a);
+  }
+};
+function listGet(k,dflt){try{var a=JSON.parse(localStorage.getItem(k)||'null');return Array.isArray(a)&&a.length?a:dflt.slice()}catch(e){return dflt.slice()}}
+function listAdd(k,v,dflt){
+  v=String(v||'').trim(); if(!v)return;
+  var a=listGet(k,dflt);
+  for(var i=0;i<a.length;i++){if(a[i].toLowerCase()===v.toLowerCase())return}
+  a.unshift(v);
+  try{localStorage.setItem(k,JSON.stringify(a.slice(0,40)))}catch(e){}
+}
+
+/* ---------- dates ---------- */
+function todayISO(){var d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
+function parseISO(iso){var p=String(iso||'').split('-');if(p.length!==3)return null;var d=new Date(+p[0],+p[1]-1,+p[2]);return isNaN(d.getTime())?null:d}
+function isoAdd(iso,days){var d=parseISO(iso);if(!d)return iso;d.setDate(d.getDate()+days);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
+function fmtShort(iso){var d=parseISO(iso);if(!d)return iso;return pad2(d.getDate())+'/'+pad2(d.getMonth()+1)+'/'+d.getFullYear()}
+function fmtLong(iso){
+  var d=parseISO(iso); if(!d)return iso;
+  return WEEK[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear();
+}
+function fmtDayLabel(iso){
+  var t=todayISO();
+  if(iso===t)return 'النهاردة';
+  if(iso===isoAdd(t,1))return 'بكرة';
+  if(iso===isoAdd(t,-1))return 'امبارح';
+  return fmtLong(iso);
+}
+function fmtTime(t){
+  if(!t)return '';
+  var p=String(t).split(':'); if(p.length<2)return t;
+  var h=+p[0], m=p[1], ap=h<12?'ص':'م', hh=h%12; if(hh===0)hh=12;
+  return hh+':'+m+' '+ap;
+}
+function fmtQty(n){
+  var v=Number(n); if(!isFinite(v))return '0';
+  return (Math.round(v*100)/100).toString();
+}
+function num(v){var n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:0}
+
+/* ---------- toast / modal ---------- */
+var toastT=null;
+function toast(msg){
+  var el=$('#toast'); el.textContent=msg; el.hidden=false;
+  clearTimeout(toastT); toastT=setTimeout(function(){el.hidden=true},2200);
+}
+function ask(title,text,okLabel,danger,onOk){
+  var m=$('#modal'); $('#modalTitle').textContent=title; $('#modalText').textContent=text||'';
+  var box=$('#modalBtns'); box.innerHTML='';
+  var ok=document.createElement('button');
+  ok.type='button'; ok.className='btn '+(danger?'btn-danger':'btn-primary'); ok.textContent=okLabel;
+  ok.onclick=function(){close(); onOk&&onOk()};
+  var no=document.createElement('button');
+  no.type='button'; no.className='btn btn-ghost'; no.textContent='لا، رجع';
+  no.onclick=close;
+  box.appendChild(ok); box.appendChild(no);
+  m.hidden=false;
+  function close(){m.hidden=true}
+  $('#modal').onclick=function(e){if(e.target===m)close()};
+}
+
+/* ---------- stats ---------- */
+function statsFor(iso){
+  var all=store.all().filter(function(b){return b.date===iso});
+  var s={count:0,qty:0,cancelled:0,booked:0,bookedQty:0,delivered:0,deliveredQty:0,total:all.length};
+  all.forEach(function(b){
+    var q=num(b.qty);
+    if(b.status==='cancelled'){s.cancelled++;return}
+    s.count++; s.qty+=q;
+    if(b.status==='delivered'){s.delivered++;s.deliveredQty+=q}
+    else{s.booked++;s.bookedQty+=q}
+  });
+  return s;
+}
+function sortRows(a){
+  return a.slice().sort(function(x,y){
+    var tx=x.time||'99:99', ty=y.time||'99:99';
+    if(tx!==ty)return tx<ty?-1:1;
+    return String(x.customer||'').localeCompare(String(y.customer||''),'ar');
+  });
+}
+function matches(b,q){
+  if(!q)return true;
+  var hay=[b.customer,b.place,b.project,b.mix,b.pour,b.order,b.truck,b.pump,b.notes,fmtShort(b.date),b.date]
+    .join(' ').toLowerCase();
+  return hay.indexOf(q.toLowerCase())>-1;
+}
+
+/* ---------- card ---------- */
+function cardHTML(b){
+  var chips='';
+  if(b.time)chips+='<span class="chip">🕒 '+esc(fmtTime(b.time))+(b.endTime?' → '+esc(fmtTime(b.endTime)):'')+'</span>';
+  var pl=pumpList(b);
+  if(pl.length)chips+='<span class="chip">مضخة '+esc(pl.join(' + '))+'</span>';
+  if(b.sizes&&b.sizes.length)chips+='<span class="chip">مقاس '+esc(b.sizes.join(' + '))+'</span>';
+  if(b.order)chips+='<span class="chip">أوردر '+esc(b.order)+'</span>';
+  if(b.truck)chips+='<span class="chip">عربية '+esc(b.truck)+'</span>';
+  if(b.road==='blocked')chips+='<span class="chip warn">الطريق ممنوع</span>';
+  chips+='<span class="chip st-'+esc(b.status)+'">'+esc(STATUS[b.status]||STATUS.booked)+'</span>';
+  var pourTxt=(b.pump&&/مضخة/.test(b.pour||''))?'':b.pour;
+  var mixTxt=[b.mix,(b.slump?'هبوط '+b.slump:''),(b.kind||'')].filter(Boolean).join(' · ');
+  var meta=[b.project,b.place,mixTxt,pourTxt].filter(Boolean).map(esc).join(' · ');
+  var cls='bcard'+(b.status==='cancelled'?' cancelled':'');
+  return '<article class="'+cls+'" data-id="'+esc(b.id)+'">'+
+    '<div class="top"><div class="who">'+
+      '<div class="name">'+esc(b.customer||'من غير اسم')+'</div>'+
+      (meta?'<div class="meta">'+meta+'</div>':'')+
+    '</div><div class="qty">'+esc(fmtQty(b.qty))+' م³</div></div>'+
+    '<div class="chips">'+chips+'</div>'+
+    '<div class="acts">'+
+      '<button type="button" data-a="edit">عدّل</button>'+
+      '<button type="button" data-a="toggle" class="ok">'+(b.status==='delivered'?'رجّع':'اتسلّم')+'</button>'+
+      '<button type="button" data-a="copy">كوبي</button>'+
+      '<button type="button" data-a="del" class="del">امسح</button>'+
+    '</div></article>';
+}
+
+function renderList(){
+  var q=$('#q').value.trim();
+  var all=store.all().filter(function(b){return matches(b,q)});
+  var body=$('#listBody'), empty=$('#listEmpty');
+  var sToday=statsFor(todayISO());
+  $('#topSub').textContent = sToday.count
+    ? 'النهاردة: '+sToday.count+' حجز — '+fmtQty(sToday.qty)+' م³'
+    : 'مفيش حجوزات النهاردة';
+  $('#qClear').hidden = !q;
+  if(!all.length){
+    body.innerHTML='';
+    empty.hidden=false;
+    empty.querySelector('.e1').textContent = q ? 'مفيش نتايج للبحث ده' : 'مفيش حجوزات لسه';
+    empty.querySelector('div:last-child').textContent = q ? 'جرّب اسم تاني أو امسح البحث' : 'اضغط ＋ وحط أول حجز.';
+    $('#emptyAdd').hidden = !!q;
+    return;
+  }
+  empty.hidden=true;
+  var byDay={}, days=[];
+  all.forEach(function(b){ if(!byDay[b.date]){byDay[b.date]=[];days.push(b.date)} byDay[b.date].push(b) });
+  days.sort(function(x,y){return x<y?1:-1});
+  var html='';
+  days.forEach(function(d){
+    var rows=sortRows(byDay[d]), st=statsFor(d);
+    var t=st.count+' حجز — '+fmtQty(st.qty)+' م³'+(st.cancelled?' · '+st.cancelled+' ملغي':'');
+    html+='<div class="dayhead"><div class="d">'+esc(fmtDayLabel(d))+'</div><div class="t">'+esc(t)+'</div></div>';
+    rows.forEach(function(b){html+=cardHTML(b)});
+  });
+  body.innerHTML=html;
+}
+
+/* ---------- actions ---------- */
+$('#listBody').addEventListener('click',function(e){
+  var btn=e.target.closest('button[data-a]'); if(!btn)return;
+  var card=btn.closest('.bcard'); if(!card)return;
+  var id=card.getAttribute('data-id'), b=store.get(id); if(!b)return;
+  var a=btn.getAttribute('data-a');
+  if(a==='edit'){location.hash='#/edit/'+id;return}
+  if(a==='copy'){copyText(bookingText(b));return}
+  if(a==='toggle'){
+    b.status = b.status==='delivered' ? 'booked' : 'delivered';
+    b.updatedAt=new Date().toISOString();
+    store.put(b); renderList();
+    toast(b.status==='delivered'?'اتعلّم اتسلّم':'رجع محجوز');
+    return;
+  }
+  if(a==='del'){
+    ask('تمسح الحجز؟', (b.customer||'')+' — '+fmtQty(b.qty)+' م³ يوم '+fmtShort(b.date), 'امسح خلاص', true, function(){
+      store.del(id); renderList(); toast('اتمسح');
+    });
+  }
+});
+
+/* ---------- form ---------- */
+var editId=null, roadVal='open', statusVal='booked', sizeVals=[], slumpVal='', kindVal='', pumpVals=[], pourVal='', pourOther=false;
+function setOne(sel,val){
+  $$(sel+' button').forEach(function(b){b.setAttribute('aria-pressed', b.getAttribute('data-v')===val?'true':'false')});
+}
+function toggleOne(sel,val,cur){
+  var now=(cur===val)?'':val; setOne(sel,now); return now;
+}
+function syncPours(){
+  $$('#seg-pour button').forEach(function(b){
+    var v=b.getAttribute('data-v');
+    var on = (v==='__other') ? pourOther : (!pourOther && pourVal===v);
+    b.setAttribute('aria-pressed', on?'true':'false');
+  });
+  $('#pourOtherWrap').hidden=!pourOther;
+}
+function syncMixExtra(){
+  var on=!!($('#f-mix').value||'').trim();
+  $('#mixExtra').hidden=!on;
+}
+function setSizes(arr){
+  sizeVals=(arr||[]).map(String);
+  $$('#seg-size button').forEach(function(btn){
+    btn.setAttribute('aria-pressed', sizeVals.indexOf(btn.getAttribute('data-v'))>-1?'true':'false');
+  });
+}
+function setSeg(sel,val){
+  $$(sel+' button').forEach(function(btn){
+    btn.setAttribute('aria-pressed', btn.getAttribute('data-v')===val ? 'true':'false');
+  });
+}
+function pumpList(b){
+  if(b&&b.pumps&&b.pumps.length)return b.pumps.map(String);
+  if(b&&b.pump)return [String(b.pump)];
+  return [];
+}
+function setPumps(arr){
+  pumpVals=(arr||[]).map(String);
+  $$('#seg-pump button').forEach(function(btn){
+    btn.setAttribute('aria-pressed', pumpVals.indexOf(btn.getAttribute('data-v'))>-1?'true':'false');
+  });
+}
+function fillPumps(current){
+  var list=(current||[]).map(String), all=PUMPS.slice();
+  list.forEach(function(v){ if(all.indexOf(v)<0)all.push(v) });
+  $('#seg-pump').innerHTML=all.map(function(p){
+    var legacy=PUMPS.indexOf(p)<0?' title="رقم قديم"':'';
+    return '<button type="button" data-v="'+esc(p)+'" aria-pressed="false"'+legacy+'>'+esc(p)+'</button>';
+  }).join('');
+  setPumps(list);
+}
+function fillDatalists(){
+  function fill(id,arr){
+    var el=$(id); if(!el)return;
+    el.innerHTML=arr.map(function(v){return '<option value="'+esc(v)+'"></option>'}).join('');
+  }
+  var customers={};
+  store.all().forEach(function(b){ if(b.customer)customers[b.customer]=1 });
+  listGet(KCUST,[]).forEach(function(c){customers[c]=1});
+  fill('#dl-customers',Object.keys(customers));
+  fill('#dl-projects',listGet(KPROJ,PROJ_DEFAULT));
+  fill('#dl-mix',listGet(KMIX,MIX_DEFAULT));
+  fill('#dl-pour',listGet(KPOUR,POUR_DEFAULT));
+}
+function resetForm(){
+  editId=null; roadVal='open'; statusVal='booked'; sizeVals=[];
+  slumpVal=''; kindVal=''; pourVal=''; pourOther=false;
+  $('#f-pour-other').value=''; syncPours();
+  setSizes([]); setOne('#seg-slump',''); setOne('#seg-kind','');
+  $('#form').reset();
+  $('#f-date').value=todayISO();
+  setSeg('#seg-road','open'); setSeg('#seg-status','booked');
+  ['#err-date','#err-customer','#err-qty'].forEach(function(s){$(s).hidden=true});
+  ['#f-date','#f-customer','#f-qty'].forEach(function(s){$(s).classList.remove('bad')});
+  fillPumps([]);
+  syncMixExtra();
+  $('#extras').open=false;
+  $('#btnSave').textContent='احفظ الحجز';
+  updateDateHint();
+}
+function openForm(id,presetDate){
+  fillDatalists(); resetForm();
+  if(presetDate&&parseISO(presetDate))$('#f-date').value=presetDate;
+  if(id){
+    var b=store.get(id); if(!b){toast('الحجز مش موجود'); location.hash='#/list'; return}
+    editId=id;
+    $('#f-date').value=b.date||todayISO();
+    $('#f-customer').value=b.customer||'';
+    $('#f-qty').value=b.qty==null?'':b.qty;
+    $('#f-place').value=b.place||'';
+    $('#f-project').value=b.project||'';
+    $('#f-time').value=b.time||'';
+    $('#f-end').value=b.endTime||'';
+    fillPumps(pumpList(b));
+    setSizes(b.sizes||[]);
+    slumpVal=b.slump||''; kindVal=b.kind||'';
+    setOne('#seg-slump',slumpVal); setOne('#seg-kind',kindVal);
+    syncMixExtra();
+    $('#f-mix').value=b.mix||'';
+    pourVal=b.pour||''; pourOther=(pourVal&&['نظافة','أرضية','قواعد','بيمات','سقف','أعمدة','برابيت','جدار'].indexOf(pourVal)<0);
+    $('#f-pour-other').value=pourOther?pourVal:'';
+    syncPours();
+    $('#f-order').value=b.order||'';
+    $('#f-truck').value=b.truck||'';
+    $('#f-notes').value=b.notes||'';
+    syncMixExtra();
+    roadVal=b.road||'open'; statusVal=b.status||'booked';
+    setSeg('#seg-road',roadVal); setSeg('#seg-status',statusVal);
+    $('#btnSave').textContent='احفظ التعديل';
+    if(b.order||b.truck||b.notes||b.status!=='booked')$('#extras').open=true;
+    updateDateHint();
+  }
+}
+$('#seg-pour').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-v]'); if(!b)return;
+  var v=b.getAttribute('data-v');
+  if(v==='__other'){ pourOther=!pourOther; if(pourOther)pourVal=''; }
+  else { pourOther=false; pourVal=(pourVal===v)?'':v; }
+  syncPours();
+  if(pourOther)setTimeout(function(){var i=$('#f-pour-other'); if(i)i.focus()},60);
+});
+$('#seg-pump').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-v]'); if(!b)return;
+  var v=b.getAttribute('data-v'), i=pumpVals.indexOf(v);
+  if(i>-1)pumpVals.splice(i,1); else pumpVals.push(v);
+  pumpVals.sort(function(a,c){return +a-+c});
+  setPumps(pumpVals);
+});
+$('#seg-slump').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-v]'); if(!b)return;
+  slumpVal=toggleOne('#seg-slump',b.getAttribute('data-v'),slumpVal);
+});
+$('#seg-kind').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-v]'); if(!b)return;
+  kindVal=toggleOne('#seg-kind',b.getAttribute('data-v'),kindVal);
+});
+$('#f-mix').addEventListener('input',syncMixExtra);
+$('#f-mix').addEventListener('change',syncMixExtra);
+$('#seg-size').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-v]'); if(!b)return;
+  var v=b.getAttribute('data-v'), i=sizeVals.indexOf(v);
+  if(i>-1)sizeVals.splice(i,1); else sizeVals.push(v);
+  sizeVals.sort(function(a,c){return +a-+c});
+  setSizes(sizeVals);
+});
+$('#seg-road').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-v]'); if(!b)return;
+  roadVal=b.getAttribute('data-v'); setSeg('#seg-road',roadVal);
+});
+$('#seg-status').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-v]'); if(!b)return;
+  statusVal=b.getAttribute('data-v'); setSeg('#seg-status',statusVal);
+});
+function updateDateHint(){
+  var v=$('#f-date').value;
+  $('#dateHint').textContent = v ? fmtLong(v) : '';
+}
+$('#f-date').addEventListener('change',updateDateHint);
+$('#f-date').addEventListener('input',updateDateHint);
+$$('[data-quick]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var v=btn.getAttribute('data-quick');
+    $('#f-date').value = v==='tomorrow' ? isoAdd(todayISO(),1) : todayISO();
+    updateDateHint();
+  });
+});
+$('#form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var date=$('#f-date').value, customer=$('#f-customer').value.trim(), qty=num($('#f-qty').value);
+  var bad=false;
+  function mark(inp,err,on){
+    inp.classList.toggle('bad',on); $(err).hidden=!on; if(on&&!bad){bad=true}
+  }
+  mark($('#f-date'),'#err-date',!date);
+  mark($('#f-customer'),'#err-customer',!customer);
+  mark($('#f-qty'),'#err-qty',!(qty>0));
+  if(bad){ toast('كمّل التاريخ والعميل والكمية'); return }
+  var b={
+    id: editId || ('b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),
+    date:date, customer:customer, qty:qty,
+    place:$('#f-place').value.trim(), project:$('#f-project').value.trim(), time:$('#f-time').value, endTime:$('#f-end').value,
+    road:roadVal, pumps:pumpVals.slice(), pump:pumpVals.join(' + '), sizes:sizeVals.slice(),
+    mix:$('#f-mix').value.trim(), slump:slumpVal, kind:kindVal, pour:(pourOther?$('#f-pour-other').value.trim():pourVal),
+    order:$('#f-order').value.trim(), truck:$('#f-truck').value.trim(),
+    notes:$('#f-notes').value.trim(), status:statusVal,
+    createdAt: editId ? ((store.get(editId)||{}).createdAt||new Date().toISOString()) : new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+  if(!store.put(b))return;
+  listAdd(KCUST,b.customer,[]); if(b.project)listAdd(KPROJ,b.project,PROJ_DEFAULT); listAdd(KMIX,b.mix,MIX_DEFAULT); listAdd(KPOUR,b.pour,POUR_DEFAULT);
+  toast(editId?'اتعدّل':'اتحفظ الحجز');
+  dayISO=b.date;
+  if(fromLink){ fromLink=false; history.replaceState(null,'','#/day/'+b.date); route(); }
+  else location.hash='#/day/'+b.date;
+});
+$('#btnCancel').addEventListener('click',function(){ history.length>1?history.back():(location.hash='#/day/'+dayISO) });
+$('#btnTop').addEventListener('click',function(){
+  if(currentView()==='form')return;
+  location.hash='#/new/'+dayISO;
+});
+
+/* ---------- text out ---------- */
+function mixFull(b){
+  return [b.mix,(b.slump?'هبوط '+b.slump:''),(b.kind||'')].filter(Boolean).join(' · ');
+}
+function line(label,val){ return val?label+': '+val+'\n':'' }
+function bookingText(b){
+  var t='حجز خرسانة — '+fmtLong(b.date)+'\n';
+  t+=line('العميل',b.customer);
+  t+=line('الكمية',fmtQty(b.qty)+' متر مكعب');
+  t+=line('المشروع',b.project);
+  t+=line('المكان',b.place);
+  t+=line('وقت التحميل',b.time?fmtTime(b.time):'');
+  t+=line('وقت النهاية',b.endTime?fmtTime(b.endTime):'');
+  t+=line('الطريق',b.road==='blocked'?'ممنوع':'مفتوح');
+  t+=line('أرقام المضخات',pumpList(b).join('، '));
+  t+=line('مقاس المضخة',(b.sizes||[]).join('، '));
+  t+=line('نوع الخلطة',mixFull(b));
+  t+=line('نوع الصب',b.pour);
+  t+=line('رقم الأوردر',b.order);
+  t+=line('رقم العربية',b.truck);
+  t+=line('ملاحظات',b.notes);
+  t+=line('الحالة',STATUS[b.status]||STATUS.booked);
+  return t.trim();
+}
+function dayText(iso){
+  var rows=sortRows(store.all().filter(function(b){return b.date===iso}));
+  var st=statsFor(iso);
+  var t='حجوزات '+fmtLong(iso)+'\n';
+  t+=st.count+' حجز — '+fmtQty(st.qty)+' م³';
+  if(st.cancelled)t+=' (وفي '+st.cancelled+' ملغي مش داخل في الحساب)';
+  t+='\n';
+  rows.forEach(function(b,i){
+    var parts=[];
+    if(b.time)parts.push(fmtTime(b.time));
+    parts.push(b.customer||'من غير اسم');
+    if(b.place)parts.push(b.place);
+    parts.push(fmtQty(b.qty)+' م³');
+    if(b.mix)parts.push(mixFull(b));
+    if(b.pour)parts.push(b.pour);
+    var pl=pumpList(b); if(pl.length)parts.push('مضخة '+pl.join('+'));
+    if(b.sizes&&b.sizes.length)parts.push('مقاس '+b.sizes.join('+'));
+    if(b.truck)parts.push('عربية '+b.truck);
+    if(b.order)parts.push('أوردر '+b.order);
+    if(b.road==='blocked')parts.push('الطريق ممنوع');
+    if(b.status==='cancelled')parts.push('ملغي');
+    else if(b.status==='delivered')parts.push('اتسلّم');
+    if(b.notes)parts.push('('+b.notes+')');
+    t+='\n'+(i+1)+') '+parts.join(' — ');
+  });
+  return t.trim();
+}
+function copyText(text){
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.opacity='0'; ta.style.top='0';
+    document.body.appendChild(ta); ta.select();
+    var ok=false;
+    try{ok=document.execCommand('copy')}catch(e){ok=false}
+    document.body.removeChild(ta);
+    if(ok){toast('اتكوبي — اعمله لصق في واتساب')}
+    else{
+      ask('انسخ من هنا',text.slice(0,400)+'', 'تمام', false, function(){});
+      var p=$('#modalText'); p.style.whiteSpace='pre-wrap'; p.style.maxHeight='50vh'; p.style.overflow='auto';
+      p.textContent=text; p.setAttribute('dir','rtl');
+    }
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast('اتكوبي — اعمله لصق في واتساب')},fallback);
+  } else fallback();
+}
+
+/* ---------- CSV ---------- */
+function csvCell(v){
+  var s=String(v==null?'':v);
+  if(/[",\r\n]/.test(s))return '"'+s.replace(/"/g,'""')+'"';
+  return s;
+}
+function downloadCSV(){
+  var all=store.all().sort(function(x,y){ if(x.date!==y.date)return x.date<y.date?1:-1; return (x.time||'')<(y.time||'')?-1:1 });
+  if(!all.length){toast('مفيش حجوزات تنزّلها');return}
+  var head=['التاريخ','الوقت','العميل','الكمية (م3)','المكان','الطريق','أرقام المضخات','مقاس المضخة','نوع الخلطة','نوع الصب','رقم الأوردر','رقم العربية','الحالة','ملاحظات'];
+  var lines=[head.map(csvCell).join(',')];
+  all.forEach(function(b){
+    lines.push([b.date,b.time,b.endTime,b.customer,fmtQty(b.qty),b.project,b.place,(b.road==='blocked'?'ممنوع':'مفتوح'),
+      pumpList(b).join('، '),(b.sizes||[]).join('، '),mixFull(b),b.pour,b.order,b.truck,STATUS[b.status]||STATUS.booked,b.notes].map(csvCell).join(','));
+  });
+  var blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url; a.download='حجوزات-الخرسانة-'+todayISO()+'.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url)},3000);
+  toast('نزّل ملف CSV');
+}
+
+/* ---------- day view ---------- */
+var dayISO=todayISO();
+function renderDay(){
+  $('#dayDate').value=dayISO;
+  var st=statsFor(dayISO);
+  var rows=sortRows(store.all().filter(function(b){return b.date===dayISO}));
+  $('#topTitle').textContent='ملخص اليوم';
+  $('#topSub').textContent='';
+  renderCalc(dayISO);
+  var blocked=rows.filter(function(b){return b.road==='blocked'&&b.status!=='cancelled'}).length;
+  var html='<button class="btn btn-primary" type="button" id="dayAdd" style="margin-bottom:12px">＋ أوردر في اليوم ده</button>';
+  if(st.count){
+    html+='<div class="statgrid">'+
+      '<div class="stat"><div class="k">محجوز</div><div class="v">'+st.booked+'</div><div class="u">'+fmtQty(st.bookedQty)+' م³</div></div>'+
+      '<div class="stat"><div class="k">اتسلّم</div><div class="v">'+st.delivered+'</div><div class="u">'+fmtQty(st.deliveredQty)+' م³</div></div>'+
+      '</div>';
+  }
+  if(st.cancelled){
+    html+='<div class="card" style="border-color:#e0a9a9;background:#fdf5f5"><b>'+st.cancelled+' حجز ملغي</b>'+
+      '<div class="small muted">مش داخل في الأمتار ولا في العدد.</div></div>';
+  }
+  if(blocked){
+    html+='<div class="card" style="border-color:#e0a9a9;background:#fdf5f5"><b>'+blocked+' أوردر فيهم الطريق ممنوع</b></div>';
+  }
+  if(rows.length){
+    html+='<div class="dayhead"><div class="d">حجوزات اليوم</div><div class="t">'+rows.length+' مسجل</div></div>';
+    rows.forEach(function(b){html+=cardHTML(b)});
+  }else{
+    html+='<div class="empty"><div class="e1">مفيش حجوزات في اليوم ده</div><div>اختار يوم تاني أو ضيف حجز جديد.</div></div>';
+  }
+  if(rows.length){
+    html+='<button class="btn" type="button" id="dayCopy" style="margin-top:14px;margin-bottom:10px">كوبي لستة اليوم</button>'+
+          '<button class="btn" type="button" id="dayShare" style="margin-bottom:16px">شير على واتساب</button>';
+  }
+  $('#dayBody').innerHTML=html;
+}
+$('#dayBody').addEventListener('click',function(e){
+  var btn=e.target.closest('button[data-a]');
+  if(btn){
+    var card=btn.closest('.bcard'); var id=card.getAttribute('data-id'); var b=store.get(id); if(!b)return;
+    var a=btn.getAttribute('data-a');
+    if(a==='edit'){location.hash='#/edit/'+id;return}
+    if(a==='copy'){copyText(bookingText(b));return}
+    if(a==='toggle'){b.status=b.status==='delivered'?'booked':'delivered';b.updatedAt=new Date().toISOString();store.put(b);renderDay();toast(b.status==='delivered'?'اتعلّم اتسلّم':'رجع محجوز');return}
+    if(a==='del'){ask('تمسح الحجز؟',(b.customer||'')+' — '+fmtQty(b.qty)+' م³','امسح خلاص',true,function(){store.del(id);renderDay();toast('اتمسح')});return}
+    return;
+  }
+  if(e.target.closest('#dayAdd')){location.hash='#/new/'+dayISO;return}
+  var t=e.target.closest('#dayCopy'); if(t){copyText(dayText(dayISO));return}
+  var s=e.target.closest('#dayShare');
+  if(s){
+    var text=dayText(dayISO);
+    var url='https://wa.me/?text='+encodeURIComponent(text);
+    window.open(url,'_blank');
+    return;
+  }
+  if(e.target.closest('#dayCsv')){downloadCSV();return}
+});
+$('#dayDate').addEventListener('change',function(){ if(this.value){dayISO=this.value;renderDay()} });
+$('#dayPrev').addEventListener('click',function(){dayISO=isoAdd(dayISO,-1);renderDay()});
+$('#dayNext').addEventListener('click',function(){dayISO=isoAdd(dayISO,1);renderDay()});
+
+/* ---------- month / year / calendar ---------- */
+var calMonth=todayISO().slice(0,7), yearNum=+todayISO().slice(0,4);
+function monthStats(ym){
+  var s={count:0,qty:0,cancelled:0};
+  store.all().forEach(function(b){
+    if(String(b.date||'').slice(0,7)!==ym)return;
+    if(b.status==='cancelled'){s.cancelled++;return}
+    s.count++; s.qty+=num(b.qty);
+  });
+  return s;
+}
+function yearStats(y){
+  var s={count:0,qty:0,cancelled:0};
+  store.all().forEach(function(b){
+    if(String(b.date||'').slice(0,4)!==String(y))return;
+    if(b.status==='cancelled'){s.cancelled++;return}
+    s.count++; s.qty+=num(b.qty);
+  });
+  return s;
+}
+function renderCalc(dayIso){
+  var d=statsFor(dayIso), y=yearStats(dayIso.slice(0,4));
+  $('#calcDayK').textContent=fmtDayLabel(dayIso);
+  $('#calcDayV').textContent=fmtQty(d.qty)+' م³ · '+d.count+' أوردر';
+  $('#calcYearK').textContent='السنة '+dayIso.slice(0,4);
+  $('#calcYearV').textContent=fmtQty(y.qty)+' م³ · '+y.count+' أوردر';
+}
+function fixPad(){
+  var t=document.getElementById('tabbar'), c=document.querySelector('.calcbar');
+  var h=0;
+  if(t&&getComputedStyle(t).display!=='none')h+=t.offsetHeight;
+  if(c&&getComputedStyle(c).display!=='none')h+=c.offsetHeight;
+  var b=document.querySelector('#netlify-badge,[data-netlify-badge],.netlify-badge'), extra=0;
+  if(b&&b.getBoundingClientRect().height>0)extra=b.getBoundingClientRect().height+10;
+  if(!extra&&/\.netlify\.app$/.test(location.hostname))extra=64;
+  document.body.style.paddingBottom=(h+extra+16)+'px';
+}
+window.addEventListener('resize',function(){fixPad()});
+function isoOf(y,m,d){return y+'-'+pad2(m)+'-'+pad2(d)}
+function isSun(iso){var p=iso.split('-');return new Date(+p[0],+p[1]-1,+p[2]).getDay()===0}
+function addMonths(ym,n){
+  var y=+ym.slice(0,4), m=+ym.slice(5,7)+n;
+  while(m<1){m+=12;y--} while(m>12){m-=12;y++}
+  return y+'-'+pad2(m);
+}
+function renderCal(){
+  var y=+calMonth.slice(0,4), mo=+calMonth.slice(5,7);
+  $('#calTitle').textContent=MONTHS[mo-1]+' '+y;
+  var st=monthStats(calMonth);
+  $('#calMonth').textContent='الشهر: '+st.count+' أوردر — '+fmtQty(st.qty)+' م³'+(st.cancelled?' · '+st.cancelled+' ملغي':'');
+  $('#topSub').textContent='';
+  renderCalc(dayISO);
+  var byDate={};
+  store.all().forEach(function(b){
+    if(!byDate[b.date])byDate[b.date]={n:0,c:0};
+    if(b.status==='cancelled')byDate[b.date].c++; else byDate[b.date].n++;
+  });
+  var first=new Date(y,mo-1,1), startDow=first.getDay(), daysIn=new Date(y,mo,0).getDate();
+  var lead=(startDow+1)%7; /* الأسبوع يبدأ بالسبت */
+  var cells=[], i, prevDays=new Date(y,mo-1,0).getDate();
+  for(i=lead-1;i>=0;i--)cells.push({n:prevDays-i,out:true,date:isoOf(y,mo-1,prevDays-i)});
+  for(i=1;i<=daysIn;i++)cells.push({n:i,out:false,date:isoOf(y,mo,i)});
+  var nx=1;
+  while(cells.length%7!==0)cells.push({n:nx,out:true,date:isoOf(y,mo+1,nx++)});
+  var html='';
+  ['Sat','Sun','Mon','Tue','Wed','Thu','Fri'].forEach(function(w){html+='<div class="wd'+(w==='Sun'?' off':'')+'">'+w+'</div>'});
+  var t=todayISO();
+  cells.forEach(function(c){
+    var info=byDate[c.date];
+    var badge = (info&&info.n) ? '<span class="cnt">'+info.n+'</span>' : ((info&&info.c) ? '<span class="dot"></span>' : '');
+    html+='<button type="button" class="d'+(isSun(c.date)?' sun':'')+(c.out?' out':'')+(c.date===t?' today':'')+'" data-date="'+c.date+'">'+
+      '<span>'+c.n+'</span>'+badge+'</button>';
+  });
+  $('#calGrid').innerHTML=html;
+}
+function renderYear(){
+  $('#yrTitle').textContent=String(yearNum);
+  var tot=yearStats(yearNum), rows='';
+  for(var m=1;m<=12;m++){
+    var st=monthStats(yearNum+'-'+pad2(m));
+    rows+='<div class="r'+(st.count?'':' zero')+'"><span class="nm">'+MONTHS[m-1]+'</span>'+
+      '<span class="c">'+st.count+' أوردر</span><span class="q">'+fmtQty(st.qty)+' م³</span></div>';
+  }
+  var head='<div class="stat big" style="margin-bottom:10px;padding:11px 14px"><div class="k">إجمالي '+yearNum+'</div>'+
+    '<div class="v" style="font-size:27px">'+fmtQty(tot.qty)+' <span class="u">م³</span></div>'+
+    '<div class="k" style="margin-top:4px">'+tot.count+' أوردر'+(tot.cancelled?' · '+tot.cancelled+' ملغي مش محسوب':'')+'</div></div>';
+  $('#yearBody').innerHTML=head+'<div class="yr" style="margin-bottom:14px">'+rows+'</div>'+
+    '<button class="btn" type="button" id="yearCsv" style="margin-bottom:16px">نزّل كل الحجوزات CSV</button>';
+  $('#topSub').textContent='';
+}
+$('#calGrid').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-date]');
+  if(b)location.hash='#/day/'+b.getAttribute('data-date');
+});
+$('#calPrev').addEventListener('click',function(){calMonth=addMonths(calMonth,-1);renderCal()});
+$('#calNext').addEventListener('click',function(){calMonth=addMonths(calMonth,1);renderCal()});
+$('#calToday').addEventListener('click',function(){calMonth=todayISO().slice(0,7);renderCal()});
+$('#yrPrev').addEventListener('click',function(){yearNum--;renderYear()});
+$('#yrNext').addEventListener('click',function(){yearNum++;renderYear()});
+$('#yearBody').addEventListener('click',function(e){if(e.target.closest('#yearCsv'))downloadCSV()});
+$('#btnSearch').addEventListener('click',function(){location.hash='#/list'});
+
+
+/* ---------- link payload (#add=base64url) ---------- */
+var fromLink=false;
+function decodeAdd(s){
+  s=String(s||'').trim();
+  var i=s.indexOf('#add=');
+  if(i>-1)s=s.slice(i+5);
+  else if(s.indexOf('add=')===0)s=s.slice(4);
+  s=s.split('#')[0].split('&')[0].replace(/\s/g,'');
+  if(!s)return null;
+  try{
+    var b=s.replace(/-/g,'+').replace(/_/g,'/');
+    while(b.length%4)b+='=';
+    return JSON.parse(decodeURIComponent(escape(atob(b))));
+  }catch(e){return null}
+}
+function payloadToBooking(o){
+  if(!o||typeof o!=='object')return null;
+  var q=(o.qty!=null?o.qty:(o.quantity!=null?o.quantity:''));
+  var b={
+    date:String(o.date||o.day||'').slice(0,10),
+    customer:o.customer||o.client||o.name||'',
+    qty:q,
+    place:o.place||o.site||o.project||'',
+    time:o.time||o.loadTime||'',
+    road:(o.road==='blocked'||o.roadBanned===true||o.roadBanned==='true'||o.roadBanned===1)?'blocked':'open',
+    pumps:(o.pumps||(o.pump?[o.pump]:[])).map(String),
+    sizes:(o.sizes||o.pumpSizes||[]).map(String),
+    mix:o.mix||'', slump:(o.slump!=null?String(o.slump):''),
+    kind:o.kind||o.mixType||'', pour:o.pour||'',
+    order:o.order||'', truck:o.truck||'', notes:o.notes||''
+  };
+  if(!parseISO(b.date))b.date=todayISO();
+  if(!b.customer&&!b.qty)return null;
+  return b;
+}
+function applyPayload(o){
+  var b=payloadToBooking(o); if(!b)return false;
+  show('form'); $('#topTitle').textContent='حجز جديد'; $('#topSub').textContent='جاهز من اللينك — راجعه واحفظ';
+  openForm(null,b.date);
+  $('#f-customer').value=b.customer;
+  $('#f-qty').value=(b.qty===''?'':b.qty);
+  $('#f-place').value=b.place;
+  $('#f-project').value=b.project||'';
+  $('#f-time').value=b.time;
+  $('#f-end').value=b.endTime||'';
+  $('#f-order').value=b.order; $('#f-truck').value=b.truck; $('#f-notes').value=b.notes;
+  roadVal=b.road; setSeg('#seg-road',roadVal);
+  fillPumps(b.pumps); setSizes(b.sizes);
+  $('#f-mix').value=b.mix; slumpVal=b.slump; kindVal=b.kind;
+  setOne('#seg-slump',slumpVal); setOne('#seg-kind',kindVal); syncMixExtra();
+  $('#f-pour').value=b.pour;
+  fromLink=true;
+  if(b.order||b.truck||b.notes)$('#extras').open=true;
+  updateDateHint();
+  return true;
+}
+$('#btnPaste').addEventListener('click',function(){
+  var m=$('#modal');
+  $('#modalTitle').textContent='الصق من رابط';
+  $('#modalText').innerHTML='<textarea id="pasteBox" class="inp" style="min-height:110px" placeholder="الصق اللينك أو الكود هنا"></textarea>';
+  var box=$('#modalBtns'); box.innerHTML='';
+  var ok=document.createElement('button');
+  ok.type='button'; ok.className='btn btn-primary'; ok.textContent='افتح الحجز';
+  ok.onclick=function(){
+    var done=applyPayload(decodeAdd($('#pasteBox').value));
+    m.hidden=true;
+    if(!done)toast('الكود مش مفهوم — الصق اللينك كامل');
+  };
+  var no=document.createElement('button');
+  no.type='button'; no.className='btn btn-ghost'; no.textContent='إلغاء';
+  no.onclick=function(){m.hidden=true};
+  box.appendChild(ok); box.appendChild(no);
+  m.hidden=false;
+  setTimeout(function(){var t=$('#pasteBox'); if(t)t.focus()},100);
+});
+
+/* ---------- router ---------- */
+function currentView(){
+  var sec=document.querySelector('section.view:not([hidden])');
+  return sec?sec.id.replace('view-',''):'cal';
+}
+function show(view){
+  ['cal','day','year','list','form'].forEach(function(v){$('#view-'+v).hidden = v!==view});
+  var tab = view==='year' ? 'year' : (view==='form' ? 'new' : 'cal');
+  $$('#tabbar a').forEach(function(a){a.classList.toggle('on', a.getAttribute('data-tab')===tab)});
+  var isForm = view==='form';
+  $('#btnTop').hidden=isForm; $('#btnSearch').hidden=isForm;
+  document.body.classList.toggle('no-tabs',isForm);
+  var calcOn = (view==='cal'||view==='day');
+  $('#calcbar').hidden=!calcOn;
+  document.body.classList.toggle('calc-on',calcOn);
+  window.scrollTo(0,0);
+  setTimeout(fixPad,0);
+}
+function parseImport(b64){
+  try{
+    var t=b64.replace(/-/g,'+').replace(/_/g,'/');
+    while(t.length%4)t+='=';
+    var raw=decodeURIComponent(escape(atob(t)));
+    var arr=JSON.parse(raw);
+    return Array.isArray(arr)?arr:null;
+  }catch(e){ return null }
+}
+function renderImport(rows,day){
+  var o=document.createElement('div'); o.className='modal'; o.id='impModal';
+  var body=rows.map(function(r,i){
+    return '<div class="improw"><b>'+esc(String(i+1))+'. '+esc(r.customer||'—')+'</b><div class="muted">'+
+      esc(r.project||'بدون مشروع')+' · '+fmtQty(num(r.qty))+' م³'+
+      (r.start?' · '+esc(fmtTime(r.start)):'')+(r.end?' → '+esc(fmtTime(r.end)):'')+
+      (r.notes?' · '+esc(r.notes):'')+'</div></div>';
+  }).join('');
+  o.innerHTML='<div class="sheet" style="max-height:86vh;overflow:auto">'+
+    '<h2>مراجعة '+rows.length+' حجز</h2>'+
+    '<p>التاريخ '+fmtDayLabel(day)+' — راجع السطور وبعدين احفظ. مفيش حاجة بتتحفظ غير لما تدوس حفظ.</p>'+
+    body+
+    '<div class="btns" style="margin-top:14px">'+
+    '<button class="btn btn-primary" id="impSave" type="button">احفظ '+rows.length+' حجز</button>'+
+    '<button class="btn" id="impCancel" type="button">إلغاء</button></div></div>';
+  document.body.appendChild(o);
+  document.getElementById('impCancel').addEventListener('click',function(){o.remove()});
+  document.getElementById('impSave').addEventListener('click',function(){
+    var n=0;
+    rows.forEach(function(r){
+      var b={id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+        date:r.date||day, customer:r.customer||'', qty:num(r.qty),
+        place:r.place||'', project:r.project||'', time:r.start||'', endTime:r.end||'',
+        road:'open', pumps:[], pump:'', sizes:[], mix:'', slump:'', kind:'', pour:'',
+        order:'', truck:'', notes:r.notes||'', status:'booked',
+        createdAt:new Date().toISOString(), updatedAt:new Date().toISOString()};
+      if(store.put(b)){ n++;
+        listAdd(KCUST,b.customer,[]); if(b.project)listAdd(KPROJ,b.project,PROJ_DEFAULT);
+      }
+    });
+    o.remove(); toast('اتحفظ '+n+' حجز'); location.hash='#/day/'+day; route();
+  });
+}
+function route(){
+  var impm=(location.hash||'').match(/^#import=(.+)$/);
+  if(impm){
+    var rows=parseImport(impm[1]);
+    if(rows&&rows.length){
+      var day0=(rows[0]&&rows[0].date)?rows[0].date:todayISO();
+      history.replaceState(null,'','#/day/'+day0);
+      show('day'); renderDay(); renderImport(rows,day0);
+      return;
+    }
+  }
+  var addm=(location.hash||'').match(/^#add=(.+)$/);
+  if(addm){
+    if(applyPayload(decodeAdd(addm[1])))return;
+  }
+  var h=(location.hash||'').replace(/^#\/?/,'');
+  var parts=h.split('/').filter(Boolean);
+  var v=parts[0]||'cal';
+  if(v==='new'){
+    show('form'); $('#topTitle').textContent='حجز جديد'; $('#topSub').textContent='التاريخ والعميل والكمية بس';
+    openForm(null, (parts[1]&&parseISO(parts[1]))?parts[1]:dayISO);
+    return;
+  }
+  if(v==='edit'&&parts[1]){
+    show('form'); $('#topTitle').textContent='تعديل الحجز'; $('#topSub').textContent='عدّل اللي تحبه واحفظ';
+    openForm(parts[1]);
+    return;
+  }
+  if(v==='day'){
+    dayISO=(parts[1]&&parseISO(parts[1]))?parts[1]:todayISO();
+    show('day'); renderDay(); return;
+  }
+  if(v==='year'){
+    if(parts[1]&&/^\d{4}$/.test(parts[1]))yearNum=+parts[1]; else yearNum=+dayISO.slice(0,4);
+    show('year'); $('#topTitle').textContent='نتيجة السنة'; renderYear(); return;
+  }
+  if(v==='list'){ show('list'); $('#topTitle').textContent='كل الحجوزات'; renderList(); return }
+  if(v==='cal'){
+    if(parts[1]&&/^\d{4}-\d{2}$/.test(parts[1]))calMonth=parts[1];
+    show('cal'); $('#topTitle').textContent='التقويم'; renderCal(); return;
+  }
+  show('cal'); $('#topTitle').textContent='التقويم'; renderCal();
+}
+$('#emptyAdd').addEventListener('click',function(){location.hash='#/new/'+dayISO});
+$('#q').addEventListener('input',renderList);
+$('#qClear').addEventListener('click',function(){$('#q').value='';renderList();$('#q').focus()});
+window.addEventListener('hashchange',route);
+
+/* ---------- start ---------- */
+if(!location.hash)location.replace('#/cal');
+fillDatalists();
+route();
+})();
+</script>
+</body>
+</html>
