@@ -96,9 +96,13 @@ input,textarea,select{font-family:inherit;font-size:18px;color:var(--ink)}
 .bcard .meta{font-size:14.5px;color:var(--ink2);margin-top:3px;overflow-wrap:anywhere}
 .bcard .qty{font-weight:800;font-size:20px;white-space:nowrap;background:var(--brand-soft);color:#8a3208;border-radius:12px;padding:4px 10px}
 .bcard .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.lbl i,.btn i,.seg button i,.chip i,.stat .k i,.tabbar a i,.wd i{display:block;font-style:normal;font-size:11px;font-weight:600;line-height:1.15;opacity:.72;margin-top:1px;letter-spacing:.2px}
+.btn i{font-size:11.5px;margin-top:2px}
+.btn:has(i),.seg button:has(i),.quick button:has(i),.acts button:has(i){flex-direction:column;gap:0}
+.quick button i{display:block;font-style:normal;font-size:9px;font-weight:600;opacity:.7;margin-top:1px;letter-spacing:0}
 .chip{font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--ink2);background:#faf9f6}
 .chip.warn{border-color:#e0a9a9;background:var(--cancel-soft);color:var(--cancel);font-weight:700}
-.chip.st-booked{background:var(--booked-soft);border-color:#b9c8f5;color:var(--booked);font-weight:700}
+.chip.st-booked{border:0;background:transparent;padding:0;color:var(--ink2);font-weight:700;font-size:13px}
 .chip.st-delivered{background:var(--done-soft);border-color:#a9d3b8;color:var(--done);font-weight:700}
 .chip.st-cancelled{background:#eee;border-color:#c9c9c9;color:#666;font-weight:700}
 .bcard.cancelled .name{text-decoration:line-through;color:#6b6b6b}
@@ -299,66 +303,66 @@ body.no-tabs .calcbar{display:none}
       <button class="btn btn-ghost" type="button" id="btnPaste" style="min-height:50px;font-size:16.5px;margin-bottom:12px">الصق من رابط</button>
       <div class="card">
         <div class="field">
-          <label class="lbl" for="f-date">التاريخ <span class="req">*</span></label>
+          <label class="lbl" for="f-date">التاريخ <span class="req">*</span><i>Date</i></label>
           <input class="inp" type="date" id="f-date" required>
           <div class="quick">
-            <button type="button" data-quick="today">النهاردة</button>
-            <button type="button" data-quick="tomorrow">بكرة</button>
+            <button type="button" data-quick="today">النهاردة<i>Today</i></button>
+            <button type="button" data-quick="tomorrow">بكرة<i>Tomorrow</i></button>
           </div>
           <div class="small muted" id="dateHint" style="margin-top:8px"></div>
           <div class="err" id="err-date" hidden>اكتب التاريخ</div>
         </div>
         <div class="field">
-          <label class="lbl" for="f-customer">اسم العميل <span class="req">*</span></label>
+          <label class="lbl" for="f-customer">اسم العميل <span class="req">*</span><i>Customer</i></label>
           <input class="inp" id="f-customer" list="dl-customers" placeholder="مثال: شركة الفتح" enterkeyhint="next">
           <datalist id="dl-customers"></datalist>
           <div class="err" id="err-customer" hidden>اكتب اسم العميل</div>
         </div>
         <div class="field">
-          <label class="lbl" for="f-qty">الكمية (متر مكعب) <span class="req">*</span></label>
+          <label class="lbl" for="f-qty">الكمية (متر مكعب) <span class="req">*</span><i>Qty (m³)</i></label>
           <input class="inp" id="f-qty" type="number" inputmode="decimal" min="0" step="0.5" placeholder="مثال: 12">
           <div class="err" id="err-qty" hidden>اكتب كمية أكبر من صفر</div>
         </div>
         <div class="field">
-          <label class="lbl" for="f-place">المكان</label>
+          <label class="lbl" for="f-place">المكان<i>Location</i></label>
           <input class="inp" id="f-place" placeholder="الموقع الجغرافي">
         </div>
         <div class="field">
-          <label class="lbl" for="f-project">المشروع / Project</label>
+          <label class="lbl" for="f-project">المشروع<i>Project</i></label>
           <input class="inp" id="f-project" list="dl-projects" placeholder="مثال: al ryad">
           <datalist id="dl-projects"></datalist>
         </div>
         <div class="row2">
           <div class="field" style="margin-bottom:0">
-            <label class="lbl" for="f-time">وقت التحميل</label>
+            <label class="lbl" for="f-time">وقت التحميل<i>Start Time</i></label>
             <input class="inp" id="f-time" type="time">
           </div>
           <div class="field" style="margin-bottom:0">
-            <label class="lbl" for="f-end">وقت النهاية</label>
+            <label class="lbl" for="f-end">وقت النهاية<i>End Time</i></label>
             <input class="inp" id="f-end" type="time">
           </div>
         </div>
         <div class="field" style="margin-bottom:0">
-          <label class="lbl" for="f-notes">ملاحظات / Remark</label>
+          <label class="lbl" for="f-notes">ملاحظات<i>Remark</i></label>
           <input class="inp" id="f-notes" placeholder="أي حاجة لازم تفتكرها">
         </div>
       </div>
 
       <div class="card">
         <div class="field">
-          <span class="lbl">الطريق</span>
+          <span class="lbl">الطريق<i>Road</i></span>
           <div class="seg" id="seg-road">
-            <button type="button" data-v="open" aria-pressed="true">مفتوح</button>
-            <button type="button" data-v="blocked" aria-pressed="false">ممنوع</button>
+            <button type="button" data-v="open" aria-pressed="true">مفتوح<i>Open</i></button>
+            <button type="button" data-v="blocked" aria-pressed="false">ممنوع<i>Blocked</i></button>
           </div>
         </div>
         <div class="field">
-          <span class="lbl">رقم المضخة</span>
+          <span class="lbl">رقم المضخة<i>Pump No.</i></span>
           <div class="seg nums" id="seg-pump"></div>
           <div class="small muted" style="margin-top:6px">مفيش اختيار = بدون مضخة · تقدر تختار أكتر من مضخة</div>
         </div>
         <div class="field">
-          <span class="lbl">مقاس المضخة</span>
+          <span class="lbl">مقاس المضخة<i>Pump Size</i></span>
           <div class="seg sizes" id="seg-size">
             <button type="button" data-v="36" aria-pressed="false">36</button>
             <button type="button" data-v="42" aria-pressed="false">42</button>
@@ -367,20 +371,20 @@ body.no-tabs .calcbar{display:none}
           <div class="small muted" style="margin-top:6px">تقدر تختار أكتر من مقاس</div>
         </div>
         <div class="field">
-          <label class="lbl" for="f-mix">نوع الخلطة</label>
+          <label class="lbl" for="f-mix">نوع الخلطة<i>Mix Type</i></label>
           <input class="inp" id="f-mix" list="dl-mix" placeholder="مثال: C35">
           <datalist id="dl-mix"></datalist>
         </div>
         <div id="mixExtra" hidden>
           <div class="field">
-            <span class="lbl">الهبوط</span>
+            <span class="lbl">الهبوط<i>Slump</i></span>
             <div class="seg" id="seg-slump">
               <button type="button" data-v="10" aria-pressed="false">10</button>
               <button type="button" data-v="20" aria-pressed="false">20</button>
             </div>
           </div>
           <div class="field">
-            <span class="lbl">النوع</span>
+            <span class="lbl">النوع<i>Type</i></span>
             <div class="seg" id="seg-kind">
               <button type="button" data-v="dry mix" aria-pressed="false">dry mix</button>
               <button type="button" data-v="concrete" aria-pressed="false">concrete</button>
@@ -388,7 +392,7 @@ body.no-tabs .calcbar{display:none}
           </div>
         </div>
         <div class="field" style="margin-bottom:0">
-          <span class="lbl">نوع الصب</span>
+          <span class="lbl">نوع الصب<i>Pour Type</i></span>
           <div class="seg pours" id="seg-pour">
             <button type="button" data-v="نظافة"><span class="ar">نظافة</span><span class="en">Blinding</span></button>
             <button type="button" data-v="أرضية"><span class="ar">أرضية</span><span class="en">Slab on grade</span></button>
@@ -410,18 +414,18 @@ body.no-tabs .calcbar{display:none}
         <summary>حاجات زيادة (اختياري)</summary>
         <div class="body">
           <div class="field">
-            <label class="lbl" for="f-order">رقم الأوردر</label>
+            <label class="lbl" for="f-order">رقم الأوردر<i>Order No.</i></label>
             <input class="inp" id="f-order" inputmode="numeric">
           </div>
           <div class="field">
-            <label class="lbl" for="f-truck">رقم العربية</label>
+            <label class="lbl" for="f-truck">رقم العربية<i>Truck No.</i></label>
             <input class="inp" id="f-truck">
           </div>
           <div class="field" style="margin-bottom:0">
-            <span class="lbl">حالة الحجز</span>
+            <span class="lbl">حالة الحجز<i>Status</i></span>
             <div class="seg three" id="seg-status">
               <button type="button" data-v="booked" aria-pressed="true">محجوز</button>
-              <button type="button" data-v="delivered" aria-pressed="false">اتسلّم</button>
+              <button type="button" data-v="delivered" aria-pressed="false">اتسلّم<i>Delivered</i></button>
               <button type="button" data-v="cancelled" aria-pressed="false">ملغي</button>
             </div>
           </div>
@@ -429,8 +433,8 @@ body.no-tabs .calcbar{display:none}
       </details>
 
       <div class="formfoot">
-        <button class="btn btn-primary" type="submit" id="btnSave">احفظ الحجز</button>
-        <button class="btn btn-ghost" type="button" id="btnCancel" style="margin-top:10px">رجوع</button>
+        <button class="btn btn-primary" type="submit" id="btnSave">احفظ الحجز<i>Save</i></button>
+        <button class="btn btn-ghost" type="button" id="btnCancel" style="margin-top:10px">رجوع<i>Back</i></button>
       </div>
     </form>
   </section>
@@ -471,14 +475,14 @@ body.no-tabs .calcbar{display:none}
 <nav class="tabbar" id="tabbar">
   <a href="#/cal" data-tab="cal">
     <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
-    <span>التقويم</span>
+    <span>التقويم<i>Calendar</i></span>
   </a>
   <a href="#/new" data-tab="new" class="mid">
     <span class="bubble"><svg viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M12 5v14M5 12h14"/></svg></span>
   </a>
   <a href="#/year" data-tab="year">
     <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
-    <span>السنة</span>
+    <span>السنة<i>Year</i></span>
   </a>
 </nav>
 
@@ -506,6 +510,7 @@ var PUMPS=['2','6','10','11','13','15','16','17','18','19'];
 var WEEK=['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
 var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 var STATUS={booked:'محجوز',delivered:'اتسلّم',cancelled:'ملغي'};
+var STATUS_EN={booked:'Booked',delivered:'Delivered',cancelled:'Cancelled'};
 
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
@@ -623,7 +628,7 @@ function cardHTML(b){
   if(b.order)chips+='<span class="chip">أوردر '+esc(b.order)+'</span>';
   if(b.truck)chips+='<span class="chip">عربية '+esc(b.truck)+'</span>';
   if(b.road==='blocked')chips+='<span class="chip warn">الطريق ممنوع</span>';
-  chips+='<span class="chip st-'+esc(b.status)+'">'+esc(STATUS[b.status]||STATUS.booked)+'</span>';
+  chips+='<span class="chip st-'+esc(b.status)+'">'+esc(STATUS[b.status]||STATUS.booked)+'<i>'+esc(STATUS_EN[b.status]||STATUS_EN.booked)+'</i></span>';
   var pourTxt=(b.pump&&/مضخة/.test(b.pour||''))?'':b.pour;
   var mixTxt=[b.mix,(b.slump?'هبوط '+b.slump:''),(b.kind||'')].filter(Boolean).join(' · ');
   var meta=[b.project,b.place,mixTxt,pourTxt].filter(Boolean).map(esc).join(' · ');
@@ -635,10 +640,10 @@ function cardHTML(b){
     '</div><div class="qty">'+esc(fmtQty(b.qty))+' م³</div></div>'+
     '<div class="chips">'+chips+'</div>'+
     '<div class="acts">'+
-      '<button type="button" data-a="edit">عدّل</button>'+
+      '<button type="button" data-a="edit">عدّل<i>Edit</i></button>'+
       '<button type="button" data-a="toggle" class="ok">'+(b.status==='delivered'?'رجّع':'اتسلّم')+'</button>'+
-      '<button type="button" data-a="copy">كوبي</button>'+
-      '<button type="button" data-a="del" class="del">امسح</button>'+
+      '<button type="button" data-a="copy">كوبي<i>Copy</i></button>'+
+      '<button type="button" data-a="del" class="del">امسح<i>Delete</i></button>'+
     '</div></article>';
 }
 
@@ -977,7 +982,7 @@ function csvCell(v){
 function downloadCSV(){
   var all=store.all().sort(function(x,y){ if(x.date!==y.date)return x.date<y.date?1:-1; return (x.time||'')<(y.time||'')?-1:1 });
   if(!all.length){toast('مفيش حجوزات تنزّلها');return}
-  var head=['التاريخ','الوقت','العميل','الكمية (م3)','المكان','الطريق','أرقام المضخات','مقاس المضخة','نوع الخلطة','نوع الصب','رقم الأوردر','رقم العربية','الحالة','ملاحظات'];
+  var head=['Date','Start Time','End Time','Customer','Qty (m3)','Project','Location','Road','Pump No.','Pump Size','Mix Type','Pour Type','Order No.','Truck No.','Status','Remark'];
   var lines=[head.map(csvCell).join(',')];
   all.forEach(function(b){
     lines.push([b.date,b.time,b.endTime,b.customer,fmtQty(b.qty),b.project,b.place,(b.road==='blocked'?'ممنوع':'مفتوح'),
@@ -999,14 +1004,13 @@ function renderDay(){
   var st=statsFor(dayISO);
   var rows=sortRows(store.all().filter(function(b){return b.date===dayISO}));
   $('#topTitle').textContent='ملخص اليوم';
-  $('#topSub').textContent='';
   renderCalc(dayISO);
   var blocked=rows.filter(function(b){return b.road==='blocked'&&b.status!=='cancelled'}).length;
-  var html='<button class="btn btn-primary" type="button" id="dayAdd" style="margin-bottom:12px">＋ أوردر في اليوم ده</button>';
+  var html='<button class="btn btn-primary" type="button" id="dayAdd" style="margin-bottom:12px">＋ أوردر في اليوم ده<i>Add order</i></button>';
   if(st.count){
     html+='<div class="statgrid">'+
       '<div class="stat"><div class="k">محجوز</div><div class="v">'+st.booked+'</div><div class="u">'+fmtQty(st.bookedQty)+' م³</div></div>'+
-      '<div class="stat"><div class="k">اتسلّم</div><div class="v">'+st.delivered+'</div><div class="u">'+fmtQty(st.deliveredQty)+' م³</div></div>'+
+      '<div class="stat"><div class="k">اتسلّم<i>Delivered</i></div><div class="v">'+st.delivered+'</div><div class="u">'+fmtQty(st.deliveredQty)+' م³</div></div>'+
       '</div>';
   }
   if(st.cancelled){
@@ -1023,8 +1027,8 @@ function renderDay(){
     html+='<div class="empty"><div class="e1">مفيش حجوزات في اليوم ده</div><div>اختار يوم تاني أو ضيف حجز جديد.</div></div>';
   }
   if(rows.length){
-    html+='<button class="btn" type="button" id="dayCopy" style="margin-top:14px;margin-bottom:10px">كوبي لستة اليوم</button>'+
-          '<button class="btn" type="button" id="dayShare" style="margin-bottom:16px">شير على واتساب</button>';
+    html+='<button class="btn" type="button" id="dayCopy" style="margin-top:14px;margin-bottom:10px">كوبي لستة اليوم<i>Copy day list</i></button>'+
+          '<button class="btn" type="button" id="dayShare" style="margin-bottom:16px">شير على واتساب<i>Share on WhatsApp</i></button>';
   }
   $('#dayBody').innerHTML=html;
 }
@@ -1104,7 +1108,6 @@ function renderCal(){
   $('#calTitle').textContent=MONTHS[mo-1]+' '+y;
   var st=monthStats(calMonth);
   $('#calMonth').textContent='الشهر: '+st.count+' أوردر — '+fmtQty(st.qty)+' م³'+(st.cancelled?' · '+st.cancelled+' ملغي':'');
-  $('#topSub').textContent='';
   renderCalc(dayISO);
   var byDate={};
   store.all().forEach(function(b){
@@ -1142,7 +1145,6 @@ function renderYear(){
     '<div class="k" style="margin-top:4px">'+tot.count+' أوردر'+(tot.cancelled?' · '+tot.cancelled+' ملغي مش محسوب':'')+'</div></div>';
   $('#yearBody').innerHTML=head+'<div class="yr" style="margin-bottom:14px">'+rows+'</div>'+
     '<button class="btn" type="button" id="yearCsv" style="margin-bottom:16px">نزّل كل الحجوزات CSV</button>';
-  $('#topSub').textContent='';
 }
 $('#calGrid').addEventListener('click',function(e){
   var b=e.target.closest('button[data-date]');
@@ -1312,27 +1314,27 @@ function route(){
   var parts=h.split('/').filter(Boolean);
   var v=parts[0]||'cal';
   if(v==='new'){
-    show('form'); $('#topTitle').textContent='حجز جديد'; $('#topSub').textContent='التاريخ والعميل والكمية بس';
+    show('form'); $('#topTitle').textContent='حجز جديد'; $('#topSub').textContent='New booking';
     openForm(null, (parts[1]&&parseISO(parts[1]))?parts[1]:dayISO);
     return;
   }
   if(v==='edit'&&parts[1]){
-    show('form'); $('#topTitle').textContent='تعديل الحجز'; $('#topSub').textContent='عدّل اللي تحبه واحفظ';
+    show('form'); $('#topTitle').textContent='تعديل الحجز'; $('#topSub').textContent='Edit booking';
     openForm(parts[1]);
     return;
   }
   if(v==='day'){
     dayISO=(parts[1]&&parseISO(parts[1]))?parts[1]:todayISO();
-    show('day'); renderDay(); return;
+    show('day'); $('#topSub').textContent='Day Summary'; renderDay(); return;
   }
   if(v==='year'){
     if(parts[1]&&/^\d{4}$/.test(parts[1]))yearNum=+parts[1]; else yearNum=+dayISO.slice(0,4);
-    show('year'); $('#topTitle').textContent='نتيجة السنة'; renderYear(); return;
+    show('year'); $('#topTitle').textContent='نتيجة السنة'; $('#topSub').textContent='Year'; renderYear(); return;
   }
-  if(v==='list'){ show('list'); $('#topTitle').textContent='كل الحجوزات'; renderList(); return }
+  if(v==='list'){ show('list'); $('#topTitle').textContent='كل الحجوزات'; $('#topSub').textContent='All bookings'; renderList(); return }
   if(v==='cal'){
     if(parts[1]&&/^\d{4}-\d{2}$/.test(parts[1]))calMonth=parts[1];
-    show('cal'); $('#topTitle').textContent='التقويم'; renderCal(); return;
+    show('cal'); $('#topTitle').textContent='التقويم'; $('#topSub').textContent='Calendar'; renderCal(); return;
   }
   show('cal'); $('#topTitle').textContent='التقويم'; renderCal();
 }
