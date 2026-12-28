@@ -121,6 +121,8 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.5}
 .seg.three button{font-size:16.5px;min-height:56px}
 .seg.sizes{grid-template-columns:repeat(3,1fr);gap:12px}
 .seg.sizes button{min-height:66px;font-size:21px;font-weight:800}
+.seg.nums{grid-template-columns:repeat(5,1fr);gap:8px}
+.seg.nums button{min-height:56px;font-size:18px;font-weight:800;border-radius:12px}
 .quick{display:flex;gap:8px;margin-top:8px}
 .quick button{
   flex:1;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:15.5px;color:var(--ink2)
@@ -303,8 +305,9 @@ body.no-tabs .calcbar{display:none}
           </div>
         </div>
         <div class="field">
-          <label class="lbl" for="f-pump">رقم المضخة</label>
-          <select class="inp" id="f-pump"></select>
+          <span class="lbl">رقم المضخة</span>
+          <div class="seg nums" id="seg-pump"></div>
+          <div class="small muted" style="margin-top:6px">مفيش اختيار = بدون مضخة · تقدر تختار أكتر من مضخة</div>
         </div>
         <div class="field">
           <span class="lbl">مقاس المضخة</span>
@@ -557,7 +560,8 @@ function matches(b,q){
 function cardHTML(b){
   var chips='';
   if(b.time)chips+='<span class="chip">🕒 '+esc(fmtTime(b.time))+'</span>';
-  if(b.pump)chips+='<span class="chip">مضخة '+esc(b.pump)+'</span>';
+  var pl=pumpList(b);
+  if(pl.length)chips+='<span class="chip">مضخة '+esc(pl.join(' + '))+'</span>';
   if(b.sizes&&b.sizes.length)chips+='<span class="chip">مقاس '+esc(b.sizes.join(' + '))+'</span>';
   if(b.order)chips+='<span class="chip">أوردر '+esc(b.order)+'</span>';
   if(b.truck)chips+='<span class="chip">عربية '+esc(b.truck)+'</span>';
@@ -635,7 +639,7 @@ $('#listBody').addEventListener('click',function(e){
 });
 
 /* ---------- form ---------- */
-var editId=null, roadVal='open', statusVal='booked', sizeVals=[], slumpVal='', kindVal='';
+var editId=null, roadVal='open', statusVal='booked', sizeVals=[], slumpVal='', kindVal='', pumpVals=[];
 function setOne(sel,val){
   $$(sel+' button').forEach(function(b){b.setAttribute('aria-pressed', b.getAttribute('data-v')===val?'true':'false')});
 }
@@ -657,14 +661,25 @@ function setSeg(sel,val){
     btn.setAttribute('aria-pressed', btn.getAttribute('data-v')===val ? 'true':'false');
   });
 }
+function pumpList(b){
+  if(b&&b.pumps&&b.pumps.length)return b.pumps.map(String);
+  if(b&&b.pump)return [String(b.pump)];
+  return [];
+}
+function setPumps(arr){
+  pumpVals=(arr||[]).map(String);
+  $$('#seg-pump button').forEach(function(btn){
+    btn.setAttribute('aria-pressed', pumpVals.indexOf(btn.getAttribute('data-v'))>-1?'true':'false');
+  });
+}
 function fillPumps(current){
-  var sel=$('#f-pump'), opts=['<option value="">بدون مضخة</option>'];
-  PUMPS.forEach(function(p){opts.push('<option value="'+p+'">مضخة '+p+'</option>')});
-  if(current && PUMPS.indexOf(String(current))<0){
-    opts.splice(1,0,'<option value="'+esc(current)+'">مضخة '+esc(current)+' (رقم قديم)</option>');
-  }
-  sel.innerHTML=opts.join('');
-  sel.value = current?String(current):'';
+  var list=(current||[]).map(String), all=PUMPS.slice();
+  list.forEach(function(v){ if(all.indexOf(v)<0)all.push(v) });
+  $('#seg-pump').innerHTML=all.map(function(p){
+    var legacy=PUMPS.indexOf(p)<0?' title="رقم قديم"':'';
+    return '<button type="button" data-v="'+esc(p)+'" aria-pressed="false"'+legacy+'>'+esc(p)+'</button>';
+  }).join('');
+  setPumps(list);
 }
 function fillDatalists(){
   function fill(id,arr){
@@ -686,7 +701,7 @@ function resetForm(){
   setSeg('#seg-road','open'); setSeg('#seg-status','booked');
   ['#err-date','#err-customer','#err-qty'].forEach(function(s){$(s).hidden=true});
   ['#f-date','#f-customer','#f-qty'].forEach(function(s){$(s).classList.remove('bad')});
-  fillPumps('');
+  fillPumps([]);
   syncMixExtra();
   $('#extras').open=false;
   $('#btnSave').textContent='احفظ الحجز';
@@ -703,7 +718,7 @@ function openForm(id,presetDate){
     $('#f-qty').value=b.qty==null?'':b.qty;
     $('#f-place').value=b.place||'';
     $('#f-time').value=b.time||'';
-    fillPumps(b.pump||'');
+    fillPumps(pumpList(b));
     setSizes(b.sizes||[]);
     slumpVal=b.slump||''; kindVal=b.kind||'';
     setOne('#seg-slump',slumpVal); setOne('#seg-kind',kindVal);
@@ -721,6 +736,13 @@ function openForm(id,presetDate){
     updateDateHint();
   }
 }
+$('#seg-pump').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-v]'); if(!b)return;
+  var v=b.getAttribute('data-v'), i=pumpVals.indexOf(v);
+  if(i>-1)pumpVals.splice(i,1); else pumpVals.push(v);
+  pumpVals.sort(function(a,c){return +a-+c});
+  setPumps(pumpVals);
+});
 $('#seg-slump').addEventListener('click',function(e){
   var b=e.target.closest('button[data-v]'); if(!b)return;
   slumpVal=toggleOne('#seg-slump',b.getAttribute('data-v'),slumpVal);
@@ -774,7 +796,7 @@ $('#form').addEventListener('submit',function(e){
     id: editId || ('b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),
     date:date, customer:customer, qty:qty,
     place:$('#f-place').value.trim(), time:$('#f-time').value,
-    road:roadVal, pump:$('#f-pump').value.trim(), sizes:sizeVals.slice(),
+    road:roadVal, pumps:pumpVals.slice(), pump:pumpVals.join(' + '), sizes:sizeVals.slice(),
     mix:$('#f-mix').value.trim(), slump:slumpVal, kind:kindVal, pour:$('#f-pour').value.trim(),
     order:$('#f-order').value.trim(), truck:$('#f-truck').value.trim(),
     notes:$('#f-notes').value.trim(), status:statusVal,
@@ -805,7 +827,7 @@ function bookingText(b){
   t+=line('المكان',b.place);
   t+=line('وقت التحميل',b.time?fmtTime(b.time):'');
   t+=line('الطريق',b.road==='blocked'?'ممنوع':'مفتوح');
-  t+=line('رقم المضخة',b.pump);
+  t+=line('أرقام المضخات',pumpList(b).join('، '));
   t+=line('مقاس المضخة',(b.sizes||[]).join('، '));
   t+=line('نوع الخلطة',mixFull(b));
   t+=line('نوع الصب',b.pour);
@@ -830,7 +852,7 @@ function dayText(iso){
     parts.push(fmtQty(b.qty)+' م³');
     if(b.mix)parts.push(mixFull(b));
     if(b.pour)parts.push(b.pour);
-    if(b.pump)parts.push('مضخة '+b.pump);
+    var pl=pumpList(b); if(pl.length)parts.push('مضخة '+pl.join('+'));
     if(b.sizes&&b.sizes.length)parts.push('مقاس '+b.sizes.join('+'));
     if(b.truck)parts.push('عربية '+b.truck);
     if(b.order)parts.push('أوردر '+b.order);
@@ -872,11 +894,11 @@ function csvCell(v){
 function downloadCSV(){
   var all=store.all().sort(function(x,y){ if(x.date!==y.date)return x.date<y.date?1:-1; return (x.time||'')<(y.time||'')?-1:1 });
   if(!all.length){toast('مفيش حجوزات تنزّلها');return}
-  var head=['التاريخ','الوقت','العميل','الكمية (م3)','المكان','الطريق','رقم المضخة','مقاس المضخة','نوع الخلطة','نوع الصب','رقم الأوردر','رقم العربية','الحالة','ملاحظات'];
+  var head=['التاريخ','الوقت','العميل','الكمية (م3)','المكان','الطريق','أرقام المضخات','مقاس المضخة','نوع الخلطة','نوع الصب','رقم الأوردر','رقم العربية','الحالة','ملاحظات'];
   var lines=[head.map(csvCell).join(',')];
   all.forEach(function(b){
     lines.push([b.date,b.time,b.customer,fmtQty(b.qty),b.place,(b.road==='blocked'?'ممنوع':'مفتوح'),
-      b.pump,(b.sizes||[]).join('، '),mixFull(b),b.pour,b.order,b.truck,STATUS[b.status]||STATUS.booked,b.notes].map(csvCell).join(','));
+      pumpList(b).join('، '),(b.sizes||[]).join('، '),mixFull(b),b.pour,b.order,b.truck,STATUS[b.status]||STATUS.booked,b.notes].map(csvCell).join(','));
   });
   var blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
   var url=URL.createObjectURL(blob);
