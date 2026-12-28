@@ -264,6 +264,7 @@ body.no-tabs .calcbar{display:none}
   <!-- ============ FORM ============ -->
   <section id="view-form" class="wrap" hidden>
     <form id="form" autocomplete="off" novalidate>
+      <button class="btn btn-ghost" type="button" id="btnPaste" style="min-height:50px;font-size:16.5px;margin-bottom:12px">الصق من رابط</button>
       <div class="card">
         <div class="field">
           <label class="lbl" for="f-date">التاريخ <span class="req">*</span></label>
@@ -807,7 +808,8 @@ $('#form').addEventListener('submit',function(e){
   listAdd(KCUST,b.customer,[]); listAdd(KMIX,b.mix,MIX_DEFAULT); listAdd(KPOUR,b.pour,POUR_DEFAULT);
   toast(editId?'اتعدّل':'اتحفظ الحجز');
   dayISO=b.date;
-  location.hash='#/day/'+b.date;
+  if(fromLink){ fromLink=false; history.replaceState(null,'','#/day/'+b.date); route(); }
+  else location.hash='#/day/'+b.date;
 });
 $('#btnCancel').addEventListener('click',function(){ history.length>1?history.back():(location.hash='#/day/'+dayISO) });
 $('#btnTop').addEventListener('click',function(){
@@ -1060,6 +1062,81 @@ $('#yrNext').addEventListener('click',function(){yearNum++;renderYear()});
 $('#yearBody').addEventListener('click',function(e){if(e.target.closest('#yearCsv'))downloadCSV()});
 $('#btnSearch').addEventListener('click',function(){location.hash='#/list'});
 
+
+/* ---------- link payload (#add=base64url) ---------- */
+var fromLink=false;
+function decodeAdd(s){
+  s=String(s||'').trim();
+  var i=s.indexOf('#add=');
+  if(i>-1)s=s.slice(i+5);
+  else if(s.indexOf('add=')===0)s=s.slice(4);
+  s=s.split('#')[0].split('&')[0].replace(/\s/g,'');
+  if(!s)return null;
+  try{
+    var b=s.replace(/-/g,'+').replace(/_/g,'/');
+    while(b.length%4)b+='=';
+    return JSON.parse(decodeURIComponent(escape(atob(b))));
+  }catch(e){return null}
+}
+function payloadToBooking(o){
+  if(!o||typeof o!=='object')return null;
+  var q=(o.qty!=null?o.qty:(o.quantity!=null?o.quantity:''));
+  var b={
+    date:String(o.date||o.day||'').slice(0,10),
+    customer:o.customer||o.client||o.name||'',
+    qty:q,
+    place:o.place||o.site||o.project||'',
+    time:o.time||o.loadTime||'',
+    road:(o.road==='blocked'||o.roadBanned===true||o.roadBanned==='true'||o.roadBanned===1)?'blocked':'open',
+    pumps:(o.pumps||(o.pump?[o.pump]:[])).map(String),
+    sizes:(o.sizes||o.pumpSizes||[]).map(String),
+    mix:o.mix||'', slump:(o.slump!=null?String(o.slump):''),
+    kind:o.kind||o.mixType||'', pour:o.pour||'',
+    order:o.order||'', truck:o.truck||'', notes:o.notes||''
+  };
+  if(!parseISO(b.date))b.date=todayISO();
+  if(!b.customer&&!b.qty)return null;
+  return b;
+}
+function applyPayload(o){
+  var b=payloadToBooking(o); if(!b)return false;
+  show('form'); $('#topTitle').textContent='حجز جديد'; $('#topSub').textContent='جاهز من اللينك — راجعه واحفظ';
+  openForm(null,b.date);
+  $('#f-customer').value=b.customer;
+  $('#f-qty').value=(b.qty===''?'':b.qty);
+  $('#f-place').value=b.place;
+  $('#f-time').value=b.time;
+  $('#f-order').value=b.order; $('#f-truck').value=b.truck; $('#f-notes').value=b.notes;
+  roadVal=b.road; setSeg('#seg-road',roadVal);
+  fillPumps(b.pumps); setSizes(b.sizes);
+  $('#f-mix').value=b.mix; slumpVal=b.slump; kindVal=b.kind;
+  setOne('#seg-slump',slumpVal); setOne('#seg-kind',kindVal); syncMixExtra();
+  $('#f-pour').value=b.pour;
+  fromLink=true;
+  if(b.order||b.truck||b.notes)$('#extras').open=true;
+  updateDateHint();
+  return true;
+}
+$('#btnPaste').addEventListener('click',function(){
+  var m=$('#modal');
+  $('#modalTitle').textContent='الصق من رابط';
+  $('#modalText').innerHTML='<textarea id="pasteBox" class="inp" style="min-height:110px" placeholder="الصق اللينك أو الكود هنا"></textarea>';
+  var box=$('#modalBtns'); box.innerHTML='';
+  var ok=document.createElement('button');
+  ok.type='button'; ok.className='btn btn-primary'; ok.textContent='افتح الحجز';
+  ok.onclick=function(){
+    var done=applyPayload(decodeAdd($('#pasteBox').value));
+    m.hidden=true;
+    if(!done)toast('الكود مش مفهوم — الصق اللينك كامل');
+  };
+  var no=document.createElement('button');
+  no.type='button'; no.className='btn btn-ghost'; no.textContent='إلغاء';
+  no.onclick=function(){m.hidden=true};
+  box.appendChild(ok); box.appendChild(no);
+  m.hidden=false;
+  setTimeout(function(){var t=$('#pasteBox'); if(t)t.focus()},100);
+});
+
 /* ---------- router ---------- */
 function currentView(){
   var sec=document.querySelector('section.view:not([hidden])');
@@ -1078,6 +1155,10 @@ function show(view){
   window.scrollTo(0,0);
 }
 function route(){
+  var addm=(location.hash||'').match(/^#add=(.+)$/);
+  if(addm){
+    if(applyPayload(decodeAdd(addm[1])))return;
+  }
   var h=(location.hash||'').replace(/^#\/?/,'');
   var parts=h.split('/').filter(Boolean);
   var v=parts[0]||'cal';
