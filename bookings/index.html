@@ -320,6 +320,22 @@ body.no-tabs .calcbar{display:none}
           <input class="inp" id="f-mix" list="dl-mix" placeholder="مثال: C35">
           <datalist id="dl-mix"></datalist>
         </div>
+        <div id="mixExtra" hidden>
+          <div class="field">
+            <span class="lbl">الهبوط</span>
+            <div class="seg" id="seg-slump">
+              <button type="button" data-v="10" aria-pressed="false">10</button>
+              <button type="button" data-v="20" aria-pressed="false">20</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl">النوع</span>
+            <div class="seg" id="seg-kind">
+              <button type="button" data-v="dry mix" aria-pressed="false">dry mix</button>
+              <button type="button" data-v="concrete" aria-pressed="false">concrete</button>
+            </div>
+          </div>
+        </div>
         <div class="field" style="margin-bottom:0">
           <label class="lbl" for="f-pour">نوع الصب</label>
           <input class="inp" id="f-pour" list="dl-pour" placeholder="مثال: مضخة">
@@ -548,7 +564,8 @@ function cardHTML(b){
   if(b.road==='blocked')chips+='<span class="chip warn">الطريق ممنوع</span>';
   chips+='<span class="chip st-'+esc(b.status)+'">'+esc(STATUS[b.status]||STATUS.booked)+'</span>';
   var pourTxt=(b.pump&&/مضخة/.test(b.pour||''))?'':b.pour;
-  var meta=[b.place,b.mix,pourTxt].filter(Boolean).map(esc).join(' · ');
+  var mixTxt=[b.mix,(b.slump?'هبوط '+b.slump:''),(b.kind||'')].filter(Boolean).join(' · ');
+  var meta=[b.place,mixTxt,pourTxt].filter(Boolean).map(esc).join(' · ');
   var cls='bcard'+(b.status==='cancelled'?' cancelled':'');
   return '<article class="'+cls+'" data-id="'+esc(b.id)+'">'+
     '<div class="top"><div class="who">'+
@@ -618,7 +635,17 @@ $('#listBody').addEventListener('click',function(e){
 });
 
 /* ---------- form ---------- */
-var editId=null, roadVal='open', statusVal='booked', sizeVals=[];
+var editId=null, roadVal='open', statusVal='booked', sizeVals=[], slumpVal='', kindVal='';
+function setOne(sel,val){
+  $$(sel+' button').forEach(function(b){b.setAttribute('aria-pressed', b.getAttribute('data-v')===val?'true':'false')});
+}
+function toggleOne(sel,val,cur){
+  var now=(cur===val)?'':val; setOne(sel,now); return now;
+}
+function syncMixExtra(){
+  var on=!!($('#f-mix').value||'').trim();
+  $('#mixExtra').hidden=!on;
+}
 function setSizes(arr){
   sizeVals=(arr||[]).map(String);
   $$('#seg-size button').forEach(function(btn){
@@ -652,13 +679,15 @@ function fillDatalists(){
 }
 function resetForm(){
   editId=null; roadVal='open'; statusVal='booked'; sizeVals=[];
-  setSizes([]);
+  slumpVal=''; kindVal='';
+  setSizes([]); setOne('#seg-slump',''); setOne('#seg-kind','');
   $('#form').reset();
   $('#f-date').value=todayISO();
   setSeg('#seg-road','open'); setSeg('#seg-status','booked');
   ['#err-date','#err-customer','#err-qty'].forEach(function(s){$(s).hidden=true});
   ['#f-date','#f-customer','#f-qty'].forEach(function(s){$(s).classList.remove('bad')});
   fillPumps('');
+  syncMixExtra();
   $('#extras').open=false;
   $('#btnSave').textContent='احفظ الحجز';
   updateDateHint();
@@ -676,11 +705,15 @@ function openForm(id,presetDate){
     $('#f-time').value=b.time||'';
     fillPumps(b.pump||'');
     setSizes(b.sizes||[]);
+    slumpVal=b.slump||''; kindVal=b.kind||'';
+    setOne('#seg-slump',slumpVal); setOne('#seg-kind',kindVal);
+    syncMixExtra();
     $('#f-mix').value=b.mix||'';
     $('#f-pour').value=b.pour||'';
     $('#f-order').value=b.order||'';
     $('#f-truck').value=b.truck||'';
     $('#f-notes').value=b.notes||'';
+    syncMixExtra();
     roadVal=b.road||'open'; statusVal=b.status||'booked';
     setSeg('#seg-road',roadVal); setSeg('#seg-status',statusVal);
     $('#btnSave').textContent='احفظ التعديل';
@@ -688,6 +721,16 @@ function openForm(id,presetDate){
     updateDateHint();
   }
 }
+$('#seg-slump').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-v]'); if(!b)return;
+  slumpVal=toggleOne('#seg-slump',b.getAttribute('data-v'),slumpVal);
+});
+$('#seg-kind').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-v]'); if(!b)return;
+  kindVal=toggleOne('#seg-kind',b.getAttribute('data-v'),kindVal);
+});
+$('#f-mix').addEventListener('input',syncMixExtra);
+$('#f-mix').addEventListener('change',syncMixExtra);
 $('#seg-size').addEventListener('click',function(e){
   var b=e.target.closest('button[data-v]'); if(!b)return;
   var v=b.getAttribute('data-v'), i=sizeVals.indexOf(v);
@@ -732,7 +775,7 @@ $('#form').addEventListener('submit',function(e){
     date:date, customer:customer, qty:qty,
     place:$('#f-place').value.trim(), time:$('#f-time').value,
     road:roadVal, pump:$('#f-pump').value.trim(), sizes:sizeVals.slice(),
-    mix:$('#f-mix').value.trim(), pour:$('#f-pour').value.trim(),
+    mix:$('#f-mix').value.trim(), slump:slumpVal, kind:kindVal, pour:$('#f-pour').value.trim(),
     order:$('#f-order').value.trim(), truck:$('#f-truck').value.trim(),
     notes:$('#f-notes').value.trim(), status:statusVal,
     createdAt: editId ? ((store.get(editId)||{}).createdAt||new Date().toISOString()) : new Date().toISOString(),
@@ -751,6 +794,9 @@ $('#btnTop').addEventListener('click',function(){
 });
 
 /* ---------- text out ---------- */
+function mixFull(b){
+  return [b.mix,(b.slump?'هبوط '+b.slump:''),(b.kind||'')].filter(Boolean).join(' · ');
+}
 function line(label,val){ return val?label+': '+val+'\n':'' }
 function bookingText(b){
   var t='حجز خرسانة — '+fmtLong(b.date)+'\n';
@@ -761,7 +807,7 @@ function bookingText(b){
   t+=line('الطريق',b.road==='blocked'?'ممنوع':'مفتوح');
   t+=line('رقم المضخة',b.pump);
   t+=line('مقاس المضخة',(b.sizes||[]).join('، '));
-  t+=line('نوع الخلطة',b.mix);
+  t+=line('نوع الخلطة',mixFull(b));
   t+=line('نوع الصب',b.pour);
   t+=line('رقم الأوردر',b.order);
   t+=line('رقم العربية',b.truck);
@@ -782,7 +828,7 @@ function dayText(iso){
     parts.push(b.customer||'من غير اسم');
     if(b.place)parts.push(b.place);
     parts.push(fmtQty(b.qty)+' م³');
-    if(b.mix)parts.push(b.mix);
+    if(b.mix)parts.push(mixFull(b));
     if(b.pour)parts.push(b.pour);
     if(b.pump)parts.push('مضخة '+b.pump);
     if(b.sizes&&b.sizes.length)parts.push('مقاس '+b.sizes.join('+'));
@@ -830,7 +876,7 @@ function downloadCSV(){
   var lines=[head.map(csvCell).join(',')];
   all.forEach(function(b){
     lines.push([b.date,b.time,b.customer,fmtQty(b.qty),b.place,(b.road==='blocked'?'ممنوع':'مفتوح'),
-      b.pump,(b.sizes||[]).join('، '),b.mix,b.pour,b.order,b.truck,STATUS[b.status]||STATUS.booked,b.notes].map(csvCell).join(','));
+      b.pump,(b.sizes||[]).join('، '),mixFull(b),b.pour,b.order,b.truck,STATUS[b.status]||STATUS.booked,b.notes].map(csvCell).join(','));
   });
   var blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
   var url=URL.createObjectURL(blob);
