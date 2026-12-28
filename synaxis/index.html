@@ -245,6 +245,9 @@ body.no-tabs .calcbar{display:none}
 .sheet h2{font-size:20px;margin-bottom:8px}
 .sheet p{margin:0 0 18px;color:var(--ink2);font-size:16px}
 .sheet .btns{display:grid;gap:10px}
+.improw{padding:9px 0;border-bottom:1px solid var(--line)}
+.improw b{font-size:16px}
+.improw .muted{font-size:14px;margin-top:2px}
 .toast{
   position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));inset-inline:16px;z-index:70;
   background:#141414;color:#fff;border-radius:14px;padding:14px 16px;font-weight:700;text-align:center;
@@ -318,11 +321,22 @@ body.no-tabs .calcbar{display:none}
         </div>
         <div class="field">
           <label class="lbl" for="f-place">المكان</label>
-          <input class="inp" id="f-place" placeholder="الموقع أو المشروع">
+          <input class="inp" id="f-place" placeholder="الموقع الجغرافي">
         </div>
-        <div class="field" style="margin-bottom:0">
-          <label class="lbl" for="f-time">وقت التحميل</label>
-          <input class="inp" id="f-time" type="time">
+        <div class="field">
+          <label class="lbl" for="f-project">المشروع / Project</label>
+          <input class="inp" id="f-project" list="dl-projects" placeholder="مثال: al ryad">
+          <datalist id="dl-projects"></datalist>
+        </div>
+        <div class="row2">
+          <div class="field" style="margin-bottom:0">
+            <label class="lbl" for="f-time">وقت التحميل</label>
+            <input class="inp" id="f-time" type="time">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label class="lbl" for="f-end">وقت النهاية</label>
+            <input class="inp" id="f-end" type="time">
+          </div>
         </div>
       </div>
 
@@ -400,7 +414,7 @@ body.no-tabs .calcbar{display:none}
             <input class="inp" id="f-truck">
           </div>
           <div class="field">
-            <label class="lbl" for="f-notes">ملاحظات</label>
+            <label class="lbl" for="f-notes">ملاحظات / Remark — ملاحظات</label>
             <textarea class="inp" id="f-notes" placeholder="أي حاجة لازم تفتكرها"></textarea>
           </div>
           <div class="field" style="margin-bottom:0">
@@ -484,7 +498,8 @@ body.no-tabs .calcbar{display:none}
 <script>
 (function(){
 'use strict';
-var KEY='cinax_bookings_v1', KMIX='cinax_mix_v1', KPOUR='cinax_pour_v1', KCUST='cinax_customers_v1';
+var KEY='cinax_bookings_v1', KMIX='cinax_mix_v1', KPOUR='cinax_pour_v1', KCUST='cinax_customers_v1', KPROJ='cinax_projects_v1';
+var PROJ_DEFAULT=['m b z','neman','al ryad','tayd city','RAHEA','KHALIFA'];
 var MIX_DEFAULT=['C15','C20','C25','C30','C35','C40','C45','C50','C60'];
 var POUR_DEFAULT=['عادي','مضخة','سيلو','تحت الماء'];
 var PUMPS=['2','6','10','11','13','15','16','17','18','19'];
@@ -593,7 +608,7 @@ function sortRows(a){
 }
 function matches(b,q){
   if(!q)return true;
-  var hay=[b.customer,b.place,b.mix,b.pour,b.order,b.truck,b.pump,b.notes,fmtShort(b.date),b.date]
+  var hay=[b.customer,b.place,b.project,b.mix,b.pour,b.order,b.truck,b.pump,b.notes,fmtShort(b.date),b.date]
     .join(' ').toLowerCase();
   return hay.indexOf(q.toLowerCase())>-1;
 }
@@ -601,7 +616,7 @@ function matches(b,q){
 /* ---------- card ---------- */
 function cardHTML(b){
   var chips='';
-  if(b.time)chips+='<span class="chip">🕒 '+esc(fmtTime(b.time))+'</span>';
+  if(b.time)chips+='<span class="chip">🕒 '+esc(fmtTime(b.time))+(b.endTime?' → '+esc(fmtTime(b.endTime)):'')+'</span>';
   var pl=pumpList(b);
   if(pl.length)chips+='<span class="chip">مضخة '+esc(pl.join(' + '))+'</span>';
   if(b.sizes&&b.sizes.length)chips+='<span class="chip">مقاس '+esc(b.sizes.join(' + '))+'</span>';
@@ -611,7 +626,7 @@ function cardHTML(b){
   chips+='<span class="chip st-'+esc(b.status)+'">'+esc(STATUS[b.status]||STATUS.booked)+'</span>';
   var pourTxt=(b.pump&&/مضخة/.test(b.pour||''))?'':b.pour;
   var mixTxt=[b.mix,(b.slump?'هبوط '+b.slump:''),(b.kind||'')].filter(Boolean).join(' · ');
-  var meta=[b.place,mixTxt,pourTxt].filter(Boolean).map(esc).join(' · ');
+  var meta=[b.project,b.place,mixTxt,pourTxt].filter(Boolean).map(esc).join(' · ');
   var cls='bcard'+(b.status==='cancelled'?' cancelled':'');
   return '<article class="'+cls+'" data-id="'+esc(b.id)+'">'+
     '<div class="top"><div class="who">'+
@@ -740,6 +755,7 @@ function fillDatalists(){
   store.all().forEach(function(b){ if(b.customer)customers[b.customer]=1 });
   listGet(KCUST,[]).forEach(function(c){customers[c]=1});
   fill('#dl-customers',Object.keys(customers));
+  fill('#dl-projects',listGet(KPROJ,PROJ_DEFAULT));
   fill('#dl-mix',listGet(KMIX,MIX_DEFAULT));
   fill('#dl-pour',listGet(KPOUR,POUR_DEFAULT));
 }
@@ -769,7 +785,9 @@ function openForm(id,presetDate){
     $('#f-customer').value=b.customer||'';
     $('#f-qty').value=b.qty==null?'':b.qty;
     $('#f-place').value=b.place||'';
+    $('#f-project').value=b.project||'';
     $('#f-time').value=b.time||'';
+    $('#f-end').value=b.endTime||'';
     fillPumps(pumpList(b));
     setSizes(b.sizes||[]);
     slumpVal=b.slump||''; kindVal=b.kind||'';
@@ -857,7 +875,7 @@ $('#form').addEventListener('submit',function(e){
   var b={
     id: editId || ('b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),
     date:date, customer:customer, qty:qty,
-    place:$('#f-place').value.trim(), time:$('#f-time').value,
+    place:$('#f-place').value.trim(), project:$('#f-project').value.trim(), time:$('#f-time').value, endTime:$('#f-end').value,
     road:roadVal, pumps:pumpVals.slice(), pump:pumpVals.join(' + '), sizes:sizeVals.slice(),
     mix:$('#f-mix').value.trim(), slump:slumpVal, kind:kindVal, pour:(pourOther?$('#f-pour-other').value.trim():pourVal),
     order:$('#f-order').value.trim(), truck:$('#f-truck').value.trim(),
@@ -866,7 +884,7 @@ $('#form').addEventListener('submit',function(e){
     updatedAt: new Date().toISOString()
   };
   if(!store.put(b))return;
-  listAdd(KCUST,b.customer,[]); listAdd(KMIX,b.mix,MIX_DEFAULT); listAdd(KPOUR,b.pour,POUR_DEFAULT);
+  listAdd(KCUST,b.customer,[]); if(b.project)listAdd(KPROJ,b.project,PROJ_DEFAULT); listAdd(KMIX,b.mix,MIX_DEFAULT); listAdd(KPOUR,b.pour,POUR_DEFAULT);
   toast(editId?'اتعدّل':'اتحفظ الحجز');
   dayISO=b.date;
   if(fromLink){ fromLink=false; history.replaceState(null,'','#/day/'+b.date); route(); }
@@ -887,8 +905,10 @@ function bookingText(b){
   var t='حجز خرسانة — '+fmtLong(b.date)+'\n';
   t+=line('العميل',b.customer);
   t+=line('الكمية',fmtQty(b.qty)+' متر مكعب');
+  t+=line('المشروع',b.project);
   t+=line('المكان',b.place);
   t+=line('وقت التحميل',b.time?fmtTime(b.time):'');
+  t+=line('وقت النهاية',b.endTime?fmtTime(b.endTime):'');
   t+=line('الطريق',b.road==='blocked'?'ممنوع':'مفتوح');
   t+=line('أرقام المضخات',pumpList(b).join('، '));
   t+=line('مقاس المضخة',(b.sizes||[]).join('، '));
@@ -960,7 +980,7 @@ function downloadCSV(){
   var head=['التاريخ','الوقت','العميل','الكمية (م3)','المكان','الطريق','أرقام المضخات','مقاس المضخة','نوع الخلطة','نوع الصب','رقم الأوردر','رقم العربية','الحالة','ملاحظات'];
   var lines=[head.map(csvCell).join(',')];
   all.forEach(function(b){
-    lines.push([b.date,b.time,b.customer,fmtQty(b.qty),b.place,(b.road==='blocked'?'ممنوع':'مفتوح'),
+    lines.push([b.date,b.time,b.endTime,b.customer,fmtQty(b.qty),b.project,b.place,(b.road==='blocked'?'ممنوع':'مفتوح'),
       pumpList(b).join('، '),(b.sizes||[]).join('، '),mixFull(b),b.pour,b.order,b.truck,STATUS[b.status]||STATUS.booked,b.notes].map(csvCell).join(','));
   });
   var blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
@@ -1179,7 +1199,9 @@ function applyPayload(o){
   $('#f-customer').value=b.customer;
   $('#f-qty').value=(b.qty===''?'':b.qty);
   $('#f-place').value=b.place;
+  $('#f-project').value=b.project||'';
   $('#f-time').value=b.time;
+  $('#f-end').value=b.endTime||'';
   $('#f-order').value=b.order; $('#f-truck').value=b.truck; $('#f-notes').value=b.notes;
   roadVal=b.road; setSeg('#seg-road',roadVal);
   fillPumps(b.pumps); setSizes(b.sizes);
@@ -1229,7 +1251,59 @@ function show(view){
   window.scrollTo(0,0);
   setTimeout(fixPad,0);
 }
+function parseImport(b64){
+  try{
+    var t=b64.replace(/-/g,'+').replace(/_/g,'/');
+    while(t.length%4)t+='=';
+    var raw=decodeURIComponent(escape(atob(t)));
+    var arr=JSON.parse(raw);
+    return Array.isArray(arr)?arr:null;
+  }catch(e){ return null }
+}
+function renderImport(rows,day){
+  var o=document.createElement('div'); o.className='modal'; o.id='impModal';
+  var body=rows.map(function(r,i){
+    return '<div class="improw"><b>'+esc(String(i+1))+'. '+esc(r.customer||'—')+'</b><div class="muted">'+
+      esc(r.project||'بدون مشروع')+' · '+fmtQty(num(r.qty))+' م³'+
+      (r.start?' · '+esc(fmtTime(r.start)):'')+(r.end?' → '+esc(fmtTime(r.end)):'')+
+      (r.notes?' · '+esc(r.notes):'')+'</div></div>';
+  }).join('');
+  o.innerHTML='<div class="sheet" style="max-height:86vh;overflow:auto">'+
+    '<h2>مراجعة '+rows.length+' حجز</h2>'+
+    '<p>التاريخ '+fmtDayLabel(day)+' — راجع السطور وبعدين احفظ. مفيش حاجة بتتحفظ غير لما تدوس حفظ.</p>'+
+    body+
+    '<div class="btns" style="margin-top:14px">'+
+    '<button class="btn btn-primary" id="impSave" type="button">احفظ '+rows.length+' حجز</button>'+
+    '<button class="btn" id="impCancel" type="button">إلغاء</button></div></div>';
+  document.body.appendChild(o);
+  document.getElementById('impCancel').addEventListener('click',function(){o.remove()});
+  document.getElementById('impSave').addEventListener('click',function(){
+    var n=0;
+    rows.forEach(function(r){
+      var b={id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+        date:r.date||day, customer:r.customer||'', qty:num(r.qty),
+        place:r.place||'', project:r.project||'', time:r.start||'', endTime:r.end||'',
+        road:'open', pumps:[], pump:'', sizes:[], mix:'', slump:'', kind:'', pour:'',
+        order:'', truck:'', notes:r.notes||'', status:'booked',
+        createdAt:new Date().toISOString(), updatedAt:new Date().toISOString()};
+      if(store.put(b)){ n++;
+        listAdd(KCUST,b.customer,[]); if(b.project)listAdd(KPROJ,b.project,PROJ_DEFAULT);
+      }
+    });
+    o.remove(); toast('اتحفظ '+n+' حجز'); location.hash='#/day/'+day; route();
+  });
+}
 function route(){
+  var impm=(location.hash||'').match(/^#import=(.+)$/);
+  if(impm){
+    var rows=parseImport(impm[1]);
+    if(rows&&rows.length){
+      var day0=(rows[0]&&rows[0].date)?rows[0].date:todayISO();
+      history.replaceState(null,'','#/day/'+day0);
+      show('day'); renderDay(); renderImport(rows,day0);
+      return;
+    }
+  }
   var addm=(location.hash||'').match(/^#add=(.+)$/);
   if(addm){
     if(applyPayload(decodeAdd(addm[1])))return;
