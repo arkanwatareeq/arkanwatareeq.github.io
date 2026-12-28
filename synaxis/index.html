@@ -52,7 +52,8 @@ input,textarea,select{font-family:inherit;font-size:18px;color:var(--ink)}
 }
 .topbar .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .topbar h1{font-size:20px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topbar .sub{font-size:15px;opacity:.95;margin-top:2px}
+.topbar .sub{font-size:15px;opacity:.95;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .sub:empty{display:none}
 .brandwrap{display:flex;align-items:center;gap:9px;min-width:0}
 .logo-chip{background:#fff;border-radius:9px;padding:4px 8px;flex:0 0 auto;display:flex;align-items:center;gap:6px}
 .brandmark{height:24px;width:24px;display:block;flex:0 0 auto}
@@ -203,8 +204,8 @@ body.no-tabs .tabbar{display:none}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .cal .wd{text-align:center;font-size:12px;font-weight:800;color:var(--ink2);padding:2px 0 4px;border-radius:8px}
 .cal .wd.off{background:#fbe3d4;color:#8f3308;border:1.5px solid #e8b898}
-.cal button.d.sun{background:#fdf1e7;border-color:#e8c3a9}
-.cal button.d.sun span:first-child{color:#8f3308}
+.cal button.d.sun:not(.out){background:#fdf1e7;border-color:#e8c3a9}
+.cal button.d.sun:not(.out) span:first-child{color:#8f3308}
 .cal button.d{
   position:relative;background:#fff;border:1.5px solid var(--line);border-radius:11px;min-height:54px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 0;
@@ -978,7 +979,7 @@ function renderDay(){
   var st=statsFor(dayISO);
   var rows=sortRows(store.all().filter(function(b){return b.date===dayISO}));
   $('#topTitle').textContent='ملخص اليوم';
-  $('#topSub').textContent=fmtDayLabel(dayISO)+' · '+fmtShort(dayISO);
+  $('#topSub').textContent='';
   renderCalc(dayISO);
   var blocked=rows.filter(function(b){return b.road==='blocked'&&b.status!=='cancelled'}).length;
   var html='<button class="btn btn-primary" type="button" id="dayAdd" style="margin-bottom:12px">＋ أوردر في اليوم ده</button>';
@@ -1060,6 +1061,14 @@ function renderCalc(dayIso){
   $('#calcYearK').textContent='السنة '+dayIso.slice(0,4);
   $('#calcYearV').textContent=fmtQty(y.qty)+' م³ · '+y.count+' أوردر';
 }
+function fixPad(){
+  var t=document.getElementById('tabbar'), c=document.querySelector('.calcbar');
+  var h=0;
+  if(t&&getComputedStyle(t).display!=='none')h+=t.offsetHeight;
+  if(c&&getComputedStyle(c).display!=='none')h+=c.offsetHeight;
+  document.body.style.paddingBottom=(h+16)+'px';
+}
+window.addEventListener('resize',function(){fixPad()});
 function isoOf(y,m,d){return y+'-'+pad2(m)+'-'+pad2(d)}
 function isSun(iso){var p=iso.split('-');return new Date(+p[0],+p[1]-1,+p[2]).getDay()===0}
 function addMonths(ym,n){
@@ -1072,7 +1081,7 @@ function renderCal(){
   $('#calTitle').textContent=MONTHS[mo-1]+' '+y;
   var st=monthStats(calMonth);
   $('#calMonth').textContent='الشهر: '+st.count+' أوردر — '+fmtQty(st.qty)+' م³'+(st.cancelled?' · '+st.cancelled+' ملغي':'');
-  $('#topSub').textContent=st.count?('الشهر: '+st.count+' أوردر — '+fmtQty(st.qty)+' م³'):'مفيش أوردرات في الشهر ده';
+  $('#topSub').textContent='';
   renderCalc(dayISO);
   var byDate={};
   store.all().forEach(function(b){
@@ -1110,7 +1119,7 @@ function renderYear(){
     '<div class="k" style="margin-top:4px">'+tot.count+' أوردر'+(tot.cancelled?' · '+tot.cancelled+' ملغي مش محسوب':'')+'</div></div>';
   $('#yearBody').innerHTML=head+'<div class="yr" style="margin-bottom:14px">'+rows+'</div>'+
     '<button class="btn" type="button" id="yearCsv" style="margin-bottom:16px">نزّل كل الحجوزات CSV</button>';
-  $('#topSub').textContent=tot.count?(tot.count+' أوردر — '+fmtQty(tot.qty)+' م³'):'مفيش أوردرات في السنة دي';
+  $('#topSub').textContent='';
 }
 $('#calGrid').addEventListener('click',function(e){
   var b=e.target.closest('button[data-date]');
@@ -1215,6 +1224,7 @@ function show(view){
   $('#calcbar').hidden=!calcOn;
   document.body.classList.toggle('calc-on',calcOn);
   window.scrollTo(0,0);
+  setTimeout(fixPad,0);
 }
 function route(){
   var addm=(location.hash||'').match(/^#add=(.+)$/);
